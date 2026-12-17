@@ -32,8 +32,10 @@ declare global {
       sizes: number[];
       margin: number;
     };
+    tunings: Tunings;
     defaults: {
-      tuning: Tuning;
+      /** Clé dans `tunings` */
+      tuning: string;
     };
   }
 }

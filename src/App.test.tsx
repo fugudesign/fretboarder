@@ -40,4 +40,23 @@ describe('App (rendu)', () => {
     const labels = noteLabels(container, '.scaleSchema .isText');
     expect(labels.slice(0, 3)).toEqual(['D', 'D♯', 'E']);
   });
+
+  it('reprend l’accordage des anciennes versions, avec les notes à jour', () => {
+    localStorage.setItem('app-user-guitar-type', JSON.stringify('lapsteel'));
+    // Ancien format : objet complet, ici l'ancien D6 erroné
+    localStorage.setItem(
+      'app-user-lapsteel-tuning',
+      JSON.stringify({ name: 'D6', notes: ['D3', 'A3', 'D3', 'F#3', 'B4', 'D4'] })
+    );
+    const { container } = render(<App />);
+    const strings = Array.from(container.querySelectorAll('.viewer div.string')).map((el) => el.id);
+    expect(strings).toEqual(['D3', 'A3', 'D4', 'F#4', 'B4', 'D5'].map((n, i) => `s${i}-${n}-line`));
+    expect(JSON.parse(localStorage.getItem('app-user-tunings') ?? '{}')).toEqual({ lapsteel: 'D6' });
+  });
+
+  it('accordage par défaut de l’instrument si rien n’est enregistré', () => {
+    localStorage.setItem('app-user-guitar-type', JSON.stringify('ukulele'));
+    const { container } = render(<App />);
+    expect(noteLabels(container, '.viewer .note.emptyString')).toEqual(['G', 'C', 'E', 'A']);
+  });
 });

@@ -1,9 +1,8 @@
-import { createContext, Dispatch, SetStateAction, useContext, useEffect, useMemo } from 'react';
+import { createContext, Dispatch, SetStateAction, useCallback, useContext, useMemo } from 'react';
 import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes';
 import { Interval, Mode } from 'src/config/modes';
-import necks from 'src/config/necks';
+import necks, { neckTypes } from 'src/config/necks';
 import { BaseNote } from 'src/config/notes';
-import { bassTunings, guitarTunings, lapSteelTunings, ukuleleTunings } from 'src/config/tunings';
 import { useStorage } from 'src/hooks/useStorage';
 import { scaleOf } from 'src/lib/music';
 import { NeckGeometry, neckGeometry } from 'src/lib/neck';
@@ -17,7 +16,7 @@ export type AppContextType = {
   // Tunnings
   tunings: Tunings;
   tuning: Tuning;
-  setTuning: Dispatch<SetStateAction<Tuning>>;
+  setTuning: (tuning: Tuning) => void;
   // Tonic
   tonic: BaseNote | '';
   setTonic: Dispatch<SetStateAction<BaseNote | ''>>;
@@ -32,6 +31,24 @@ export type AppContextType = {
   modeIntervals: Interval[];
 };
 
+/** Accordage choisi par instrument (clé dans `NeckConfig.tunings`). */
+type TuningIds = Partial<Record<NeckType, string>>;
+
+/** Reprend les anciennes clés `app-user-<instrument>-tuning` (objet Tuning complet). */
+const migrateLegacyTunings = (): TuningIds =>
+  neckTypes.reduce<TuningIds>((ids, type) => {
+    const legacyKey = `app-user-${type}-tuning`;
+    try {
+      const legacy = JSON.parse(localStorage.getItem(legacyKey) ?? 'null') as Tuning | null;
+      const { tunings } = necks[type];
+      const id = legacy && Object.keys(tunings).find((k) => tunings[k].name === legacy.name);
+      if (id) ids[type] = id;
+    } catch {
+      // ancienne valeur illisible : ignorée
+    }
+    return ids;
+  }, {});
+
 export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export interface AppContextProps {
@@ -43,7 +60,7 @@ export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
   const [type, setType] = useStorage<NeckType>('app-user-guitar-type', 'guitar');
   const config = necks[type];
   const geometry = useMemo(() => neckGeometry(config), [config]);
-  const [tuning, setTuning] = useStorage<Tuning>(`app-user-${type}-tuning`, config.defaults.tuning);
+  const [tuningIds, setTuningIds] = useStorage<TuningIds>('app-user-tunings', migrateLegacyTunings);
   const [tonic, setTonic] = useStorage<BaseNote | ''>('app-user-tonic', 'C');
   const [mode, setMode] = useStorage<Mode | ''>('app-user-mode', 'chromatic');
   const [displayMode, setDisplayMode] = useStorage<DisplayMode | ''>(
@@ -51,30 +68,19 @@ export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
     'note'
   );
 
-  const tunings = useMemo(() => {
-    switch (type) {
-      default:
-      case 'guitar':
-        return guitarTunings;
-      case 'bass':
-        return bassTunings;
-      case 'lapsteel':
-        return lapSteelTunings;
-      case 'ukulele':
-        return ukuleleTunings;
-    }
-  }, [type]);
+  const { tunings } = config;
+  const tuning = tunings[tuningIds[type] ?? ''] ?? tunings[config.defaults.tuning];
+  const setTuning = useCallback(
+    (t: Tuning) => {
+      const id = Object.keys(tunings).find((k) => tunings[k].name === t.name);
+      if (id) setTuningIds((ids) => ({ ...ids, [type]: id }));
+    },
+    [tunings, type, setTuningIds]
+  );
 
   const scale = useMemo(() => (tonic && mode ? scaleOf(tonic, mode) : []), [tonic, mode]);
   const modeNotes = useMemo(() => scale.map((d) => d.note), [scale]);
   const modeIntervals = useMemo(() => scale.map((d) => d.interval), [scale]);
-
-  useEffect(() => {
-    if (!tuning) {
-      setTuning(config.defaults.tuning);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config]);
 
   return (
     <AppContext.Provider
