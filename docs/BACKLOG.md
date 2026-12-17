@@ -27,7 +27,9 @@ Constats de l'audit du 2026-12-17. Cocher ce qui est fait, ajouter ce qui est d�
 - [x] `AppContextProps` en `any` → `PropsWithChildren`
 - [ ] `tunings` typés via `as Tunings` (perd les clés)
 - [ ] Synth Tone.js créé au chargement du module (`ScaleString`) — un par app, à centraliser
-- [ ] Dépendances anciennes : Vite 4, TS 4.9, Vitest 0.25, ESLint 8, MUI 5, React 18 → montée de version par étapes (Vitest récent : supprimer `NODE_OPTIONS=--no-experimental-webstorage` des scripts, contournement Node ≥ 25)
+- [x] Outillage : Vite 8, Vitest 5, TypeScript 6.0, ESLint 9 (flat config), Prettier 3, PWA 2 ; Sass retiré
+- [ ] TypeScript 7 (natif Go) : attendre que typescript-eslint le supporte (< 6.1 actuellement) ; ESLint 10 : attendre eslint-plugin-react / jsx-a11y
+- [ ] React 19 + sortie de MUI : avec la refonte UI
 - [ ] Bundle JS ~670 Ko (MUI + Emotion + Tone.js) → à réduire avec la migration UI
 - [ ] `README.md` minimal
 
