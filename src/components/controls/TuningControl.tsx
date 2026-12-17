@@ -38,8 +38,8 @@ const TuningControl: FC<Props> = ({ size, variant }) => {
     <Box component="li" {...props} sx={sx.option}>
       <Box>{option.name}</Box>
       <Box sx={sx.tuning}>
-        {option.notes.map((n) => (
-          <Box sx={sx.note}>{n.replace(/#/g, '♯').replace(/\d/g, '')}</Box>
+        {option.notes.map((n, i) => (
+          <Box key={i} sx={sx.note}>{n.replace(/#/g, '♯').replace(/\d/g, '')}</Box>
         ))}
       </Box>
     </Box>

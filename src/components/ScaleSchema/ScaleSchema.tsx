@@ -8,7 +8,7 @@ import NoteMark from '../Viewer/components/NoteMark';
 import Tooltip from '@mui/material/Tooltip';
 import clsx from 'clsx';
 import { grey } from '@mui/material/colors';
-import { notes } from 'src/config/notes';
+import { baseNotes } from 'src/config/notes';
 import sx from './ScaleSchema.styles';
 import { useAppContext } from 'src/contexts/appContext';
 import wording from 'src/config/wording';
@@ -33,9 +33,9 @@ const ScaleSchema = () => {
     if (!tonic) return;
 
     const index = intervalsHTI.indexOf(interval);
-    const tonicIndex = notes.indexOf(tonic);
-    const scaleEnd = notes.slice(0, tonicIndex);
-    const scaleStart = notes.slice(tonicIndex, notes.length);
+    const tonicIndex = baseNotes.indexOf(tonic);
+    const scaleEnd = baseNotes.slice(0, tonicIndex);
+    const scaleStart = baseNotes.slice(tonicIndex);
     const scale = [...scaleStart, ...scaleEnd];
 
     return scale[index];
