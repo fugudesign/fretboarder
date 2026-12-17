@@ -1,3 +1,10 @@
+## [1.3.3](https://github.com/fugudesign/fretboarder/compare/v1.3.2...v1.3.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* persist tuning per instrument by id under a stable storage key ([b6d80a0](https://github.com/fugudesign/fretboarder/commit/b6d80a0af1959460a1011e4447a4c3a440731635))
+
 ## [1.3.2](https://github.com/fugudesign/fretboarder/compare/v1.3.1...v1.3.2) (2026-12-17)
 
 
