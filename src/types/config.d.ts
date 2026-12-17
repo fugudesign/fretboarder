@@ -1,8 +1,6 @@
 import { Necks } from '../config/necks';
 
 declare global {
-  type TuningType = BaseNote[];
-
   type Tuning = {
     name: string;
     notes: Note[];
@@ -32,8 +30,10 @@ declare global {
       sizes: number[];
       margin: number;
     };
+    tunings: Tunings;
     defaults: {
-      tuning: Tuning;
+      /** Clé dans `tunings` */
+      tuning: string;
     };
   }
 }

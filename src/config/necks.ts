@@ -25,8 +25,9 @@ const guitar: NeckConfig = {
     sizes: [0.5, 1, 1.5, 2, 2, 3],
     margin: 10,
   },
+  tunings: guitarTunings,
   defaults: {
-    tuning: guitarTunings.standard,
+    tuning: 'standard',
   },
 };
 
@@ -50,8 +51,9 @@ const lapsteel: NeckConfig = {
     sizes: [0.5, 1, 1.5, 2, 2, 3],
     margin: 10,
   },
+  tunings: lapSteelTunings,
   defaults: {
-    tuning: lapSteelTunings.openD,
+    tuning: 'openD',
   },
 };
 
@@ -75,8 +77,9 @@ const bass: NeckConfig = {
     sizes: [1, 2, 3, 4],
     margin: 10,
   },
+  tunings: bassTunings,
   defaults: {
-    tuning: bassTunings.standard,
+    tuning: 'standard',
   },
 };
 
@@ -100,8 +103,9 @@ const ukulele: NeckConfig = {
     sizes: [0.5, 1, 2, 1],
     margin: 10,
   },
+  tunings: ukuleleTunings,
   defaults: {
-    tuning: ukuleleTunings.standard,
+    tuning: 'standard',
   },
 };
 

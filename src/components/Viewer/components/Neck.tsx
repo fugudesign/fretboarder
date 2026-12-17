@@ -18,43 +18,6 @@ const Neck: FC = () => {
     />
   );
 
-  const markers = config.markers.numbers.map((fret: number) => {
-    if (fret === 12) {
-      return (
-        <g key={`marker-${fret}`} id={`marker-${fret}`}>
-          <circle
-            className="marker"
-            cx={(fretPositions[fret] + fretPositions[fret - 1]) / 2}
-            cy={
-              (config.strings.sizes.length * 0.25 * config.board.height) /
-              config.strings.sizes.length
-            }
-            r={config.markers.size}
-          />
-          <circle
-            className="marker"
-            cx={(fretPositions[fret] + fretPositions[fret - 1]) / 2}
-            cy={
-              (config.strings.sizes.length * 0.75 * config.board.height) /
-              config.strings.sizes.length
-            }
-            r={config.markers.size}
-          />
-        </g>
-      );
-    }
-    return (
-      <circle
-        className="marker"
-        key={`marker-${fret}`}
-        id={`marker-${fret}`}
-        cx={(fretPositions[fret] + fretPositions[fret - 1]) / 2}
-        cy={config.board.height / 2}
-        r={config.markers.size}
-      />
-    );
-  });
-
   const frets = fretPositions.map((pos, i) => {
     return (
       <line
@@ -94,7 +57,6 @@ const Neck: FC = () => {
         height={`${config.board.height}`}
       >
         {fingerboard}
-        {/* {markers} */}
         {frets}
         {strings}
       </svg>

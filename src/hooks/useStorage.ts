@@ -1,71 +1,26 @@
-import { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
-export enum StorageType {
-  LOCAL = 'local',
-  SESSION = 'session',
-}
+const read = <T>(key: string, fallback: T | (() => T)): T => {
+  try {
+    const item = localStorage.getItem(key);
+    if (item !== null) return JSON.parse(item) as T;
+  } catch {
+    // valeur illisible : on repart du défaut
+  }
+  return fallback instanceof Function ? fallback() : fallback;
+};
 
-export function useStorage<T>(
-  key: string,
-  initialValue?: T,
-  type?: StorageType
-) {
-  // Default type is LOCAL STORAGE
-  const storage = window[`${type ?? StorageType.LOCAL}Storage`];
-
-  const [currentKey, setCurrentKey] = useState<string>(key);
-
-  const getInitialValue = () => {
-    try {
-      // Get from local storage by key
-      const item = storage.getItem(key);
-      // Parse stored json or if none return initialValue
-      return item ? JSON.parse(item) : initialValue;
-    } catch (error) {
-      // If error also return initialValue
-      return initialValue;
-    }
-  };
-
-  // State to store our value
-  // Pass initial state function to useState so logic is only executed once
-  const [storedValue, setStoredValue] = useState<T>(() => {
-    if (typeof window === 'undefined') {
-      return initialValue;
-    }
-    return getInitialValue();
-  });
-
-  // Return a wrapped version of useState's setter function that ...
-  // ... persists the new value to localStorage.
-  const setValue = (value: T | ((val: T) => T)) => {
-    try {
-      // Allow value to be a function so we have same API as useState
-      const valueToStore =
-        value instanceof Function ? value(storedValue) : value;
-      // Save state
-      setStoredValue(valueToStore);
-      // Save to local storage
-      if (typeof window !== 'undefined') {
-        storage.setItem(currentKey, JSON.stringify(valueToStore));
-      }
-    } catch (error) {
-      // A more advanced implementation would handle the error case
-    }
-  };
+/** useState persisté en localStorage sous une clé fixe. */
+export function useStorage<T>(key: string, initialValue: T | (() => T)) {
+  const [value, setValue] = useState<T>(() => read(key, initialValue));
 
   useEffect(() => {
-    if (key !== currentKey) {
-      setCurrentKey(key);
-      setStoredValue(getInitialValue());
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // stockage plein ou indisponible (navigation privée) : l'état reste en mémoire
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, currentKey]);
+  }, [key, value]);
 
-  useEffect(() => {
-    setValue(getInitialValue());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return [storedValue, setValue] as const;
+  return [value, setValue] as [T, Dispatch<SetStateAction<T>>];
 }

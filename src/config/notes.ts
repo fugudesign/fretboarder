@@ -1,5 +1,3 @@
-export const specialChars = ['#'];
-
 export const baseNoteList = [
   'C',
   'C#',
