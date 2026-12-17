@@ -1,3 +1,11 @@
+## [1.3.2](https://github.com/fugudesign/fretboarder/compare/v1.3.1...v1.3.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* lap steel D6 tuning octaves ([081bce2](https://github.com/fugudesign/fretboarder/commit/081bce2af38d2712cfe9de02749e1d3e12cc177e))
+* wrong notes under scale schema and missing key in tuning options ([6a99ccf](https://github.com/fugudesign/fretboarder/commit/6a99ccfda96a5e5e1d24430d194f4652d33cbc99))
+
 ## [1.3.1](https://github.com/fugudesign/fretboarder/compare/v1.3.0...v1.3.1) (2024-10-23)
 
 

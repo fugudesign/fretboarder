@@ -8,7 +8,7 @@ import NoteMark from '../Viewer/components/NoteMark';
 import Tooltip from '@mui/material/Tooltip';
 import clsx from 'clsx';
 import { grey } from '@mui/material/colors';
-import { notes } from 'src/config/notes';
+import { noteAt } from 'src/lib/music';
 import sx from './ScaleSchema.styles';
 import { useAppContext } from 'src/contexts/appContext';
 import wording from 'src/config/wording';
@@ -29,17 +29,7 @@ const ScaleSchema = () => {
     return hti > 1 ? hti * 2 : hti;
   };
 
-  const getNote = (interval: Interval) => {
-    if (!tonic) return;
-
-    const index = intervalsHTI.indexOf(interval);
-    const tonicIndex = notes.indexOf(tonic);
-    const scaleEnd = notes.slice(0, tonicIndex);
-    const scaleStart = notes.slice(tonicIndex, notes.length);
-    const scale = [...scaleStart, ...scaleEnd];
-
-    return scale[index];
-  };
+  const getNote = (interval: Interval) => (tonic ? noteAt(tonic, interval) : undefined);
 
   return (
     <Box className={clsx('scaleSchema', { isSm })} sx={sx.root}>

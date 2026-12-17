@@ -1,17 +1,19 @@
 import { createContext, Dispatch, SetStateAction, useContext, useEffect, useMemo } from 'react';
 import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes';
-import { Interval, Mode, modesHTIntervals, modesIntervals } from 'src/config/modes';
-import { BaseNote, baseNotes } from 'src/config/notes';
+import { Interval, Mode } from 'src/config/modes';
+import necks from 'src/config/necks';
+import { BaseNote } from 'src/config/notes';
 import { bassTunings, guitarTunings, lapSteelTunings, ukuleleTunings } from 'src/config/tunings';
-
-import { useGuitarConfig } from 'src/hooks/useGuitarConfig';
 import { useStorage } from 'src/hooks/useStorage';
+import { scaleOf } from 'src/lib/music';
+import { NeckGeometry, neckGeometry } from 'src/lib/neck';
 
 export type AppContextType = {
   // Neck
   type: NeckType;
   setType: Dispatch<SetStateAction<NeckType>>;
   config: NeckConfig;
+  geometry: NeckGeometry;
   // Tunnings
   tunings: Tunings;
   tuning: Tuning;
@@ -39,7 +41,8 @@ export interface AppContextProps {
 
 export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
   const [type, setType] = useStorage<NeckType>('app-user-guitar-type', 'guitar');
-  const { config } = useGuitarConfig(type);
+  const config = necks[type];
+  const geometry = useMemo(() => neckGeometry(config), [config]);
   const [tuning, setTuning] = useStorage<Tuning>(`app-user-${type}-tuning`, config.defaults.tuning);
   const [tonic, setTonic] = useStorage<BaseNote | ''>('app-user-tonic', 'C');
   const [mode, setMode] = useStorage<Mode | ''>('app-user-mode', 'chromatic');
@@ -62,21 +65,9 @@ export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
     }
   }, [type]);
 
-  const modeIntervals =
-    mode !== '' && mode in modesIntervals ? (modesIntervals[mode] as Interval[]) : [];
-
-  const modeNotes = useMemo(() => {
-    const tonicIndex = baseNotes.findIndex((n) => n === tonic);
-    const fromTonic = baseNotes.slice(tonicIndex, baseNotes.length);
-    const beforeTonic = baseNotes.slice(0, tonicIndex);
-    const tonicSorted = [...fromTonic, ...beforeTonic];
-    const modeHalfToneInterval = modesHTIntervals[mode as Mode] ?? [];
-    return tonicSorted.reduce(
-      (res, n, i) => (modeHalfToneInterval.includes(i) ? [...res, n] : res),
-      [] as BaseNote[]
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [type, tuning, mode, tonic]);
+  const scale = useMemo(() => (tonic && mode ? scaleOf(tonic, mode) : []), [tonic, mode]);
+  const modeNotes = useMemo(() => scale.map((d) => d.note), [scale]);
+  const modeIntervals = useMemo(() => scale.map((d) => d.interval), [scale]);
 
   useEffect(() => {
     if (!tuning) {
@@ -91,6 +82,7 @@ export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
         type,
         setType,
         config,
+        geometry,
         tuning,
         setTuning,
         tunings,

@@ -1,0 +1,37 @@
+# FretBoarder
+
+PWA React qui affiche une gamme/mode sur le manche d'un instrument à cordes (guitare, lap steel, basse, ukulélé). Usage principal : pratique de la lap steel. Clic sur une note = son (Tone.js). Préférences persistées en localStorage.
+
+## Commandes
+
+- `yarn start` : dev (http://localhost:4200)
+- `yarn verify` : typecheck + lint + tests — à lancer après tout changement, avant de dire "fait"
+- `yarn test` / `yarn typecheck` / `yarn lint` séparément si besoin ciblé ; `yarn build` seulement si on touche au build/PWA
+- Passer par `yarn <script>` : non réécrit par rtk, sortie complète. Un `npx eslint`/`npx tsc` direct est filtré par rtk (il a déjà masqué des erreurs) → `rtk proxy npx …`
+
+## Carte du code (lire seulement ce qui concerne la tâche)
+
+- `src/config/` — données métier pures : `notes.ts` (notes avec/sans octave), `modes.ts` (intervalles, modes, couleurs), `tunings.ts`, `necks.ts` (géométrie par instrument), `wording.ts` (libellés UI)
+- `src/lib/` — logique pure testée : `music.ts` (notes d'une corde, `scaleOf`, `noteAt`, `intervalBetween`), `neck.ts` (géométrie frettes/cordes)
+- `src/contexts/appContext.tsx` — état global (instrument, accordage, tonique, mode, affichage) + valeurs dérivées mémoïsées (`geometry`, `modeNotes`, `modeIntervals`)
+- `src/hooks/useStorage.ts` — useState persisté (clé par instrument pour l'accordage)
+- `src/components/Viewer/` — rendu du manche : `Neck` (SVG), `Scale` + `ScaleString` (notes positionnées en absolu par-dessus), `NoteMark` (pastille note/intervalle)
+- `src/components/ScaleSchema/` — schéma des intervalles du mode
+- `src/components/controls/` — sélecteurs (instrument, accordage, tonique, mode, affichage)
+- Types globaux ambiants dans `src/types/*.d.ts` (`Tuning`, `NeckConfig`, `CProps`…)
+
+## Conventions
+
+- TS strict, MUI v5 + styles `sx` dans `*.styles.ts` à côté du composant, imports absolus `src/...`
+- Prettier : 100 colonnes, simple quotes
+- Commits Conventional Commits (semantic-release sur `main` → CHANGELOG + merge vers `release`) : `feat:` déclenche une version mineure, `fix:` un patch
+- Lap steel : notes placées *sur* la frette (barre), pas entre deux frettes (`type === 'lapsteel'` dans `Scale`/`ScaleString`)
+- Logique musicale : la garder dans des fonctions pures testées (`*.test.ts` à côté), pas dans les composants (`src/lib/`)
+- Tests : unitaires à côté du fichier ; `src/App.test.tsx` = rendu complet en jsdom (Tone.js mocké), à étendre pour toute régression visible
+
+## Travail économe en tokens
+
+- Ne pas relire tout le projet : partir de la carte ci-dessus, `grep` ciblé, lire par plages de lignes
+- Dette technique et pistes connues : `docs/BACKLOG.md` — le consulter plutôt que ré-analyser, et le tenir à jour (cocher / ajouter)
+- Une tâche = un objectif ; petits commits ; pas de refactor opportuniste hors périmètre
+- Pas de sous-agents sauf demande explicite
