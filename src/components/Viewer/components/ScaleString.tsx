@@ -2,9 +2,9 @@ import NoteMark, { noteSize } from './NoteMark';
 
 import Box from '@mui/material/Box';
 import { FC } from 'react';
-import { BaseNote, Note, notes } from 'src/config/notes';
+import { BaseNote, Note } from 'src/config/notes';
 import { useAppContext } from 'src/contexts/appContext';
-import { useGuitarConfig } from 'src/hooks/useGuitarConfig';
+import { intervalBetween, pitchClass, stringNotes as notesOfString } from 'src/lib/music';
 import * as Tone from 'tone';
 
 type ScaleStringProps = {
@@ -15,15 +15,9 @@ type ScaleStringProps = {
 const synth = new Tone.PolySynth(Tone.Synth).toDestination();
 
 const ScaleString: FC<ScaleStringProps> = ({ stringNote, stringIndex }) => {
-  const { type, modeNotes, modeIntervals } = useAppContext();
-  const { config, stringPositions, fretPositions } = useGuitarConfig(type);
-
-  const fretCount = config.frets.count + 1;
-  const idx = notes.findIndex((n) => n === stringNote);
-  const fromIdx = notes.slice(idx, notes.length);
-  const beforeIdx = notes.slice(0, idx);
-  const rebased = [...fromIdx, ...beforeIdx];
-  const stringNotes = [...rebased, ...rebased].slice(0, fretCount);
+  const { type, tonic, config, geometry, modeNotes, modeIntervals } = useAppContext();
+  const { stringPositions, fretPositions } = geometry;
+  const stringNotes = notesOfString(stringNote, config.frets.count);
 
   const calculatePosition = (i: number) => {
     const caseNumber = i - 1;
@@ -48,11 +42,10 @@ const ScaleString: FC<ScaleStringProps> = ({ stringNote, stringIndex }) => {
   const isNoteInMode = (note: BaseNote) => modeNotes.includes(note);
 
   const noteInterval = (note: BaseNote) => {
-    const i = modeNotes.indexOf(note);
-    return i >= 0 ? modeIntervals[i] : undefined;
+    if (!tonic) return undefined;
+    const interval = intervalBetween(tonic, note);
+    return modeIntervals.includes(interval) ? interval : undefined;
   };
-
-  const formatNoteToDisplay = (note: Note) => note.replace(/\d/g, '') as BaseNote;
 
   return (
     <Box
@@ -64,7 +57,7 @@ const ScaleString: FC<ScaleStringProps> = ({ stringNote, stringIndex }) => {
       }}
     >
       {stringNotes.map((note, noteIndex) => {
-        const baseNote = note.replace(/\d/g, '') as BaseNote;
+        const baseNote = pitchClass(note);
 
         return (
           (noteIndex === 0 || isNoteInMode(baseNote)) && (
@@ -78,7 +71,7 @@ const ScaleString: FC<ScaleStringProps> = ({ stringNote, stringIndex }) => {
                 left: calculatePosition(noteIndex),
               }}
               emptyString={noteIndex === 0}
-              note={formatNoteToDisplay(note)}
+              note={baseNote}
               interval={noteInterval(baseNote)}
               onClick={() => playNote(note)}
             />

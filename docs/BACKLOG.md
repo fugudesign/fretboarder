@@ -19,13 +19,14 @@ Constats de l'audit du 2026-12-17. Cocher ce qui est fait, ajouter ce qui est d�
 ## Technique
 
 - [x] CI : job `verify` (verify + build) requis avant la release
-- [ ] Logique musicale dans les composants (`ScaleString`, `ScaleSchema`, `appContext.modeNotes`) → extraire dans `src/lib/` (fonctions pures testées) : notes d'une corde, intervalle d'une note, notes d'un mode
+- [x] Logique musicale extraite dans `src/lib/music.ts` + test de rendu `App.test.tsx`
 - [ ] `useStorage` fragile : réécrit la valeur au montage ; au changement d'instrument, un rendu avec l'accordage de l'ancien instrument ; `setValue` écrit sur une clé possiblement périmée
-- [ ] `useGuitarConfig` n'est pas un hook → renommer/déplacer (`getNeckGeometry`), mémoïser
+- [x] `useGuitarConfig` → `src/lib/neck.ts`, géométrie mémoïsée dans le contexte
+- [ ] Positionnement des notes (`calculatePosition` dans `ScaleString`, `type === 'lapsteel'` dupliqué dans `Scale`) → à sortir dans `lib/neck.ts`
 - [ ] Code mort : `src/utils/functions.ts`, `markers` dans `Neck.tsx`, dépendance `compare-versions`, `.env` (Netlify), `App.processUpdates` (vide le localStorage si `app-version`)
 - [ ] `AppContextProps` en `any`, `tunings` typés via `as Tunings` (perd les clés)
 - [ ] Synth Tone.js créé au chargement du module (`ScaleString`) — un par app, à centraliser
-- [ ] Dépendances anciennes : Vite 4, TS 4.9, Vitest 0.25, ESLint 8, MUI 5, React 18 → montée de version par étapes
+- [ ] Dépendances anciennes : Vite 4, TS 4.9, Vitest 0.25, ESLint 8, MUI 5, React 18 → montée de version par étapes (Vitest récent : supprimer `NODE_OPTIONS=--no-experimental-webstorage` des scripts, contournement Node ≥ 25)
 - [ ] `nodePolyfills` probablement inutile ; vérifier poids du bundle (precache ~1 Mo)
 - [ ] `README.md` minimal
 

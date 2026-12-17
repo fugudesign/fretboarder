@@ -1,4 +1,3 @@
-import { useGuitarConfig } from 'src/hooks/useGuitarConfig';
 import { chromaticCellIntervals, Interval, modesHTIntervals, modesIntervals } from './modes';
 import necks, { neckTypes } from './necks';
 import { notes } from './notes';
@@ -36,19 +35,5 @@ describe('modes', () => {
     const ht = ints.map((i) => chromaticCellIntervals[i as Interval]);
     expect(ht).toEqual([...ht].sort((a, b) => a - b));
     expect(modesHTIntervals[mode as keyof typeof modesHTIntervals]).toEqual(ht);
-  });
-});
-
-describe('useGuitarConfig (calcul pur)', () => {
-  it.each(neckTypes)('%s : frettes croissantes, dans le manche, espacement décroissant', (type) => {
-    const { fretPositions, stringPositions, config } = useGuitarConfig(type);
-    expect(fretPositions).toHaveLength(config.frets.count + 1);
-    const gaps = fretPositions.slice(1).map((p, i) => p - fretPositions[i]);
-    gaps.forEach((g, i) => {
-      expect(g).toBeGreaterThan(0);
-      if (i > 0) expect(g).toBeLessThan(gaps[i - 1]);
-    });
-    expect(fretPositions[fretPositions.length - 1]).toBeLessThanOrEqual(config.board.width);
-    expect(stringPositions).toHaveLength(config.strings.sizes.length);
   });
 });

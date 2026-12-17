@@ -3,11 +3,10 @@ import { FC } from 'react';
 import clsx from 'clsx';
 import sx from '../Viewer.styles';
 import { useAppContext } from 'src/contexts/appContext';
-import { useGuitarConfig } from 'src/hooks/useGuitarConfig';
 
 const Neck: FC = () => {
-  const { type } = useAppContext();
-  const { config, stringPositions, fretPositions } = useGuitarConfig(type);
+  const { config, geometry } = useAppContext();
+  const { stringPositions, fretPositions } = geometry;
 
   const fingerboard = (
     <rect

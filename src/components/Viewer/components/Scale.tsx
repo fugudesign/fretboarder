@@ -4,13 +4,12 @@ import { Circle as CircleIcon } from '@mui/icons-material';
 import Box from '@mui/material/Box';
 import { FC } from 'react';
 import { useAppContext } from 'src/contexts/appContext';
-import { useGuitarConfig } from 'src/hooks/useGuitarConfig';
 import sx from '../Viewer.styles';
 import ScaleString from './ScaleString';
 
 const Scale: FC = () => {
-  const { type, tuning } = useAppContext();
-  const { config, fretPositions } = useGuitarConfig(type);
+  const { type, tuning, config, geometry } = useAppContext();
+  const { fretPositions } = geometry;
   const tuningNotes = tuning.notes;
 
   return (

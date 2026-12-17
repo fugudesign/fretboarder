@@ -12,8 +12,8 @@ PWA React qui affiche une gamme/mode sur le manche d'un instrument à cordes (gu
 ## Carte du code (lire seulement ce qui concerne la tâche)
 
 - `src/config/` — données métier pures : `notes.ts` (notes avec/sans octave), `modes.ts` (intervalles, modes, couleurs), `tunings.ts`, `necks.ts` (géométrie par instrument), `wording.ts` (libellés UI)
-- `src/contexts/appContext.tsx` — état global (instrument, accordage, tonique, mode, affichage) + calcul `modeNotes`
-- `src/hooks/useGuitarConfig.ts` — calcul pur des positions de frettes/cordes (malgré le nom, aucun hook React)
+- `src/lib/` — logique pure testée : `music.ts` (notes d'une corde, `scaleOf`, `noteAt`, `intervalBetween`), `neck.ts` (géométrie frettes/cordes)
+- `src/contexts/appContext.tsx` — état global (instrument, accordage, tonique, mode, affichage) + valeurs dérivées mémoïsées (`geometry`, `modeNotes`, `modeIntervals`)
 - `src/hooks/useStorage.ts` — useState persisté (clé par instrument pour l'accordage)
 - `src/components/Viewer/` — rendu du manche : `Neck` (SVG), `Scale` + `ScaleString` (notes positionnées en absolu par-dessus), `NoteMark` (pastille note/intervalle)
 - `src/components/ScaleSchema/` — schéma des intervalles du mode
@@ -26,7 +26,8 @@ PWA React qui affiche une gamme/mode sur le manche d'un instrument à cordes (gu
 - Prettier : 100 colonnes, simple quotes
 - Commits Conventional Commits (semantic-release sur `main` → CHANGELOG + merge vers `release`) : `feat:` déclenche une version mineure, `fix:` un patch
 - Lap steel : notes placées *sur* la frette (barre), pas entre deux frettes (`type === 'lapsteel'` dans `Scale`/`ScaleString`)
-- Logique musicale : la garder dans des fonctions pures testées (`*.test.ts` à côté), pas dans les composants
+- Logique musicale : la garder dans des fonctions pures testées (`*.test.ts` à côté), pas dans les composants (`src/lib/`)
+- Tests : unitaires à côté du fichier ; `src/App.test.tsx` = rendu complet en jsdom (Tone.js mocké), à étendre pour toute régression visible
 
 ## Travail économe en tokens
 

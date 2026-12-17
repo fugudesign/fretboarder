@@ -7,9 +7,9 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "NODE_OPTIONS=--no-experimental-webstorage vitest run",
     "gen:pwa": "npx pwa-asset-generator ./src/pwa/icon.svg ./public/icons --index ./index.html --manifest ./src/pwa/manifest.json --path-override /icons --favicon --background '#8D8232'",
-    "test:watch": "vitest",
+    "test:watch": "NODE_OPTIONS=--no-experimental-webstorage vitest",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
     "lint": "eslint src --ext .ts,.tsx",
     "verify": "yarn typecheck && yarn lint && yarn test"
