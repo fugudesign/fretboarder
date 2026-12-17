@@ -2,6 +2,8 @@
 
 PWA React qui affiche une gamme/mode sur le manche d'un instrument à cordes (guitare, lap steel, basse, ukulélé). Usage principal : pratique de la lap steel. Clic sur une note = son (Tone.js). Préférences persistées en localStorage.
 
+Principes produit : très simple, pas d'usine à gaz ; desktop autant que mobile (portrait et paysage) ; style léger, moderne sans être mainstream.
+
 ## Commandes
 
 - `yarn start` : dev (http://localhost:4200)
@@ -32,6 +34,8 @@ PWA React qui affiche une gamme/mode sur le manche d'un instrument à cordes (gu
 ## Travail économe en tokens
 
 - Ne pas relire tout le projet : partir de la carte ci-dessus, `grep` ciblé, lire par plages de lignes
-- Dette technique et pistes connues : `docs/BACKLOG.md` — le consulter plutôt que ré-analyser, et le tenir à jour (cocher / ajouter)
+- Suivi = GitHub Issues (labels `idée`/`feature`/`tech`/`données`/`bug`, milestones « Refonte UI », « Socle technique ») : `gh issue list`, puis `gh issue view N` sur la seule issue traitée — ne pas ré-analyser le code pour retrouver la dette
+- Nouvelle idée ou dette découverte → `gh issue create` ; commit qui règle une issue → `(closes #N)` dans le message
+- Grosse feature : spec courte `docs/specs/<feature>.md` liée à l'issue, validée avant d'implémenter
 - Une tâche = un objectif ; petits commits ; pas de refactor opportuniste hors périmètre
 - Pas de sous-agents sauf demande explicite
