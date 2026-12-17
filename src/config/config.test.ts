@@ -19,6 +19,14 @@ describe('tunings', () => {
       expect(t.notes).toHaveLength(stringCount);
       t.notes.forEach((n) => expect(notes).toContain(n));
     });
+
+    // Le ukulélé est réentrant (corde de sol aiguë) : ordre libre
+    if (type !== 'ukulele') {
+      it.each(Object.entries(tuningsByNeck[type]))('%s : cordes de la plus grave à la plus aiguë', (_, t) => {
+        const pitches = t.notes.map((n) => notes.indexOf(n));
+        expect(pitches).toEqual([...pitches].sort((a, b) => a - b));
+      });
+    }
   });
 });
 

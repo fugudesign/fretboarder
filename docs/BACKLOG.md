@@ -12,7 +12,7 @@ Constats de l'audit du 2026-12-17. Cocher ce qui est fait, ajouter ce qui est d�
 
 ## Données à vérifier (avis de Vincent nécessaire)
 
-- [ ] Lap steel `D6` : `D3 A3 D3 F#3 B4 D4` redescend → proposé `D3 A3 D4 F#4 B4 D5` (en attente de validation)
+- [x] Lap steel `D6` corrigé en `D3 A3 D4 F#4 B4 D5` + test d'ordre des cordes
 - [ ] Lap steel `D7` : `['D3','C4','D4','F#4','A4','D5']` — à confirmer
 - [ ] `wording.ts` / nom de mode `myxolidian` (orthographe : mixolydian)
 
