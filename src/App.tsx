@@ -5,14 +5,6 @@ import theme from './config/theme';
 import { AppContextProvider } from './contexts/appContext';
 
 export function App() {
-  const processUpdates = () => {
-    if (localStorage.getItem('app-version')) {
-      localStorage.clear();
-    }
-  };
-
-  processUpdates();
-
   return (
     <AppContextProvider>
       <ThemeProvider theme={theme}>

@@ -11,10 +11,10 @@ PWA React qui affiche une gamme/mode sur le manche d'un instrument à cordes (gu
 
 ## Carte du code (lire seulement ce qui concerne la tâche)
 
-- `src/config/` — données métier pures : `notes.ts` (notes avec/sans octave), `modes.ts` (intervalles, modes, couleurs), `tunings.ts`, `necks.ts` (géométrie par instrument), `wording.ts` (libellés UI)
+- `src/config/` — données métier pures : `notes.ts` (notes avec/sans octave), `modes.ts` (intervalles, modes, couleurs), `tunings.ts`, `necks.ts` (géométrie + accordages par instrument), `wording.ts` (libellés UI)
 - `src/lib/` — logique pure testée : `music.ts` (notes d'une corde, `scaleOf`, `noteAt`, `intervalBetween`), `neck.ts` (géométrie frettes/cordes)
 - `src/contexts/appContext.tsx` — état global (instrument, accordage, tonique, mode, affichage) + valeurs dérivées mémoïsées (`geometry`, `modeNotes`, `modeIntervals`)
-- `src/hooks/useStorage.ts` — useState persisté (clé par instrument pour l'accordage)
+- `src/hooks/useStorage.ts` — useState persisté sous clé fixe ; l'accordage est stocké par id et par instrument (`app-user-tunings`), résolu depuis `NeckConfig.tunings`
 - `src/components/Viewer/` — rendu du manche : `Neck` (SVG), `Scale` + `ScaleString` (notes positionnées en absolu par-dessus), `NoteMark` (pastille note/intervalle)
 - `src/components/ScaleSchema/` — schéma des intervalles du mode
 - `src/components/controls/` — sélecteurs (instrument, accordage, tonique, mode, affichage)

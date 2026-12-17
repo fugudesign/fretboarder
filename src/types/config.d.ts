@@ -1,8 +1,6 @@
 import { Necks } from '../config/necks';
 
 declare global {
-  type TuningType = BaseNote[];
-
   type Tuning = {
     name: string;
     notes: Note[];

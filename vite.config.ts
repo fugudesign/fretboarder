@@ -1,7 +1,6 @@
 /// <reference types="vitest" />
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { VitePWA } from 'vite-plugin-pwa';
 import viteTsConfigPaths from 'vite-tsconfig-paths';
 
@@ -18,7 +17,6 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    nodePolyfills(),
     viteTsConfigPaths({
       root: './',
     }),

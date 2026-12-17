@@ -1,4 +1,4 @@
-import { createContext, Dispatch, SetStateAction, useCallback, useContext, useMemo } from 'react';
+import { createContext, Dispatch, PropsWithChildren, SetStateAction, useCallback, useContext, useMemo } from 'react';
 import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes';
 import { Interval, Mode } from 'src/config/modes';
 import necks, { neckTypes } from 'src/config/necks';
@@ -51,12 +51,7 @@ const migrateLegacyTunings = (): TuningIds =>
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);
 
-export interface AppContextProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  [propName: string]: any;
-}
-
-export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
+export const AppContextProvider = ({ children }: PropsWithChildren) => {
   const [type, setType] = useStorage<NeckType>('app-user-guitar-type', 'guitar');
   const config = necks[type];
   const geometry = useMemo(() => neckGeometry(config), [config]);
@@ -102,7 +97,6 @@ export const AppContextProvider = ({ children, ...props }: AppContextProps) => {
         displayMode,
         setDisplayMode,
       }}
-      {...props}
     >
       {children}
     </AppContext.Provider>

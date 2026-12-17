@@ -20,14 +20,15 @@ Constats de l'audit du 2026-12-17. Cocher ce qui est fait, ajouter ce qui est d�
 
 - [x] CI : job `verify` (verify + build) requis avant la release
 - [x] Logique musicale extraite dans `src/lib/music.ts` + test de rendu `App.test.tsx`
-- [ ] `useStorage` fragile : réécrit la valeur au montage ; au changement d'instrument, un rendu avec l'accordage de l'ancien instrument ; `setValue` écrit sur une clé possiblement périmée
+- [x] `useStorage` simplifié (clé fixe) ; accordage stocké par id → plus de rendu avec l'accordage de l'instrument précédent, corrections de données prises en compte, migration des anciennes clés
 - [x] `useGuitarConfig` → `src/lib/neck.ts`, géométrie mémoïsée dans le contexte
 - [ ] Positionnement des notes (`calculatePosition` dans `ScaleString`, `type === 'lapsteel'` dupliqué dans `Scale`) → à sortir dans `lib/neck.ts`
-- [ ] Code mort : `src/utils/functions.ts`, `markers` dans `Neck.tsx`, dépendance `compare-versions`, `.env` (Netlify), `App.processUpdates` (vide le localStorage si `app-version`)
-- [ ] `AppContextProps` en `any`, `tunings` typés via `as Tunings` (perd les clés)
+- [x] Code mort supprimé (`utils/functions.ts`, `markers`, `processUpdates`, types inutilisés) + dépendances inutilisées (`compare-versions`, `vite-plugin-node-polyfills`, `vite-plugin-eslint`, `@vitest/ui`, `@vitest/coverage-c8`, `react-test-renderer`)
+- [x] `AppContextProps` en `any` → `PropsWithChildren`
+- [ ] `tunings` typés via `as Tunings` (perd les clés)
 - [ ] Synth Tone.js créé au chargement du module (`ScaleString`) — un par app, à centraliser
 - [ ] Dépendances anciennes : Vite 4, TS 4.9, Vitest 0.25, ESLint 8, MUI 5, React 18 → montée de version par étapes (Vitest récent : supprimer `NODE_OPTIONS=--no-experimental-webstorage` des scripts, contournement Node ≥ 25)
-- [ ] `nodePolyfills` probablement inutile ; vérifier poids du bundle (precache ~1 Mo)
+- [ ] Bundle JS ~670 Ko (MUI + Emotion + Tone.js) → à réduire avec la migration UI
 - [ ] `README.md` minimal
 
 ## Fonctionnel (pistes, à discuter)
