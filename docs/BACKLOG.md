@@ -12,13 +12,13 @@ Constats de l'audit du 2026-12-17. Cocher ce qui est fait, ajouter ce qui est d�
 
 ## Données à vérifier (avis de Vincent nécessaire)
 
-- [ ] Lap steel `D6` : `['D3','A3','D3','F#3','B4','D4']` — D3 en double et B4 une octave trop haut ?
+- [ ] Lap steel `D6` : `D3 A3 D3 F#3 B4 D4` redescend → proposé `D3 A3 D4 F#4 B4 D5` (en attente de validation)
 - [ ] Lap steel `D7` : `['D3','C4','D4','F#4','A4','D5']` — à confirmer
 - [ ] `wording.ts` / nom de mode `myxolidian` (orthographe : mixolydian)
 
 ## Technique
 
-- [ ] CI : aucune vérification avant release → ajouter un job `yarn verify` (et build) avant semantic-release
+- [x] CI : job `verify` (verify + build) requis avant la release
 - [ ] Logique musicale dans les composants (`ScaleString`, `ScaleSchema`, `appContext.modeNotes`) → extraire dans `src/lib/` (fonctions pures testées) : notes d'une corde, intervalle d'une note, notes d'un mode
 - [ ] `useStorage` fragile : réécrit la valeur au montage ; au changement d'instrument, un rendu avec l'accordage de l'ancien instrument ; `setValue` écrit sur une clé possiblement périmée
 - [ ] `useGuitarConfig` n'est pas un hook → renommer/déplacer (`getNeckGeometry`), mémoïser
