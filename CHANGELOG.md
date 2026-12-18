@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/fugudesign/fretboarder/compare/v1.4.0...v1.5.0) (2026-12-18)
+
+
+### Features
+
+* upgrade to React 19 and move theme to CSS variables ([#25](https://github.com/fugudesign/fretboarder/issues/25)) ([1557716](https://github.com/fugudesign/fretboarder/commit/15577164f18e5c77c8e5edae9b4b5ce514999cf0)), closes [#14](https://github.com/fugudesign/fretboarder/issues/14)
+
 # [1.4.0](https://github.com/fugudesign/fretboarder/compare/v1.3.3...v1.4.0) (2026-12-18)
 
 

@@ -1,4 +1,3 @@
-import { Theme } from '@mui/material';
 import { noteSize } from '../Viewer/components/NoteMark';
 
 export default {
@@ -23,8 +22,7 @@ export default {
         right: 0,
         width: '100px',
         zIndex: 10,
-        background: (theme: Theme) =>
-          `linear-gradient(to right, ${theme.palette.background.default}00, ${theme.palette.background.default}FF)`,
+        background: 'linear-gradient(to right, transparent, var(--bg))',
       },
     },
   },
