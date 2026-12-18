@@ -35,8 +35,12 @@ Principes produit : très simple, pas d'usine à gaz ; desktop autant que mobile
 
 - Ne pas relire tout le projet : partir de la carte ci-dessus, `grep` ciblé, lire par plages de lignes
 - Suivi = GitHub Issues (labels `idée`/`feature`/`tech`/`données`/`bug`, milestones « Refonte UI », « Socle technique ») : `gh issue list`, puis `gh issue view N` sur la seule issue traitée — ne pas ré-analyser le code pour retrouver la dette
-- Nouvelle idée ou dette découverte → `gh issue create --project FretBoarder` ; commit qui règle une issue → `(closes #N)` dans le message
-- Kanban = projet GitHub « FretBoarder » (fugudesign, n° 5, Status Todo / In Progress / Done) : commencer une issue → label `en cours` + Status « In Progress » (`gh project item-edit`) ; issue fermée → « Done » automatiquement (workflow du projet), retirer le label `en cours`
+- Nouvelle idée ou dette découverte → `gh issue create --project FretBoarder` 
+- Kanban = projet GitHub « FretBoarder » (fugudesign, n° 5, Status Todo / In Progress / Done), statuts automatiques via le circuit par pull request :
+  - une branche par issue (`feat/…`, `fix/…`, `docs/…`), jamais de commit direct sur `main`
+  - PR dès le début, avec `Closes #N` dans la description → l'issue passe « In Progress »
+  - titre de PR en Conventional Commits : fusion par écrasement (`gh pr merge --squash`), le titre devient le message du commit lu par semantic-release
+  - fusion → issue fermée → « Done »
 - Grosse feature : spec courte `docs/specs/<feature>.md` liée à l'issue, validée avant d'implémenter
 - Une tâche = un objectif ; petits commits ; pas de refactor opportuniste hors périmètre
 - Pas de sous-agents sauf demande explicite
