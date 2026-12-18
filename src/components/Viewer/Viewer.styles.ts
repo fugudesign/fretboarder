@@ -1,4 +1,3 @@
-import { Theme } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { noteSize } from './components/NoteMark';
 
@@ -84,11 +83,11 @@ export default {
       position: 'relative',
 
       '& rect': {
-        fill: (theme: Theme) => theme.palette.primary.main,
+        fill: 'var(--olive)',
       },
       '& text': {
         position: 'relative',
-        fill: (theme: Theme) => theme.palette.primary.contrastText,
+        fill: '#fff',
         fontSize: '0.95em',
         fontWeight: 900,
       },
