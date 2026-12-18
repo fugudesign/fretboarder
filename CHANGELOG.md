@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/fugudesign/fretboarder/compare/v1.3.3...v1.4.0) (2026-12-18)
+
+
+### Features
+
+* update the installed PWA at opening, under a launch screen ([e6b4350](https://github.com/fugudesign/fretboarder/commit/e6b43502f49c054abcc6a17256d4fd49dc0fba40)), closes [#21](https://github.com/fugudesign/fretboarder/issues/21)
+
 ## [1.3.3](https://github.com/fugudesign/fretboarder/compare/v1.3.2...v1.3.3) (2026-12-17)
 
 
