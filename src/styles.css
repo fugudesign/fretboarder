@@ -1,3 +1,5 @@
+@import './theme.css';
+
 html,
 body,
 main {
@@ -7,4 +9,13 @@ main {
 
 * {
   box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
