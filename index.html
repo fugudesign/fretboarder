@@ -46,8 +46,27 @@
     <link rel="apple-touch-startup-image" href="/icons/apple-splash-1334-750.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
     <link rel="apple-touch-startup-image" href="/icons/apple-splash-640-1136.jpg" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
     <link rel="apple-touch-startup-image" href="/icons/apple-splash-1136-640.jpg" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+    <style>
+      /* Écran de lancement de l'app installée (src/pwa/launch.ts, docs/specs/pwa-update.md) */
+      #launch { display: none; }
+      html[data-launch] #launch {
+        position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 20px; background: #827717; color: #f4f1e1;
+        font: 500 14px 'Circular Std', system-ui, sans-serif;
+      }
+      #launch p { margin: 0; min-height: 1.4em; opacity: 0.85; }
+      #launch p span { display: none; }
+      html[data-update='checking'] #launch .checking,
+      html[data-update='installing'] #launch .installing { display: inline; }
+    </style>
   </head>
   <body>
+    <div id="launch" aria-live="polite">
+      <svg width="88" height="88" viewBox="0 0 48 48" role="img" aria-label="FretBoarder">
+        <path fill="#F4F1E1" fill-rule="evenodd" d="M24.0 11.27C16.83 11.27 11.22 16.54 11.22 23.99C11.22 31.45 16.83 36.77 24.0 36.77C31.20 36.77 36.77 31.45 36.77 23.99C36.77 16.54 31.20 11.27 24.0 11.27Z M24.0 31.0 C22.7 31.0 20.7 27.1 18.8 24.0 C17.5 21.5 18.3 18.2 24.0 18.2 C29.7 18.2 30.5 21.5 29.2 24.0 C27.3 27.1 25.3 31.0 24.0 31.0Z"/>
+      </svg>
+      <p><span class="checking">Vérification des mises à jour…</span><span class="installing">Installation de la mise à jour…</span></p>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

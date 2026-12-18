@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 import viteTsConfigPaths from 'vite-tsconfig-paths';
+import { launchScript } from './src/pwa/launch';
 
 export default defineConfig({
   cacheDir: './node_modules/.vite/fretboarder',
@@ -19,15 +20,27 @@ export default defineConfig({
     viteTsConfigPaths({
       root: './',
     }),
+    {
+      // L'écran de lancement décide avant le premier affichage (src/pwa/launch.ts).
+      name: 'fretboarder:launch',
+      transformIndexHtml: () => [
+        { tag: 'script', children: launchScript(), injectTo: 'head-prepend' },
+      ],
+    },
     VitePWA({
+      // skipWaiting + clientsClaim ; l'enregistrement et la mise à jour à l'ouverture sont les
+      // nôtres (src/pwa/register.ts, docs/specs/pwa-update.md).
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      injectRegister: false,
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
-        cleanupOutdatedCaches: false,
+        cleanupOutdatedCaches: true,
+        // La nouvelle version prend la main dès son installation (src/pwa/register.ts).
+        skipWaiting: true,
+        clientsClaim: true,
         sourcemap: true,
       },
       manifest: {
