@@ -14,20 +14,29 @@
   align-items: safe center;
   min-width: 0;
   padding: 2px 20px;
-  overflow: auto hidden;
+  overflow: auto;
+  /* Taille de référence pour plafonner l'écart entre cordes (unités cqw / cqh) */
+  container-type: size;
 }
 
 /* Horizontal : toute la largeur, et au moins la longueur choisie (il défile en dessous) */
+/*
+ * Horizontal : l'écart entre cordes est plafonné à la hauteur du cadre (marges comprises) ; le manche
+ * tient en hauteur et ne défile qu'en long.
+ */
 .root:not(.vertical) .scroller > :global(.viewer) {
+  --gap: min(var(--string-gap, 38px), calc((100cqh - 56px) / var(--across-gaps)));
+
   width: 100%;
   min-width: var(--neck-span);
+  /* Marge invisible au-dessus, égale à celle des numéros de case dessous : manche centré */
+  margin: 28px 0;
 }
 
 .vertical .scroller {
   align-items: flex-start;
   justify-content: safe center;
   padding: 14px 0;
-  overflow: hidden auto;
 }
 
 .vertical .scroller > :global(.viewer) {

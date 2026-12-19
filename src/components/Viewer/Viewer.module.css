@@ -21,12 +21,15 @@
 
 /*
  * Vertical : la largeur en travers, la longueur donnée par le cadre. Numéros de case à gauche, et une
- * marge invisible symétrique à droite pour que le manche paraisse centré.
+ * marge invisible égale à droite pour que le manche soit centré. L'écart entre cordes est plafonné à
+ * la largeur du cadre (unités de conteneur) : le manche tient toujours, centré, sans être coupé.
  */
 .vertical {
+  --gap: min(var(--string-gap, 38px), calc((100cqw - 56px) / var(--across-gaps)));
+
   width: calc(var(--gap) * var(--across-gaps));
   height: 1180px;
-  margin: 0 40px;
+  margin: 0 28px;
 }
 
 .viewer[data-wood='medium'] {
