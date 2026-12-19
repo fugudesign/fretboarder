@@ -27,7 +27,7 @@ const en = {
     dorian: 'Dorian',
     locrian: 'Locrian',
     lydian: 'Lydian',
-    myxolidian: 'Myxolidian',
+    myxolidian: 'Mixolydian',
     phrygian: 'Phrygian',
   },
   intervals: {
