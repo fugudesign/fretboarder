@@ -28,7 +28,7 @@ dès l'ouverture.
 
 | Jeton   | Sombre (défaut)  | Clair               |
 | ------- | ---------------- | ------------------- |
-| `bg`    | `#161412`        | `#EFEEE6`           |
+| `bg`    | `#161412`        | `#E8E7DE`           |
 | `panel` | `#262320`        | `#FAF9F4`           |
 | `sunk`  | `#302C28`        | `#E2E1D7`           |
 | `segOn` | `#3F3A35`        | `#FFFFFF`           |
@@ -37,12 +37,24 @@ dès l'ouverture.
 | `muted` | `#ABA598`        | `#5C6052`           |
 | `scrim` | `rgba(0,0,0,.6)` | `rgba(27,29,22,.4)` |
 
-Volet des réglages (desktop) : `#262320` dans les deux thèmes. Accent (tonique sélectionnée,
-curseurs) : citron `#D4E157`.
+Volet tonique / gamme (desktop) : fond `panel`, comme le bloc du manche et la légende ; boutons de
+tonique sur `bg` en clair, tonique choisie en blanc sur olive (les couleurs du bandeau). Citron
+`#D4E157` : contours de focus. Curseurs : remplissage et bouton `ink` en sombre ; remplissage
+`muted` et bouton blanc en clair.
+
+Contraste fond / blocs (`bg` / `panel`) d'environ 1,18 dans les deux thèmes.
 
 ### Bois du manche
 
-Ébène `#1E1B18` (défaut), palissandre `#3B2620`, érable torréfié `#6B4426`. Repères : nacre atténuée
+Trois teintes, indépendantes du thème mais plus claires en clair :
+
+| Teinte          | Sombre    | Clair     |
+| --------------- | --------- | --------- |
+| Sombre (défaut) | `#1E1B18` | `#3A322C` |
+| Moyen           | `#3B2620` | `#6B4A35` |
+| Clair           | `#6B4426` | `#9C7350` |
+
+Les anciens noms enregistrés (ébène, palissandre, érable) sont repris en teinte. Repères : nacre atténuée
 (crème à ~17 %), entre deux cordes, au milieu des cases sur tous les instruments (lap steel compris),
 double point à la 12e et 24e. Filet de 1 px autour du bois (crème 7 % en sombre, foncé 10 % en clair).
 
@@ -68,7 +80,8 @@ De haut en bas, espace de **20 px** entre et autour des modules, **24 px** à l'
 2. **Volet** gris chaud accroché sous le bandeau (niveau musique) : les 12 toniques et la gamme sur une
    ligne ; une poignée en bas le replie ou le déplie.
 3. **Bloc du manche** : en haut à gauche Notes / Intervalles ; en haut à droite curseurs Longueur
-   (100–250 %) et Largeur (75–150 %). Fondus de bord quand le manche déborde.
+   (100–250 % du bloc, 1120 px au moins) et Largeur (75–150 %, écart entre cordes de 38 px à 100 %).
+   Fondus de bord quand le manche déborde.
 4. **Légende** sur une ligne, centrée : pastille d'intervalle, note, nom du degré.
 5. **Barre d'onglets en bas** : logo à gauche, onglets centrés (Manche, Accords, Progressions,
    Harmonie, Accordeur), engrenage à droite.
@@ -110,7 +123,8 @@ Chaque lot est livrable seul, `yarn verify` vert, testé sur appareil.
 2. **Manche** : rendu du manche (bois, repères, filet, frettes réalistes ou régulières), pastilles et
    palettes, positionnement dans `src/lib/neck.ts` (#16), gaucher (#13).
 3. **Cadre desktop** : bandeau, volet, bloc du manche avec ses barres d'outils, légende, barre
-   d'onglets, modale Réglages (#11).
+   d'onglets, modale Réglages (#11). Libellés en anglais, comme le reste de l'app. Sous 1024 px,
+   l'ancien cadre reste en place jusqu'au lot 4.
 4. **Cadre mobile** : en-tête, barre d'icônes, panneaux, plein écran (#12).
 5. **Nettoyage** : retrait de MUI / Emotion et des composants remplacés (#14), icônes PWA et écrans
    de démarrage iOS régénérés, écran de lancement (#21) à l'identité finale.

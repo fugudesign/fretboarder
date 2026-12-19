@@ -32,7 +32,7 @@
 /* Corde à vide, hors du bois : la corde ne traverse pas la pastille */
 .open {
   border: 2px solid var(--note-bg);
-  background: var(--neck-bg);
+  background: var(--neck-bg, var(--bg));
   color: var(--ink);
   box-shadow: none;
 }
@@ -40,6 +40,6 @@
 /* Corde à vide hors de la gamme */
 .ghost {
   border: 1.5px dashed var(--ghost-line);
-  background: var(--neck-bg);
+  background: var(--neck-bg, var(--bg));
   color: var(--ghost);
 }
