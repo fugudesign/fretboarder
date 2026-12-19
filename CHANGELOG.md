@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/fugudesign/fretboarder/compare/v1.5.1...v1.6.0) (2026-12-19)
+
+
+### Features
+
+* redraw the neck with wood, palettes and left-handed mode ([#26](https://github.com/fugudesign/fretboarder/issues/26)) ([e26f17d](https://github.com/fugudesign/fretboarder/commit/e26f17d4ed0b9f82d4f9cff05cee07113729f65d)), closes [#16](https://github.com/fugudesign/fretboarder/issues/16) [#13](https://github.com/fugudesign/fretboarder/issues/13) [#14](https://github.com/fugudesign/fretboarder/issues/14)
+
 ## [1.5.1](https://github.com/fugudesign/fretboarder/compare/v1.5.0...v1.5.1) (2026-12-19)
 
 

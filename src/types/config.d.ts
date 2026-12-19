@@ -11,25 +11,18 @@ declare global {
   type NeckType = Necks;
 
   interface NeckConfig {
-    board: {
-      width: number;
-      height: number;
+    frets: {
+      count: number;
     };
     markers: {
       numbers: number[];
-      size: number;
-    };
-    nut: {
-      width: number;
-    };
-    frets: {
-      count: number;
-      width: number;
     };
     strings: {
+      /** Épaisseur de chaque corde en px, dans l'ordre de l'accordage */
       sizes: number[];
-      margin: number;
     };
+    /** Notes jouées sur la frette (barre de lap steel), pas au milieu de la case */
+    onFret?: boolean;
     tunings: Tunings;
     defaults: {
       /** Clé dans `tunings` */

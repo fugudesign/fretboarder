@@ -1,27 +1,5 @@
-import {
-  cyan,
-  grey,
-  indigo,
-  lightGreen,
-  orange,
-  purple,
-  red,
-  yellow,
-} from '@mui/material/colors';
-
 export type Interval =
-  | 'T'
-  | 'b2'
-  | 'M2'
-  | 'b3'
-  | 'M3'
-  | 'P4'
-  | 'b5'
-  | 'P5'
-  | 'b6'
-  | 'M6'
-  | 'b7'
-  | 'M7';
+  'T' | 'b2' | 'M2' | 'b3' | 'M3' | 'P4' | 'b5' | 'P5' | 'b6' | 'M6' | 'b7' | 'M7';
 
 /**
  * Chromatic scale with half-tone intervals
@@ -56,36 +34,24 @@ export const chromaticHTI = {
   M7: 16,
 };
 
-export const colorsOfHTI = {
-  T: [grey[900], 'background.default'],
-  b2: [yellow[700], 'background.default'],
-  M2: [yellow[500], 'background.default'],
-  b3: [red[700], 'background.default'],
-  M3: [red[500], 'background.default'],
-  P4: [cyan[500], 'background.default'],
-  b5: [orange[700], 'background.default'],
-  P5: [lightGreen[500], 'background.default'],
-  b6: [purple[600], 'background.default'],
-  M6: [purple[400], 'background.default'],
-  b7: [indigo[600], 'background.default'],
-  M7: [indigo[400], 'background.default'],
+/** Libellés courts des pastilles en mode Intervalles. */
+export const intervalLabels: Record<Interval, string> = {
+  T: 'T',
+  b2: 'b2',
+  M2: '2',
+  b3: 'b3',
+  M3: '3',
+  P4: '4',
+  b5: 'b5',
+  P5: '5',
+  b6: 'b6',
+  M6: '6',
+  b7: 'b7',
+  M7: '7',
 };
 
 export const modesIntervals = {
-  chromatic: [
-    'T',
-    'b2',
-    'M2',
-    'b3',
-    'M3',
-    'P4',
-    'b5',
-    'P5',
-    'b6',
-    'M6',
-    'b7',
-    'M7',
-  ],
+  chromatic: ['T', 'b2', 'M2', 'b3', 'M3', 'P4', 'b5', 'P5', 'b6', 'M6', 'b7', 'M7'],
   major: ['T', 'M2', 'M3', 'P4', 'P5', 'M6', 'M7'],
   majorPentatonic: ['T', 'M2', 'M3', 'P5', 'M6'],
   minor: ['T', 'M2', 'b3', 'P4', 'P5', 'b6', 'b7'],
