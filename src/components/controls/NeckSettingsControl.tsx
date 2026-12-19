@@ -1,6 +1,5 @@
 import { FC } from 'react';
 import { orientations, paletteNames, spacings, woods } from 'src/config/neckSettings';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import css from './NeckSettingsControl.module.css';
 
@@ -38,7 +37,7 @@ const Setting = <T extends string>({
  * bandeau, le reste la modale Réglages.
  */
 const NeckSettingsControl: FC = () => {
-  const { lefty, setLefty, wood, setWood, spacing, setSpacing, palette, setPalette } =
+  const { wording, lefty, setLefty, wood, setWood, spacing, setSpacing, palette, setPalette } =
     useAppContext();
 
   return (

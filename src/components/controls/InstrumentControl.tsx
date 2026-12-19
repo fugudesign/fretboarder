@@ -6,7 +6,6 @@ import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import { neckTypes } from 'src/config/necks';
 import { useAppContext } from 'src/contexts/appContext';
-import wording from 'src/config/wording';
 
 type Props = {
   size?: FormControlProps['size'];
@@ -14,7 +13,7 @@ type Props = {
 };
 
 const InstrumentControl: FC<Props> = ({ size, variant }) => {
-  const { type, setType } = useAppContext();
+  const { wording, type, setType } = useAppContext();
 
   const handleChange = (event: SelectChangeEvent<NeckType>) => {
     setType(event.target.value as NeckType);
@@ -32,11 +31,7 @@ const InstrumentControl: FC<Props> = ({ size, variant }) => {
         sx={{ textTransform: 'capitalize', fontWeight: 900 }}
       >
         {neckTypes.map((neck) => (
-          <MenuItem
-            key={neck}
-            value={neck}
-            sx={{ textTransform: 'capitalize' }}
-          >
+          <MenuItem key={neck} value={neck} sx={{ textTransform: 'capitalize' }}>
             {wording.instrument[neck]}
           </MenuItem>
         ))}
