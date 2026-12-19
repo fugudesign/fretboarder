@@ -5,7 +5,7 @@ import { intervalLabels, modes } from 'src/config/modes';
 import { neckTypes } from 'src/config/necks';
 import { orientations, paletteNames, spacings, themes, woods } from 'src/config/neckSettings';
 import { baseNotes } from 'src/config/notes';
-import wording from 'src/config/wording';
+import { languages } from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { noteColors } from 'src/lib/colors';
 import { displayNote } from 'src/lib/labels';
@@ -16,26 +16,29 @@ import OptionGrid from './OptionGrid';
 import css from './Panels.module.css';
 
 /** Outils : les fonctionnalités ; en choisir une ferme le panneau. */
-export const ToolsPanel: FC<{ tab: Tab; onTab: (tab: Tab) => void }> = ({ tab, onTab }) => (
-  <div role="group" aria-label={wording.form.features} className={css.tools}>
-    {tabs.map((t) => (
-      <button
-        key={t}
-        type="button"
-        className={css.tool}
-        aria-current={t === tab ? 'page' : undefined}
-        onClick={() => onTab(t)}
-      >
-        <TabIcon tab={t} />
-        {wording.tabs[t]}
-      </button>
-    ))}
-  </div>
-);
+export const ToolsPanel: FC<{ tab: Tab; onTab: (tab: Tab) => void }> = ({ tab, onTab }) => {
+  const { wording } = useAppContext();
+  return (
+    <div role="group" aria-label={wording.form.features} className={css.tools}>
+      {tabs.map((t) => (
+        <button
+          key={t}
+          type="button"
+          className={css.tool}
+          aria-current={t === tab ? 'page' : undefined}
+          onClick={() => onTab(t)}
+        >
+          <TabIcon tab={t} />
+          {wording.tabs[t]}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 /** Niveau instrument : instrument, accordage, orientation. */
 export const InstrumentPanel: FC = () => {
-  const { type, setType, tunings, tuning, setTuning, lefty, setLefty } = useAppContext();
+  const { wording, type, setType, tunings, tuning, setTuning, lefty, setLefty } = useAppContext();
   const tuningIds = Object.keys(tunings);
   const tuningId = tuningIds.find((id) => tunings[id].name === tuning.name) ?? '';
 
@@ -68,7 +71,7 @@ export const InstrumentPanel: FC = () => {
 
 /** Niveau musique : tonique, gamme. */
 export const ScalePanel: FC = () => {
-  const { tonic, setTonic, mode, setMode } = useAppContext();
+  const { wording, tonic, setTonic, mode, setMode } = useAppContext();
 
   return (
     <>
@@ -95,7 +98,7 @@ export const ScalePanel: FC = () => {
 
 /** Les degrés de la gamme : pastille d'intervalle, note, nom du degré. */
 export const LegendPanel: FC = () => {
-  const { modeNotes, modeIntervals, palette } = useAppContext();
+  const { wording, modeNotes, modeIntervals, palette } = useAppContext();
 
   return (
     <ul className={css.legend} aria-label={wording.form.scaleDegrees}>
@@ -120,8 +123,15 @@ export const LegendPanel: FC = () => {
 
 /** Affichage : notes ou intervalles, largeur et longueur du manche. */
 export const DisplayPanel: FC = () => {
-  const { displayMode, setDisplayMode, neckLength, setNeckLength, neckWidth, setNeckWidth } =
-    useAppContext();
+  const {
+    wording,
+    displayMode,
+    setDisplayMode,
+    neckLength,
+    setNeckLength,
+    neckWidth,
+    setNeckWidth,
+  } = useAppContext();
 
   return (
     <>
@@ -152,13 +162,31 @@ export const DisplayPanel: FC = () => {
   );
 };
 
-/** Réglages : thème, couleurs des notes, bois, espacement des frettes (modale sur desktop). */
+/** Réglages : langue, thème, couleurs des notes, bois, espacement des frettes (modale sur desktop). */
 export const SettingsPanel: FC = () => {
-  const { theme, setTheme, palette, setPalette, wood, setWood, spacing, setSpacing } =
-    useAppContext();
+  const {
+    wording,
+    language,
+    setLanguage,
+    theme,
+    setTheme,
+    palette,
+    setPalette,
+    wood,
+    setWood,
+    spacing,
+    setSpacing,
+  } = useAppContext();
 
   return (
     <>
+      <OptionGrid
+        label={wording.form.language}
+        value={language}
+        options={languages}
+        labels={(l) => wording.language[l]}
+        onChange={setLanguage}
+      />
       <OptionGrid
         label={wording.form.theme}
         value={theme}

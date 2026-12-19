@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import { CSSProperties, FC } from 'react';
 import { intervalLabels } from 'src/config/modes';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { noteColors } from 'src/lib/colors';
 import { displayNote } from 'src/lib/labels';
@@ -9,7 +8,7 @@ import css from './Legend.module.css';
 
 /** Les degrés de la gamme : pastille d'intervalle, note, nom du degré. */
 const Legend: FC = () => {
-  const { modeNotes, modeIntervals, palette } = useAppContext();
+  const { wording, modeNotes, modeIntervals, palette } = useAppContext();
 
   return (
     <section className={css.root} aria-label={wording.form.scaleDegrees}>
