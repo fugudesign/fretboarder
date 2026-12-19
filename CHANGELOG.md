@@ -1,3 +1,10 @@
+## [1.5.1](https://github.com/fugudesign/fretboarder/compare/v1.5.0...v1.5.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* declare Circular Std weights without local() for Firefox ([#28](https://github.com/fugudesign/fretboarder/issues/28)) ([35be20d](https://github.com/fugudesign/fretboarder/commit/35be20d9041d54297f848fb76bf7e6bef3c81757)), closes [#27](https://github.com/fugudesign/fretboarder/issues/27)
+
 # [1.5.0](https://github.com/fugudesign/fretboarder/compare/v1.4.0...v1.5.0) (2026-12-18)
 
 
