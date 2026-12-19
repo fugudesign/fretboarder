@@ -1,5 +1,34 @@
 /* Thème de l'app (docs/specs/refonte-ui.md) : sombre par défaut, clair via data-theme="light". */
 
+/*
+ * Circular Std, fichiers de cdnfonts (pas de police dans le repo public). Déclarée ici plutôt que
+ * par leur feuille : son `local('Circular Std')` fait prendre à Firefox la graisse de base de la
+ * police installée pour toutes les graisses (#27).
+ */
+@font-face {
+  font-family: 'Circular Std';
+  font-weight: 450;
+  src: url('https://fonts.cdnfonts.com/s/15011/CircularStd-Book.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Circular Std';
+  font-weight: 500;
+  src: url('https://fonts.cdnfonts.com/s/15011/CircularStd-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Circular Std';
+  font-weight: 700;
+  src: url('https://fonts.cdnfonts.com/s/15011/CircularStd-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Circular Std';
+  font-weight: 900;
+  src: url('https://fonts.cdnfonts.com/s/15011/CircularStd-Black.woff') format('woff');
+}
+
 :root {
   /* Identité */
   --olive: #827717;
