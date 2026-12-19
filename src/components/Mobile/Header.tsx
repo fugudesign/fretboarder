@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { scaleTitle } from 'src/lib/labels';
 import { Tab } from '../Desktop/icons';
@@ -14,7 +13,7 @@ type Props = { tab: Tab; onScale: () => void; onFullscreen: () => void };
  * Gamme), bouton plein écran. Hors du manche : le nom de la fonctionnalité.
  */
 const Header: FC<Props> = ({ tab, onScale, onFullscreen }) => {
-  const { type, tuning, lefty, tonic, mode } = useAppContext();
+  const { wording, type, tuning, lefty, tonic, mode } = useAppContext();
 
   return (
     <header className={css.root}>
@@ -24,7 +23,7 @@ const Header: FC<Props> = ({ tab, onScale, onFullscreen }) => {
           {/* Le titre ouvre le panneau Gamme : un bouton dans le titre, pas l'inverse */}
           <h1 className={css.heading}>
             <button type="button" className={css.caption} aria-haspopup="dialog" onClick={onScale}>
-              <span className={css.title}>{scaleTitle(tonic, mode)}</span>
+              <span className={css.title}>{scaleTitle(tonic, mode, wording.modes)}</span>
               <span className={css.sub}>
                 {[wording.instrument[type], tuning.name, lefty && wording.orientation.left]
                   .filter(Boolean)

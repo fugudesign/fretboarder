@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import { CSSProperties, FC, MouseEvent } from 'react';
 import { intervalLabels } from 'src/config/modes';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { noteColors } from 'src/lib/colors';
 import { growToFit } from 'src/lib/flex';
@@ -31,7 +30,7 @@ const narrow = (e: MouseEvent<HTMLElement>) => {
 
 /** Les degrés de la gamme : pastille d'intervalle, note, nom du degré. */
 const Legend: FC = () => {
-  const { modeNotes, modeIntervals, palette } = useAppContext();
+  const { wording, modeNotes, modeIntervals, palette } = useAppContext();
 
   return (
     <section className={css.root} aria-label={wording.form.scaleDegrees}>

@@ -18,6 +18,8 @@ import { scaleOf } from 'src/lib/music';
 import { Theme, Wood, woodOf } from 'src/config/neckSettings';
 import { Palette } from 'src/lib/colors';
 import { NeckLayout, neckLayout, Spacing } from 'src/lib/neck';
+import { Language, Wording, wordings } from 'src/config/wording';
+import { browserLanguage } from 'src/lib/language';
 
 export type AppContextType = {
   // Neck
@@ -37,6 +39,10 @@ export type AppContextType = {
   // Cadre
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
+  language: Language;
+  setLanguage: Dispatch<SetStateAction<Language>>;
+  /** Libellés de l'interface dans la langue choisie. */
+  wording: Wording;
   /** Curseurs Longueur et Largeur du manche, en %. */
   neckLength: number;
   setNeckLength: Dispatch<SetStateAction<number>>;
@@ -101,6 +107,12 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
   const [palette, setPalette] = useStorage<Palette>('app-user-palette', 'tension');
 
   const [theme, setTheme] = useStorage<Theme>('app-user-theme', 'dark');
+  const [storedLanguage, setLanguage] = useStorage<Language>('app-user-language', () =>
+    browserLanguage()
+  );
+  // Valeur stockée inconnue : anglais
+  const language: Language = storedLanguage in wordings ? storedLanguage : 'en';
+  const wording = wordings[language];
   const [neckLength, setNeckLength] = useStorage<number>('app-user-neck-length', 100);
   const [neckWidth, setNeckWidth] = useStorage<number>('app-user-neck-width', 100);
   const [drawerOpen, setDrawerOpen] = useStorage<boolean>('app-user-drawer', true);
@@ -109,6 +121,10 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const { tunings } = config;
   const tuning = tunings[tuningIds[type] ?? ''] ?? tunings[config.defaults.tuning];
@@ -158,6 +174,9 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
         setPalette,
         theme,
         setTheme,
+        language,
+        setLanguage,
+        wording,
         neckLength,
         setNeckLength,
         neckWidth,

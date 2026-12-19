@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import { CSSProperties, FC, useLayoutEffect, useRef } from 'react';
 import { displayModes } from 'src/config/displayModes';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { useScrollEdges } from 'src/hooks/useScrollEdges';
 import { neckLengthRange, neckWidthRange, stringGapFor } from 'src/lib/neck';
@@ -12,8 +11,16 @@ import css from './NeckPanel.module.css';
 
 /** Bloc du manche : Notes / Intervalles, curseurs Longueur et Largeur, fondus de bord. */
 const NeckPanel: FC = () => {
-  const { displayMode, setDisplayMode, neckLength, setNeckLength, neckWidth, setNeckWidth, lefty } =
-    useAppContext();
+  const {
+    wording,
+    displayMode,
+    setDisplayMode,
+    neckLength,
+    setNeckLength,
+    neckWidth,
+    setNeckWidth,
+    lefty,
+  } = useAppContext();
   const scroller = useRef<HTMLElement>(null);
   const [edges, updateEdges] = useScrollEdges(scroller);
 

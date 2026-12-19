@@ -5,7 +5,6 @@ import { Mode, modes } from 'src/config/modes';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import { FC } from 'react';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 
 type Props = {
@@ -14,7 +13,7 @@ type Props = {
 };
 
 const ModeControl: FC<Props> = ({ size, variant }) => {
-  const { mode, setMode } = useAppContext();
+  const { wording, mode, setMode } = useAppContext();
 
   const handleChange = (e: SelectChangeEvent) => {
     setMode(e.target.value as Mode);

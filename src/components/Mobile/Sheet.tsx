@@ -1,5 +1,5 @@
 import { FC, ReactNode, useEffect, useRef } from 'react';
-import wording from 'src/config/wording';
+import { useAppContext } from 'src/contexts/appContext';
 import { CloseIcon } from '../Desktop/icons';
 import css from './Sheet.module.css';
 
@@ -10,6 +10,7 @@ type Props = { title: string; onClose: () => void; children: ReactNode };
  * passer d'un panneau à l'autre ; un voile ferme au toucher, comme Échap et le bouton.
  */
 const Sheet: FC<Props> = ({ title, onClose, children }) => {
+  const { wording } = useAppContext();
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

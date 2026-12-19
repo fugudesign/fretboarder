@@ -3,7 +3,6 @@ import { modes } from 'src/config/modes';
 import { neckTypes } from 'src/config/necks';
 import { orientations } from 'src/config/neckSettings';
 import { baseNotes } from 'src/config/notes';
-import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { displayNote, scaleTitle } from 'src/lib/labels';
 import { Tab } from './icons';
@@ -16,6 +15,7 @@ import css from './Banner.module.css';
  */
 const Banner: FC<{ tab: Tab }> = ({ tab }) => {
   const {
+    wording,
     type,
     setType,
     tunings,
@@ -76,7 +76,9 @@ const Banner: FC<{ tab: Tab }> = ({ tab }) => {
               ))}
             </select>
           </div>
-          <h1 className={css.title}>{onNeck ? scaleTitle(tonic, mode) : wording.tabs[tab]}</h1>
+          <h1 className={css.title}>
+            {onNeck ? scaleTitle(tonic, mode, wording.modes) : wording.tabs[tab]}
+          </h1>
         </div>
       </header>
       {onNeck && drawerOpen && (
