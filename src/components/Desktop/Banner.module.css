@@ -5,7 +5,18 @@
   flex-direction: column;
   flex-shrink: 0;
   overflow: hidden;
+  position: relative;
   border-radius: 20px;
+}
+
+/* Filet des modules (comme le bloc du manche), par-dessus le bandeau et le volet */
+.root::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
 }
 
 .banner {
