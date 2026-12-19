@@ -1,5 +1,5 @@
 import necks, { neckTypes } from 'src/config/necks';
-import { fretRatio, neckLayout, NUT } from './neck';
+import { EDGE_GAPS, fretRatio, neckLayout, NUT } from './neck';
 
 const guitar = { frets: 20, strings: 6, markers: [3, 5, 7, 9, 12, 15, 17, 19] };
 const gaps = (positions: number[]) => positions.slice(1).map((p, i) => p - positions[i]);
@@ -41,6 +41,15 @@ describe('neckLayout', () => {
     expect(layout.strings[0]).toBeGreaterThan(layout.strings[5]);
     expect(layout.note(0, 0).x).toBeLessThan(layout.frets[0]);
     expect(layout.wood).toEqual([NUT, 100]);
+  });
+
+  it('marge en travers d’un demi-écart de cordes, quel que soit le nombre de cordes', () => {
+    [4, 6].forEach((strings) => {
+      const layout = neckLayout({ ...guitar, strings });
+      const gap = Math.abs(layout.strings[1] - layout.strings[0]);
+      expect(100 - layout.strings[0]).toBeCloseTo(gap * EDGE_GAPS);
+      expect(layout.acrossGaps).toBe(strings - 1 + 2 * EDGE_GAPS);
+    });
   });
 
   it('note au milieu de la case, ou sur la frette pour la lap steel', () => {

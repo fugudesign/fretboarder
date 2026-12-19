@@ -28,6 +28,8 @@ export type NeckOptions = {
 
 export type NeckLayout = {
   vertical: boolean;
+  /** Largeur du manche (en travers), en écarts entre deux cordes : marges comprises. */
+  acrossGaps: number;
   /** Le bois, le long du manche : [début, fin] en %, début < fin. */
   wood: [number, number];
   /** Les cordes, le long du manche : elles partent des pastilles des cordes à vide. */
@@ -45,8 +47,8 @@ export type NeckLayout = {
 
 /** Part du manche (le long) réservée aux cordes à vide, avant le sillet. */
 export const NUT = 6;
-/** Marge en travers, de chaque côté, entre le bord du bois et la corde extrême. */
-const EDGE = 10;
+/** Marge en travers, de chaque côté, entre le bord du bois et la corde extrême, en écarts de cordes. */
+export const EDGE_GAPS = 0.5;
 
 /**
  * Position de la frette n entre le sillet (0) et la dernière frette (1). Réaliste : règle des douze
@@ -80,9 +82,10 @@ export const neckLayout = ({
 
   const fret = (n: number) => NUT + (100 - NUT) * fretRatio(n, frets, spacing);
   const caseMiddle = (n: number) => (fret(n - 1) + fret(n)) / 2;
-  const stringAt = (i: number) => EDGE + (i * (100 - 2 * EDGE)) / (strings - 1);
+  const acrossGaps = strings - 1 + 2 * EDGE_GAPS;
+  const stringAt = (i: number) => ((EDGE_GAPS + i) / acrossGaps) * 100;
   // Entre la corde i et la suivante
-  const gapAt = (i: number) => EDGE + ((i + 0.5) * (100 - 2 * EDGE)) / (strings - 1);
+  const gapAt = (i: number) => stringAt(i + 0.5);
 
   const shown = markers.filter((m) => m >= 1 && m <= frets);
   // Double point : deux intervalles symétriques, à mi-chemin entre le centre et les bords
@@ -98,6 +101,7 @@ export const neckLayout = ({
 
   return {
     vertical,
+    acrossGaps,
     wood: span(NUT, 100),
     stringSpan: span(NUT / 2, 100),
     frets: Array.from({ length: frets + 1 }, (_, n) => along(fret(n))),
