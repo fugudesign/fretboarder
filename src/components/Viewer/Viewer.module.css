@@ -1,11 +1,13 @@
 /* Le manche (docs/specs/refonte-ui.md, lot 2). Positions en % calculées par src/lib/neck.ts. */
 
 .viewer {
-  /* Écart entre deux cordes : le curseur Largeur du lot 3 le fera varier */
-  --string-gap: 38px;
+  /*
+   * Héritées du cadre s'il les donne : --string-gap (écart entre deux cordes, curseur Largeur,
+   * src/lib/neck.ts) et --neck-bg (fond sous le manche, celui des pastilles de cordes à vide).
+   */
+  --gap: var(--string-gap, 38px);
   /* La pastille laisse la place du double anneau de la tonique (8 px) et 2 px d'air */
-  --note-size: clamp(20px, calc(var(--string-gap) - 10px), 36px);
-  --neck-bg: var(--bg); /* fond du bloc du manche au lot 3 : var(--panel) */
+  --note-size: clamp(20px, calc(var(--gap) - 10px), 36px);
   --board: var(--wood-ebony);
   --fret: #b9b4aa;
 
@@ -13,7 +15,7 @@
   flex-shrink: 0;
   width: 1200px;
   /* Écarts entre cordes et marges, comptés par src/lib/neck.ts */
-  height: calc(var(--string-gap) * var(--across-gaps));
+  height: calc(var(--gap) * var(--across-gaps));
   margin: 24px 0 40px; /* les numéros de case dessous */
 }
 
