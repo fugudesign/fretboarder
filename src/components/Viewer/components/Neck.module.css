@@ -44,3 +44,36 @@
   opacity: 0.9;
   transform: translateY(-50%);
 }
+
+/* Manche vertical (mobile en portrait) : sillet en haut, numéros de case à gauche */
+.vertical .wood {
+  top: auto;
+  right: 0;
+  bottom: auto;
+  left: 0;
+}
+
+.vertical .fret {
+  top: auto;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: auto;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.vertical .nut {
+  width: auto;
+  height: 6px;
+}
+
+.vertical .fretNumber {
+  top: auto;
+  left: -18px;
+}
+
+.vertical .string {
+  background: linear-gradient(180deg, #c9c6bf, #e9e7e1);
+  transform: translateX(-50%);
+}

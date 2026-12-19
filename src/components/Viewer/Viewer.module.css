@@ -19,6 +19,16 @@
   margin: 24px 0 40px; /* les numéros de case dessous */
 }
 
+/*
+ * Vertical : la largeur en travers, la longueur donnée par le cadre. Numéros de case à gauche, et une
+ * marge invisible symétrique à droite pour que le manche paraisse centré.
+ */
+.vertical {
+  width: calc(var(--gap) * var(--across-gaps));
+  height: 1180px;
+  margin: 0 40px;
+}
+
 .viewer[data-wood='medium'] {
   --board: var(--wood-medium);
   --fret: #c9b8a6;

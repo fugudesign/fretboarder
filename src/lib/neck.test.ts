@@ -1,5 +1,16 @@
 import necks, { neckTypes } from 'src/config/necks';
-import { EDGE_GAPS, fretRatio, neckLayout, NUT, STRING_GAP, stringGapFor } from './neck';
+import {
+  acrossBox,
+  alongBox,
+  EDGE_GAPS,
+  fretRatio,
+  mobileNeckSpan,
+  mobileStringGap,
+  neckLayout,
+  NUT,
+  STRING_GAP,
+  stringGapFor,
+} from './neck';
 
 const guitar = { frets: 20, strings: 6, markers: [3, 5, 7, 9, 12, 15, 17, 19] };
 const gaps = (positions: number[]) => positions.slice(1).map((p, i) => p - positions[i]);
@@ -107,5 +118,41 @@ describe('stringGapFor', () => {
     expect(stringGapFor(75)).toBe(29);
     expect(stringGapFor(300)).toBe(stringGapFor(150));
     expect(stringGapFor(10)).toBe(stringGapFor(75));
+  });
+});
+
+describe('mobileStringGap', () => {
+  it('plus d’écart à la verticale et en plein écran', () => {
+    expect(mobileStringGap(100, { vertical: false, full: false })).toBe(36);
+    expect(mobileStringGap(100, { vertical: false, full: true })).toBe(46);
+    expect(mobileStringGap(100, { vertical: true, full: false })).toBe(46);
+    expect(mobileStringGap(100, { vertical: true, full: true })).toBe(54);
+  });
+
+  it('proportionnel au curseur Largeur, borné à sa plage', () => {
+    expect(mobileStringGap(150, { vertical: false, full: false })).toBe(54);
+    expect(mobileStringGap(300, { vertical: true, full: false })).toBe(69);
+  });
+});
+
+describe('alongBox / acrossBox', () => {
+  it('horizontal : left / width le long, top en travers', () => {
+    expect(alongBox(false, 6, 94)).toEqual({ left: '6%', width: '94%' });
+    expect(alongBox(false, 50)).toEqual({ left: '50%' });
+    expect(acrossBox(false, 20)).toEqual({ top: '20%' });
+  });
+
+  it('vertical : top / height le long, left en travers', () => {
+    expect(alongBox(true, 6, 94)).toEqual({ top: '6%', height: '94%' });
+    expect(acrossBox(true, 20)).toEqual({ left: '20%' });
+  });
+});
+
+describe('mobileNeckSpan', () => {
+  it('proportionnel au curseur Longueur, plus long à la verticale', () => {
+    expect(mobileNeckSpan(100, false)).toBe(1120);
+    expect(mobileNeckSpan(100, true)).toBe(1180);
+    expect(mobileNeckSpan(200, true)).toBe(2360);
+    expect(mobileNeckSpan(10, false)).toBe(1120);
   });
 });
