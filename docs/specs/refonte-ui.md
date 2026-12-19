@@ -68,7 +68,8 @@ De haut en bas, espace de **20 px** entre et autour des modules, **24 px** à l'
 2. **Volet** gris chaud accroché sous le bandeau (niveau musique) : les 12 toniques et la gamme sur une
    ligne ; une poignée en bas le replie ou le déplie.
 3. **Bloc du manche** : en haut à gauche Notes / Intervalles ; en haut à droite curseurs Longueur
-   (100–250 %) et Largeur (75–150 %). Fondus de bord quand le manche déborde.
+   (100–250 % du bloc, 1120 px au moins) et Largeur (75–150 %, écart entre cordes de 38 px à 100 %).
+   Fondus de bord quand le manche déborde.
 4. **Légende** sur une ligne, centrée : pastille d'intervalle, note, nom du degré.
 5. **Barre d'onglets en bas** : logo à gauche, onglets centrés (Manche, Accords, Progressions,
    Harmonie, Accordeur), engrenage à droite.
@@ -110,7 +111,8 @@ Chaque lot est livrable seul, `yarn verify` vert, testé sur appareil.
 2. **Manche** : rendu du manche (bois, repères, filet, frettes réalistes ou régulières), pastilles et
    palettes, positionnement dans `src/lib/neck.ts` (#16), gaucher (#13).
 3. **Cadre desktop** : bandeau, volet, bloc du manche avec ses barres d'outils, légende, barre
-   d'onglets, modale Réglages (#11).
+   d'onglets, modale Réglages (#11). Libellés en anglais, comme le reste de l'app. Sous 1024 px,
+   l'ancien cadre reste en place jusqu'au lot 4.
 4. **Cadre mobile** : en-tête, barre d'icônes, panneaux, plein écran (#12).
 5. **Nettoyage** : retrait de MUI / Emotion et des composants remplacés (#14), icônes PWA et écrans
    de démarrage iOS régénérés, écran de lancement (#21) à l'identité finale.
