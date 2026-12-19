@@ -3,7 +3,7 @@ import { FC, ReactNode } from 'react';
 export type Tab = 'neck' | 'chords' | 'progressions' | 'harmony' | 'tuner';
 export const tabs: Tab[] = ['neck', 'chords', 'progressions', 'harmony', 'tuner'];
 
-const Icon: FC<{ size: number; stroke?: number; children: ReactNode }> = ({
+export const Icon: FC<{ size: number; stroke?: number; children: ReactNode }> = ({
   size,
   stroke = 1.8,
   children,

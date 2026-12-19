@@ -1,0 +1,83 @@
+.root {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.scroller {
+  /* Fond des pastilles de cordes à vide : celui de l'app */
+  --neck-bg: var(--panel);
+
+  display: flex;
+  flex: 1;
+  align-items: safe center;
+  min-width: 0;
+  padding: 2px 20px;
+  overflow: auto hidden;
+}
+
+/* Horizontal : toute la largeur, et au moins la longueur choisie (il défile en dessous) */
+.root:not(.vertical) .scroller > :global(.viewer) {
+  width: 100%;
+  min-width: var(--neck-span);
+}
+
+.vertical .scroller {
+  align-items: flex-start;
+  justify-content: safe center;
+  padding: 14px 0;
+  overflow: hidden auto;
+}
+
+.vertical .scroller > :global(.viewer) {
+  height: var(--neck-span);
+}
+
+.fade {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fade.on {
+  opacity: 1;
+}
+
+.start,
+.end {
+  top: 0;
+  bottom: 0;
+  width: 48px;
+}
+
+.start {
+  left: 0;
+  background: linear-gradient(90deg, var(--panel), transparent);
+}
+
+.end {
+  right: 0;
+  background: linear-gradient(270deg, var(--panel), transparent);
+}
+
+.vertical .start,
+.vertical .end {
+  right: 0;
+  left: 0;
+  width: auto;
+  height: 48px;
+}
+
+.vertical .start {
+  top: 0;
+  bottom: auto;
+  background: linear-gradient(180deg, var(--panel), transparent);
+}
+
+.vertical .end {
+  top: auto;
+  bottom: 0;
+  background: linear-gradient(0deg, var(--panel), transparent);
+}
