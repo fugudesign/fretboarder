@@ -37,8 +37,8 @@ dès l'ouverture.
 | `muted` | `#ABA598`        | `#5C6052`           |
 | `scrim` | `rgba(0,0,0,.6)` | `rgba(27,29,22,.4)` |
 
-Volet tonique / gamme (desktop) : `#262320` en sombre, `sunk` en clair (tonique choisie en encre sur
-citron). Accent : citron `#D4E157`. Curseurs : remplissage et bouton `ink` en sombre ; remplissage
+Volet tonique / gamme (desktop) : fond `panel`, comme le bloc du manche et la légende ; boutons de
+tonique sur `bg` en clair, tonique choisie en citron sur encre. Accent : citron `#D4E157`. Curseurs : remplissage et bouton `ink` en sombre ; remplissage
 `muted` et bouton blanc en clair.
 
 ### Bois du manche

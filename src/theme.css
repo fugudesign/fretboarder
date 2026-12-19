@@ -34,7 +34,6 @@
   --olive: #827717;
   --cream: #f4f1e1;
   --accent: #d4e157;
-  --settings: #262320;
   --font: 'Circular Std', system-ui, sans-serif;
 
   --inlay: rgb(244 241 225 / 17%);
@@ -56,8 +55,8 @@
   --wood-light: #6b4426;
   --wood-edge: rgb(244 241 225 / 7%);
 
-  /* Volet tonique / gamme (desktop) */
-  --drawer-bg: var(--settings);
+  /* Volet tonique / gamme (desktop) : fond des modules, comme le bloc du manche */
+  --drawer-bg: var(--panel);
   --drawer-ink: var(--cream);
   --drawer-muted: rgb(244 241 225 / 60%);
   --drawer-chip: rgb(0 0 0 / 22%);
@@ -90,10 +89,9 @@
   --wood-light: #9c7350;
   --wood-edge: rgb(27 29 22 / 10%);
 
-  --drawer-bg: var(--sunk);
   --drawer-ink: var(--ink);
   --drawer-muted: var(--muted);
-  --drawer-chip: var(--panel);
+  --drawer-chip: var(--bg);
   --drawer-line: var(--line);
   --drawer-on-bg: var(--ink);
   --drawer-on-ink: var(--accent);
