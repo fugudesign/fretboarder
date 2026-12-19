@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/fugudesign/fretboarder/compare/v1.6.0...v1.6.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* size note marks from the string gap ([#30](https://github.com/fugudesign/fretboarder/issues/30)) ([4ae8378](https://github.com/fugudesign/fretboarder/commit/4ae8378a5a3d693d13788a31e48610b9ebf42622)), closes [#29](https://github.com/fugudesign/fretboarder/issues/29)
+
 # [1.6.0](https://github.com/fugudesign/fretboarder/compare/v1.5.1...v1.6.0) (2026-12-19)
 
 
