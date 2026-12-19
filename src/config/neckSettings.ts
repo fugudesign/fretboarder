@@ -7,7 +7,7 @@ export type Wood = (typeof woods)[number];
 
 export const spacings: Spacing[] = ['realistic', 'regular'];
 
-export const palettes: Palette[] = ['tension', 'degree'];
+export const paletteNames: Palette[] = ['tension', 'degree'];
 
 export const orientations = ['right', 'left'] as const;
 export type Orientation = (typeof orientations)[number];

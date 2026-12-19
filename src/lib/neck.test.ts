@@ -29,7 +29,9 @@ describe('neckLayout', () => {
     });
     expect(layout.frets).toHaveLength(config.frets.count + 1);
     expect(layout.strings).toHaveLength(strings);
-    expect(config.strings.sizes).toHaveLength(strings);
+    Object.values(config.tunings).forEach((t) =>
+      expect(t.notes).toHaveLength(config.strings.sizes.length)
+    );
     expect(layout.frets[0]).toBe(NUT);
     expect(layout.frets[config.frets.count]).toBeCloseTo(100);
   });

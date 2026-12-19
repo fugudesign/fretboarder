@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { orientations, palettes, spacings, woods } from 'src/config/neckSettings';
+import { orientations, paletteNames, spacings, woods } from 'src/config/neckSettings';
 import wording from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import css from './NeckSettingsControl.module.css';
@@ -67,7 +67,7 @@ const NeckSettingsControl: FC = () => {
       <Setting
         label={wording.form.palette}
         value={palette}
-        options={palettes}
+        options={paletteNames}
         labels={wording.palette}
         onChange={setPalette}
       />
