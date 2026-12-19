@@ -1,112 +1,39 @@
-import {
-  bassTunings,
-  guitarTunings,
-  lapSteelTunings,
-  ukuleleTunings,
-} from './tunings';
+import { bassTunings, guitarTunings, lapSteelTunings, ukuleleTunings } from './tunings';
+
+// Épaisseurs des cordes en px, dans l'ordre de l'accordage (de la plus grave à la plus aiguë,
+// sauf le sol aigu rentrant du ukulélé).
 
 const guitar: NeckConfig = {
-  board: {
-    width: 1200,
-    height: 180,
-  },
-  markers: {
-    numbers: [3, 5, 7, 9, 12, 15, 17, 19],
-    size: 5,
-  },
-  nut: {
-    width: 10,
-  },
-  frets: {
-    count: 20,
-    width: 2,
-  },
-  strings: {
-    sizes: [0.5, 1, 1.5, 2, 2, 3],
-    margin: 10,
-  },
+  frets: { count: 20 },
+  markers: { numbers: [3, 5, 7, 9, 12, 15, 17, 19] },
+  strings: { sizes: [3.25, 2.8, 2.35, 1.9, 1.45, 1] },
   tunings: guitarTunings,
-  defaults: {
-    tuning: 'standard',
-  },
+  defaults: { tuning: 'standard' },
 };
 
 const lapsteel: NeckConfig = {
-  board: {
-    width: 1200,
-    height: 180,
-  },
-  markers: {
-    numbers: [3, 5, 7, 9, 12, 15, 17, 19],
-    size: 5,
-  },
-  nut: {
-    width: 10,
-  },
-  frets: {
-    count: 20,
-    width: 2,
-  },
-  strings: {
-    sizes: [0.5, 1, 1.5, 2, 2, 3],
-    margin: 10,
-  },
+  frets: { count: 20 },
+  markers: { numbers: [3, 5, 7, 9, 12, 15, 17, 19] },
+  strings: { sizes: [3.25, 2.8, 2.35, 1.9, 1.45, 1] },
+  onFret: true,
   tunings: lapSteelTunings,
-  defaults: {
-    tuning: 'openD',
-  },
+  defaults: { tuning: 'openD' },
 };
 
 const bass: NeckConfig = {
-  board: {
-    width: 1200,
-    height: 130,
-  },
-  markers: {
-    numbers: [3, 5, 7, 9, 12, 15, 17, 19],
-    size: 5,
-  },
-  nut: {
-    width: 10,
-  },
-  frets: {
-    count: 24,
-    width: 2,
-  },
-  strings: {
-    sizes: [1, 2, 3, 4],
-    margin: 10,
-  },
+  frets: { count: 24 },
+  markers: { numbers: [3, 5, 7, 9, 12, 15, 17, 19, 21, 24] },
+  strings: { sizes: [3.7, 3.25, 2.8, 2.35] },
   tunings: bassTunings,
-  defaults: {
-    tuning: 'standard',
-  },
+  defaults: { tuning: 'standard' },
 };
 
 const ukulele: NeckConfig = {
-  board: {
-    width: 1200,
-    height: 150,
-  },
-  markers: {
-    numbers: [5, 7, 9, 12, 15],
-    size: 5,
-  },
-  nut: {
-    width: 10,
-  },
-  frets: {
-    count: 18,
-    width: 2,
-  },
-  strings: {
-    sizes: [0.5, 1, 2, 1],
-    margin: 10,
-  },
+  frets: { count: 18 },
+  markers: { numbers: [5, 7, 9, 12, 15] },
+  strings: { sizes: [1.45, 2.35, 1.9, 1.45] },
   tunings: ukuleleTunings,
-  defaults: {
-    tuning: 'standard',
-  },
+  defaults: { tuning: 'standard' },
 };
 
 const necks = {

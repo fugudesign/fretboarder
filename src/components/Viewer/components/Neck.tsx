@@ -1,66 +1,49 @@
-import Box from '@mui/material/Box';
-import { FC } from 'react';
 import clsx from 'clsx';
-import sx from '../Viewer.styles';
+import { FC } from 'react';
 import { useAppContext } from 'src/contexts/appContext';
+import css from './Neck.module.css';
 
+/** Le bois, les repères, les frettes, les numéros de case et les cordes (horizontal). */
 const Neck: FC = () => {
-  const { config, geometry } = useAppContext();
-  const { stringPositions, fretPositions } = geometry;
-
-  const fingerboard = (
-    <rect
-      className="fingerboard"
-      x={fretPositions[0]}
-      y="0"
-      width={fretPositions[fretPositions.length - 1]}
-      height={config.board.height}
-    />
-  );
-
-  const frets = fretPositions.map((pos, i) => {
-    return (
-      <line
-        className={clsx('fret', { nut: !i })}
-        key={`fret-${i}`}
-        id={`fret-${i}`}
-        x1={pos}
-        y1="0"
-        x2={pos}
-        y2={config.board.height}
-        strokeWidth={config[!i ? 'nut' : 'frets'].width}
-      />
-    );
-  });
-
-  const strings = stringPositions.map((pos, i) => {
-    return (
-      <line
-        className="string"
-        key={`string-${i}`}
-        id={`string-${i}`}
-        x1={fretPositions[0] - 15}
-        y1={pos}
-        x2={config.board.width}
-        y2={pos}
-        strokeWidth={config.strings.sizes[i]}
-      />
-    );
-  });
+  const { config, layout } = useAppContext();
+  const [woodStart, woodEnd] = layout.wood;
+  const [spanStart, spanEnd] = layout.stringSpan;
 
   return (
-    <Box className="neck" sx={sx.neck}>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox={`0 0 ${config.board.width} ${config.board.height}`}
-        width={`${config.board.width}`}
-        height={`${config.board.height}`}
-      >
-        {fingerboard}
-        {frets}
-        {strings}
-      </svg>
-    </Box>
+    <div className="neck" aria-hidden="true">
+      <div
+        className={css.wood}
+        style={{ left: `${woodStart}%`, width: `${woodEnd - woodStart}%` }}
+      />
+      {layout.markers.map(({ x, y }, i) => (
+        <div key={`marker-${i}`} className={css.marker} style={{ left: `${x}%`, top: `${y}%` }} />
+      ))}
+      {layout.frets.map((at, i) => (
+        <div
+          key={`fret-${i}`}
+          className={clsx(css.fret, { [css.nut]: i === 0 })}
+          data-fret={i}
+          style={{ left: `${at}%` }}
+        />
+      ))}
+      {layout.fretNumbers.map(({ fret, at }) => (
+        <div key={`number-${fret}`} className={css.fretNumber} style={{ left: `${at}%` }}>
+          {fret}
+        </div>
+      ))}
+      {layout.strings.map((at, i) => (
+        <div
+          key={`string-${i}`}
+          className={css.string}
+          style={{
+            top: `${at}%`,
+            left: `${spanStart}%`,
+            width: `${spanEnd - spanStart}%`,
+            height: config.strings.sizes[i],
+          }}
+        />
+      ))}
+    </div>
   );
 };
 

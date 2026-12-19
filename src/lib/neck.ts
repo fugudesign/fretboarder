@@ -1,27 +1,110 @@
-export type NeckGeometry = {
-  /** Position x de chaque frette (index 0 = sillet), en unités du viewBox. */
-  fretPositions: number[];
-  /** Position y de chaque corde. */
-  stringPositions: number[];
+/**
+ * Géométrie du manche, en % de sa boîte (docs/specs/refonte-ui.md, lot 2).
+ *
+ * Deux axes : « along » le long du manche (sillet → aigus), « across » en travers (corde par corde).
+ * Tout est calculé sur ces deux axes puis projeté en x / y selon l'orientation, le miroir gaucher
+ * compris : les composants ne font que poser les éléments.
+ */
+
+export type Spacing = 'realistic' | 'regular';
+
+/** Position dans la boîte du manche, en %. */
+export type Point = { x: number; y: number };
+
+export type NeckOptions = {
+  /** Nombre de frettes (hors sillet). */
+  frets: number;
+  /** Nombre de cordes. */
+  strings: number;
+  /** Cases dont la ligne porte un repère (12 et 24 : double point). */
+  markers: number[];
+  /** Notes jouées sur la frette (barre de lap steel) plutôt qu'au milieu de la case. */
+  onFret?: boolean;
+  spacing?: Spacing;
+  lefty?: boolean;
+  /** Manche vertical (sillet en haut) ; horizontal par défaut (sillet à gauche). */
+  vertical?: boolean;
 };
 
-/** Part de la largeur du manche occupée par la dernière frette. */
-const LAST_FRET_RATIO = 0.95;
+export type NeckLayout = {
+  vertical: boolean;
+  /** Le bois, le long du manche : [début, fin] en %, début < fin. */
+  wood: [number, number];
+  /** Les cordes, le long du manche : elles partent des pastilles des cordes à vide. */
+  stringSpan: [number, number];
+  /** Position le long du manche de chaque frette (index 0 = sillet). */
+  frets: number[];
+  /** Position en travers de chaque corde (index = corde de l'accordage). */
+  strings: number[];
+  markers: Point[];
+  /** Numéros de case, le long du manche. */
+  fretNumbers: { fret: number; at: number }[];
+  /** Centre de la pastille d'une note (case 0 = corde à vide, avant le sillet). */
+  note: (string: number, fret: number) => Point;
+};
 
-export const neckGeometry = (config: NeckConfig): NeckGeometry => {
-  const count = config.strings.sizes.length;
-  const { margin } = config.strings;
-  const spacing = (config.board.height - margin * 2) / (count - 1);
-  const stringPositions = Array.from({ length: count }, (_, i) => margin + i * spacing);
+/** Part du manche (le long) réservée aux cordes à vide, avant le sillet. */
+export const NUT = 6;
+/** Marge en travers, de chaque côté, entre le bord du bois et la corde extrême. */
+const EDGE = 10;
 
-  // Règle des douze tons : la frette n est à 1 - 2^(-n/12) de la longueur de corde,
-  // mise à l'échelle pour que la dernière frette tombe à LAST_FRET_RATIO de la largeur.
-  const fretRatio = (n: number) => 1 - Math.pow(2, -n / 12);
-  const scale = LAST_FRET_RATIO / fretRatio(config.frets.count + 1);
-  const fretPositions = Array.from(
-    { length: config.frets.count + 1 },
-    (_, n) => scale * fretRatio(n + 1) * config.board.width
+/**
+ * Position de la frette n entre le sillet (0) et la dernière frette (1). Réaliste : règle des douze
+ * tons, la frette n est à 1 - 2^(-n/12) de la longueur de corde. Régulier : cases égales.
+ */
+export const fretRatio = (n: number, count: number, spacing: Spacing = 'realistic'): number =>
+  spacing === 'regular' ? n / count : (1 - Math.pow(2, -n / 12)) / (1 - Math.pow(2, -count / 12));
+
+export const neckLayout = ({
+  frets,
+  strings,
+  markers,
+  onFret = false,
+  spacing = 'realistic',
+  lefty = false,
+  vertical = false,
+}: NeckOptions): NeckLayout => {
+  // Gaucher : à l'horizontale, les aigus passent à gauche ; à la verticale, l'ordre des cordes
+  // s'inverse (le sillet reste en haut).
+  const flipAlong = lefty && !vertical;
+  const flipAcross = lefty && vertical;
+  const along = (a: number) => (flipAlong ? 100 - a : a);
+  // En travers, avant miroir : la première corde de l'accordage (la plus grave) en bas à
+  // l'horizontale, à gauche à la verticale, comme vu par le musicien.
+  const across = (c: number) => {
+    const v = vertical ? c : 100 - c;
+    return flipAcross ? 100 - v : v;
+  };
+  const point = (a: number, c: number): Point =>
+    vertical ? { x: across(c), y: along(a) } : { x: along(a), y: across(c) };
+
+  const fret = (n: number) => NUT + (100 - NUT) * fretRatio(n, frets, spacing);
+  const caseMiddle = (n: number) => (fret(n - 1) + fret(n)) / 2;
+  const stringAt = (i: number) => EDGE + (i * (100 - 2 * EDGE)) / (strings - 1);
+  // Entre la corde i et la suivante
+  const gapAt = (i: number) => EDGE + ((i + 0.5) * (100 - 2 * EDGE)) / (strings - 1);
+
+  const shown = markers.filter((m) => m >= 1 && m <= frets);
+  // Double point : deux intervalles symétriques, à mi-chemin entre le centre et les bords
+  const k = Math.floor((strings - 2) / 4);
+  const markerPoints = shown.flatMap((m) =>
+    (m % 12 === 0 ? [gapAt(k), gapAt(strings - 2 - k)] : [50]).map((c) => point(caseMiddle(m), c))
   );
 
-  return { fretPositions, stringPositions };
+  const span = (a: number, b: number): [number, number] => {
+    const [x, y] = [along(a), along(b)];
+    return x < y ? [x, y] : [y, x];
+  };
+
+  return {
+    vertical,
+    wood: span(NUT, 100),
+    stringSpan: span(NUT / 2, 100),
+    frets: Array.from({ length: frets + 1 }, (_, n) => along(fret(n))),
+    strings: Array.from({ length: strings }, (_, i) => across(stringAt(i))),
+    markers: markerPoints,
+    fretNumbers: shown.map((m) => ({ fret: m, at: along(onFret ? fret(m) : caseMiddle(m)) })),
+    note: (string, n) =>
+      point(n === 0 ? NUT / 2 : onFret ? fret(n) : caseMiddle(n), stringAt(string)),
+  };
 };

@@ -25,6 +25,8 @@
   --muted: #aba598;
   --scrim: rgb(0 0 0 / 60%);
   --wood-edge: rgb(244 241 225 / 7%);
+  --ghost: #7c8374;
+  --ghost-line: #4e5546;
 }
 
 :root[data-theme='light'] {
@@ -38,4 +40,6 @@
   --muted: #5c6052;
   --scrim: rgb(27 29 22 / 40%);
   --wood-edge: rgb(27 29 22 / 10%);
+  --ghost: #7e8274;
+  --ghost-line: #b9bbae;
 }

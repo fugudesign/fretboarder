@@ -1,11 +1,12 @@
 import Box, { BoxProps } from '@mui/material/Box';
-import { Interval, colorsOfHTI } from 'src/config/modes';
+import { Interval } from 'src/config/modes';
 
 import { grey } from '@mui/material/colors';
 import clsx from 'clsx';
 import { FC } from 'react';
 import { BaseNote } from 'src/config/notes';
 import { useAppContext } from 'src/contexts/appContext';
+import { noteColors } from 'src/lib/colors';
 
 export type NoteMarkProps = BoxProps &
   WithSx & {
@@ -28,7 +29,7 @@ const NoteMark: FC<NoteMarkProps> = ({
   onlyNote = false,
   ...props
 }) => {
-  const { displayMode } = useAppContext();
+  const { displayMode, palette } = useAppContext();
   const hasHash = note ? /#/.test(note) : undefined;
   const baseNote = note ? note.replace(/#/g, '') : undefined;
 
@@ -47,16 +48,16 @@ const NoteMark: FC<NoteMarkProps> = ({
 
   const color = () => {
     if (displayMode === 'interval') {
-      return interval ? colorsOfHTI[interval][0] : 'transparent';
+      return interval ? noteColors(interval, palette).bg : 'transparent';
     }
-    return interval ? colorsOfHTI[interval][0] : grey[800];
+    return interval ? noteColors(interval, palette).bg : grey[800];
   };
 
   const accentColor = () => {
     if (displayMode === 'interval') {
-      return interval ? colorsOfHTI[interval][1] : 'transparent';
+      return interval ? noteColors(interval, palette).fg : 'transparent';
     }
-    return interval ? colorsOfHTI[interval][1] : 'background.default';
+    return interval ? noteColors(interval, palette).fg : 'background.default';
   };
 
   const isTonic = interval === 'T';

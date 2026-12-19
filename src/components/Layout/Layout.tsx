@@ -10,6 +10,7 @@ import Navbar from '../Navbar/Navbar';
 import ScaleSchema from '../ScaleSchema/ScaleSchema';
 import Viewer from '../Viewer/Viewer';
 import DisplayModeControl from '../controls/DisplayModeControl';
+import NeckSettingsControl from '../controls/NeckSettingsControl';
 import sx from './Layout.styles';
 
 export const Layout: FC = () => {
@@ -27,19 +28,20 @@ export const Layout: FC = () => {
               <Grid
                 xs={12}
                 display="flex"
-                justifyContent="flex-end"
+                justifyContent="space-between"
+                alignItems="center"
+                flexWrap="wrap"
+                gap={2}
                 padding={0}
               >
+                <NeckSettingsControl />
                 <DisplayModeControl />
               </Grid>
             </Container>
           </Grid>
           <Grid xs={12} display="flex" justifyContent="center">
             <Box className="scroller">
-              <Box
-                className={clsx('viewerAdapt', { isSm, isMd })}
-                sx={sx.mobileAdapt}
-              >
+              <Box className={clsx('viewerAdapt', { isSm, isMd })} sx={sx.mobileAdapt}>
                 <Viewer />
               </Box>
             </Box>
@@ -49,10 +51,7 @@ export const Layout: FC = () => {
       <Container maxWidth="lg">
         <Grid container spacing={2} marginTop={isMd ? 5 : 3}>
           <Grid xs={12} display="flex">
-            <Box
-              className={clsx('scaleSchemaAdapt', { isSm, isMd })}
-              sx={sx.mobileAdapt}
-            >
+            <Box className={clsx('scaleSchemaAdapt', { isSm, isMd })} sx={sx.mobileAdapt}>
               <ScaleSchema />
             </Box>
           </Grid>
