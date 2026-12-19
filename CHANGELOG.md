@@ -1,3 +1,11 @@
+# [1.9.0](https://github.com/fugudesign/fretboarder/compare/v1.8.0...v1.9.0) (2026-12-19)
+
+
+### Features
+
+* switch the interface between French and English ([#36](https://github.com/fugudesign/fretboarder/issues/36)) ([346fca3](https://github.com/fugudesign/fretboarder/commit/346fca35944c48bbd3d744945a3ed6b3bb6d650b)), closes [#34](https://github.com/fugudesign/fretboarder/issues/34)
+* widen the hovered legend degree to show its full name ([#38](https://github.com/fugudesign/fretboarder/issues/38)) ([be6954f](https://github.com/fugudesign/fretboarder/commit/be6954f0e58170f5f60641f73843b9b175ddcc95)), closes [#37](https://github.com/fugudesign/fretboarder/issues/37)
+
 # [1.8.0](https://github.com/fugudesign/fretboarder/compare/v1.7.0...v1.8.0) (2026-12-19)
 
 
