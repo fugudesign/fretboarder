@@ -17,6 +17,20 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
+  /* Transition vers max-content (navigateurs récents ; ailleurs, le bloc s'élargit sans animation) */
+  interpolate-size: allow-keywords;
+  transition: min-width 180ms ease;
+}
+
+/* Nom tronqué (beaucoup de degrés) : le bloc survolé s'élargit, les autres se resserrent */
+.degree:hover {
+  min-width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .degree {
+    transition: none;
+  }
 }
 
 .mark {
