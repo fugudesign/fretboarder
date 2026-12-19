@@ -4,7 +4,7 @@
   /* Écart entre deux cordes : le curseur Largeur du lot 3 le fera varier */
   --string-gap: 44px;
   /* Pastilles proportionnelles à l'écart, la tonique et son double anneau compris (+ 8 px) */
-  --note-size: clamp(22px, calc(var(--string-gap) * 0.68), 36px);
+  --note-size: clamp(24px, calc(var(--string-gap) * 0.68), 36px);
   --neck-bg: var(--bg); /* fond du bloc du manche au lot 3 : var(--panel) */
   --board: var(--wood-ebony);
   --fret: #b9b4aa;

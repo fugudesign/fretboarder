@@ -10,7 +10,7 @@
   border-radius: 50%;
   background: var(--note-bg);
   color: var(--note-fg);
-  font: 700 calc(var(--note-size) * 0.4) var(--font);
+  font: 700 max(10px, calc(var(--note-size) * 0.4)) var(--font);
   letter-spacing: -0.02em;
   cursor: pointer;
   transform: translate(-50%, -50%);
