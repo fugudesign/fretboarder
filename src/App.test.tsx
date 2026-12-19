@@ -30,6 +30,7 @@ describe('App (rendu)', () => {
     localStorage.clear();
     // Cadre desktop (src/test/setup.ts)
     window.innerWidth = 1024;
+    window.innerHeight = 768;
   });
 
   it('affiche le manche avec les réglages par défaut (guitare, C chromatique)', () => {
@@ -206,16 +207,137 @@ describe('App (rendu)', () => {
     expect(container.querySelector('.viewer')).toBeTruthy();
   });
 
-  it('sous 1024 px : l’ancien cadre, en attendant le cadre mobile', () => {
-    window.innerWidth = 800;
-    const { container } = render(<App />);
-    expect(screen.queryByRole('navigation', { name: 'Features' })).toBeNull();
-    expect(container.querySelectorAll(OPEN)).toHaveLength(6);
-  });
-
   it('bois enregistré sous son ancien nom : repris en teinte', () => {
     localStorage.setItem('app-user-wood', JSON.stringify('rosewood'));
     const { container } = render(<App />);
     expect(container.querySelector<HTMLElement>('.viewer')?.dataset.wood).toBe('medium');
+  });
+});
+
+describe('App mobile (rendu)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    // Mobile paysage (src/test/setup.ts)
+    window.innerWidth = 800;
+    window.innerHeight = 400;
+  });
+
+  const bar = () => screen.getByRole('navigation', { name: 'Controls' });
+  const openPanel = (name: string) => fireEvent.click(within(bar()).getByRole('button', { name }));
+
+  it('en-tête : titre de la gamme, instrument · accordage, sans cadre desktop', () => {
+    const { container } = render(<App />);
+    expect(screen.queryByRole('navigation', { name: 'Features' })).toBeNull();
+    const title = screen.getByRole('heading', { level: 1 }).textContent;
+    expect(title).toContain('C Chromatic');
+    expect(title).toContain('Guitar · ');
+    expect(container.querySelectorAll(OPEN)).toHaveLength(6);
+    expect(container.querySelector('.viewer [class*="vertical"]')).toBeNull();
+  });
+
+  it('chaque icône ouvre son panneau, et la referme', () => {
+    render(<App />);
+    for (const name of ['Tools', 'Instrument', 'Scale', 'Legend', 'Display', 'Settings']) {
+      openPanel(name);
+      expect(screen.getByRole('dialog', { name })).toBeTruthy();
+      expect(within(bar()).getByRole('button', { name }).getAttribute('aria-expanded')).toBe(
+        'true'
+      );
+    }
+    openPanel('Settings');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    openPanel('Legend');
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('panneau Gamme : depuis le titre, tonique et gamme appliquées', () => {
+    const { container } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /C Chromatic/ }));
+    fireEvent.click(pick('Tonic', 'D'));
+    fireEvent.click(pick('Scale', 'Major Pentatonic'));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('D Major Pentatonic');
+    expect(new Set(noteLabels(container, FRETTED))).toEqual(new Set(['D', 'E', 'F♯', 'A', 'B']));
+  });
+
+  it('panneau Instrument : instrument et orientation, rappelés sous le titre', () => {
+    const { container } = render(<App />);
+    openPanel('Instrument');
+    fireEvent.click(pick('Instrument', 'Ukulele'));
+    fireEvent.click(pick('Orientation', 'Left-handed'));
+    expect(container.querySelectorAll(OPEN)).toHaveLength(4);
+    const title = screen.getByRole('heading', { level: 1 }).textContent;
+    expect(title).toContain('Ukulele');
+    expect(title).toContain('Left-handed');
+  });
+
+  it('panneau Légende : les degrés de la gamme', () => {
+    localStorage.setItem('app-user-tonic', JSON.stringify('A'));
+    localStorage.setItem('app-user-mode', JSON.stringify('minorPentatonic'));
+    render(<App />);
+    openPanel('Legend');
+    const degrees = within(screen.getByRole('list', { name: 'Scale degrees' })).getAllByRole(
+      'listitem'
+    );
+    expect(degrees.map((d) => d.textContent)).toEqual([
+      'TATonic',
+      'b3CMinor third',
+      '4DPerfect fourth',
+      '5EPerfect fifth',
+      'b7GMinor seventh',
+    ]);
+  });
+
+  it('panneau Affichage : intervalles et largeur du manche', () => {
+    const { container } = render(<App />);
+    openPanel('Display');
+    fireEvent.click(pick('Show', 'Intervals'));
+    expect(noteLabels(container, OPEN)).toEqual(['3', '6', '2', '5', '7', '3']);
+    fireEvent.change(screen.getByRole('slider', { name: 'Neck width' }), {
+      target: { value: '150' },
+    });
+    const scroller = screen.getByRole('region', { name: 'Neck' });
+    expect(scroller.style.getPropertyValue('--string-gap')).toBe('54px');
+  });
+
+  it('Outils : fonctionnalité à venir, puis retour au manche', () => {
+    const { container } = render(<App />);
+    openPanel('Tools');
+    fireEvent.click(screen.getByRole('button', { name: 'Chords' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('region', { name: 'Chords' })).toBeTruthy();
+    expect(container.querySelector('.viewer')).toBeNull();
+    openPanel('Tools');
+    fireEvent.click(screen.getByRole('button', { name: 'Neck' }));
+    expect(container.querySelector('.viewer')).toBeTruthy();
+  });
+
+  it('plein écran : titre et barre masqués, manche agrandi, bouton de sortie', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Neck in full screen' }));
+    expect(screen.queryByRole('navigation', { name: 'Controls' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    const scroller = screen.getByRole('region', { name: 'Neck' });
+    expect(scroller.style.getPropertyValue('--string-gap')).toBe('46px');
+    fireEvent.click(screen.getByRole('button', { name: 'Exit full screen' }));
+    expect(bar()).toBeTruthy();
+  });
+
+  it('réglages : un panneau comme les autres, thème appliqué', () => {
+    render(<App />);
+    openPanel('Settings');
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+    fireEvent.click(pick('Theme', 'Light'));
+    expect(document.documentElement.dataset.theme).toBe('light');
+  });
+
+  it('portrait : manche vertical, plus d’écart entre les cordes', () => {
+    window.innerWidth = 390;
+    window.innerHeight = 844;
+    const { container } = render(<App />);
+    expect(container.querySelector('.viewer')?.className).toContain('vertical');
+    const scroller = screen.getByRole('region', { name: 'Neck' });
+    expect(scroller.style.getPropertyValue('--string-gap')).toBe('46px');
+    expect(scroller.style.getPropertyValue('--neck-span')).toBe('1180px');
   });
 });

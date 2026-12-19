@@ -1,0 +1,78 @@
+/* Curseur de taille du manche (docs/specs/refonte-ui.md, thème : --range-*) */
+
+.slider {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font: 500 12px var(--font);
+}
+
+/* Libellé au-dessus, curseur sur toute la largeur (panneaux mobiles) */
+.stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.slider.stacked input {
+  width: 100%;
+}
+
+/* Curseur : piste remplie jusqu'à la valeur (--p) ; couleurs --range-* de src/theme.css */
+.slider input {
+  width: 104px;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--range-fill) 0,
+    var(--range-fill) var(--p),
+    var(--range-track) var(--p),
+    var(--range-track) 100%
+  );
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--range-thumb);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+  appearance: none;
+}
+
+.slider input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--range-track);
+}
+
+.slider input::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--range-fill);
+}
+
+.slider input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--range-thumb);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+}
+
+.slider input:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

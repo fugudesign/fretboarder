@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/fugudesign/fretboarder/compare/v1.7.0...v1.8.0) (2026-12-19)
+
+
+### Features
+
+* mobile app frame with header, icon bar and panels ([#35](https://github.com/fugudesign/fretboarder/issues/35)) ([939c0de](https://github.com/fugudesign/fretboarder/commit/939c0ded49a20c084478de59b11b132196d2d368)), closes [#12](https://github.com/fugudesign/fretboarder/issues/12)
+
 # [1.7.0](https://github.com/fugudesign/fretboarder/compare/v1.6.2...v1.7.0) (2026-12-19)
 
 

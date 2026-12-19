@@ -1,0 +1,51 @@
+/* Pas de module autour du manche : fond de l'app = panel, barre en bg */
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Tout ce qui est au-dessus de la barre : les panneaux s'y posent */
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 10px
+    calc(10px + env(safe-area-inset-left));
+}
+
+@media (orientation: landscape) {
+  .stage {
+    gap: 6px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
+}
+
+.exit {
+  position: absolute;
+  z-index: 2;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sunk);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+  cursor: pointer;
+}
+
+.exit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

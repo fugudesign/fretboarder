@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { DESKTOP_QUERY, useMediaQuery } from 'src/hooks/useMediaQuery';
 import DesktopLayout from '../Desktop/DesktopLayout';
-import { LegacyLayout } from './LegacyLayout';
+import MobileLayout from '../Mobile/MobileLayout';
 
 export const Layout: FC = () =>
-  useMediaQuery(DESKTOP_QUERY) ? <DesktopLayout /> : <LegacyLayout />;
+  useMediaQuery(DESKTOP_QUERY) ? <DesktopLayout /> : <MobileLayout />;

@@ -94,10 +94,13 @@ De haut en bas, espace de **20 px** entre et autour des modules, **24 px** à l'
 - Pas de bandeau ni de module autour du manche : fond de l'app = `panel`.
 - **En haut** : logo, titre de la gamme, « instrument · accordage » dessous ; bouton plein écran à
   droite.
-- **Barre en bas** (fond `bg`, icônes seules) : Outils, Instrument, Gamme, Légende, Affichage, Réglages.
-  Chaque icône ouvre un **panneau** en feuille au-dessus de la barre (centré, 440 px en paysage) ;
-  Outils liste les fonctionnalités.
-- **Plein écran** : titre et barre masqués, manche agrandi, bouton de sortie flottant.
+- **Barre en bas** (fond `bg`, icônes seules) : Outils, Instrument (une guitare), Gamme, Légende,
+  Affichage, Réglages. Chaque icône ouvre un **panneau** en feuille au-dessus de la barre (centré,
+  440 px en paysage), Réglages compris (la modale reste au desktop) ; Outils liste les
+  fonctionnalités. Feuille = `<dialog>` non modal : la barre reste active pour passer d'un panneau à
+  l'autre ; voile, Échap et bouton la ferment.
+- **Plein écran** : titre et barre masqués, manche agrandi, bouton de sortie flottant. Mode interne,
+  sans Fullscreen API (absente des PWA iOS).
 - Manche vertical défilant en portrait, horizontal en paysage ; marge invisible symétrique à celle
   des numéros de case pour qu'il paraisse centré.
 
@@ -123,13 +126,11 @@ Chaque lot est livrable seul, `yarn verify` vert, testé sur appareil.
 2. **Manche** : rendu du manche (bois, repères, filet, frettes réalistes ou régulières), pastilles et
    palettes, positionnement dans `src/lib/neck.ts` (#16), gaucher (#13).
 3. **Cadre desktop** : bandeau, volet, bloc du manche avec ses barres d'outils, légende, barre
-   d'onglets, modale Réglages (#11). Libellés en anglais, comme le reste de l'app. Sous 1024 px,
-   l'ancien cadre reste en place jusqu'au lot 4.
+   d'onglets, modale Réglages (#11). Libellés en anglais, comme le reste de l'app.
 4. **Cadre mobile** : en-tête, barre d'icônes, panneaux, plein écran (#12).
 5. **Nettoyage** : retrait de MUI / Emotion et des composants remplacés (#14), icônes PWA et écrans
    de démarrage iOS régénérés, écran de lancement (#21) à l'identité finale.
 
 ## Questions ouvertes
 
-- **Icône Instrument** de la barre mobile : à redessiner (peu lisible sans libellé).
 - **Nom de l'app** (#20) : l'identité sera reprise si le nom change.

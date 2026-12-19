@@ -125,3 +125,41 @@ export const stringGapFor = (widthPct: number): number => {
   const pct = Math.min(neckWidthRange.max, Math.max(neckWidthRange.min, widthPct));
   return Math.round((STRING_GAP * pct) / 100);
 };
+
+/** Écart entre deux cordes à 100 % sur mobile, en px : maquettes portrait et paysage. */
+const MOBILE_GAP = {
+  horizontal: { normal: 36, full: 46 },
+  vertical: { normal: 46, full: 54 },
+} as const;
+
+/**
+ * Écart entre deux cordes (px) sur mobile : à la verticale, la largeur de l'écran laisse plus de
+ * place aux cordes ; le plein écran agrandit le manche. Curseur Largeur borné comme `stringGapFor`.
+ */
+export const mobileStringGap = (
+  widthPct: number,
+  { vertical, full }: { vertical: boolean; full: boolean }
+): number => {
+  const pct = Math.min(neckWidthRange.max, Math.max(neckWidthRange.min, widthPct));
+  const base = MOBILE_GAP[vertical ? 'vertical' : 'horizontal'][full ? 'full' : 'normal'];
+  return Math.round((base * pct) / 100);
+};
+
+/**
+ * Longueur du manche sur mobile (px) pour le curseur Longueur, en % : à l'horizontale, le minimum
+ * sous lequel il défile (il prend sinon toute la largeur) ; à la verticale, sa hauteur.
+ */
+export const mobileNeckSpan = (lengthPct: number, vertical: boolean): number => {
+  const pct = Math.min(neckLengthRange.max, Math.max(neckLengthRange.min, lengthPct));
+  return Math.round(((vertical ? 1180 : 1120) * pct) / 100);
+};
+
+/** Boîte CSS le long du manche : début et étendue en % (left / width, ou top / height). */
+export const alongBox = (vertical: boolean, start: number, size?: number) => {
+  const [pos, dim] = vertical ? (['top', 'height'] as const) : (['left', 'width'] as const);
+  return size === undefined ? { [pos]: `${start}%` } : { [pos]: `${start}%`, [dim]: `${size}%` };
+};
+
+/** Position CSS en travers du manche, en % (top, ou left à la verticale). */
+export const acrossBox = (vertical: boolean, at: number) =>
+  vertical ? { left: `${at}%` } : { top: `${at}%` };
