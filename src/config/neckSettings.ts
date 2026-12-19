@@ -11,3 +11,6 @@ export const paletteNames: Palette[] = ['tension', 'degree'];
 
 export const orientations = ['right', 'left'] as const;
 export type Orientation = (typeof orientations)[number];
+
+export const themes = ['dark', 'light'] as const;
+export type Theme = (typeof themes)[number];

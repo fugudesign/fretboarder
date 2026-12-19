@@ -1,5 +1,5 @@
 import necks, { neckTypes } from 'src/config/necks';
-import { EDGE_GAPS, fretRatio, neckLayout, NUT } from './neck';
+import { EDGE_GAPS, fretRatio, neckLayout, NUT, STRING_GAP, stringGapFor } from './neck';
 
 const guitar = { frets: 20, strings: 6, markers: [3, 5, 7, 9, 12, 15, 17, 19] };
 const gaps = (positions: number[]) => positions.slice(1).map((p, i) => p - positions[i]);
@@ -94,5 +94,18 @@ describe('neckLayout', () => {
     const lefty = neckLayout({ ...guitar, vertical: true, lefty: true });
     expect(lefty.strings[0]).toBeGreaterThan(lefty.strings[5]);
     expect(lefty.frets).toEqual(v.frets);
+  });
+});
+
+describe('stringGapFor', () => {
+  it('100 % : l’écart de référence', () => {
+    expect(stringGapFor(100)).toBe(STRING_GAP);
+  });
+
+  it('proportionnel, borné à la plage du curseur', () => {
+    expect(stringGapFor(150)).toBe(57);
+    expect(stringGapFor(75)).toBe(29);
+    expect(stringGapFor(300)).toBe(stringGapFor(150));
+    expect(stringGapFor(10)).toBe(stringGapFor(75));
   });
 });
