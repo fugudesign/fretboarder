@@ -6,13 +6,13 @@ import Notes from './components/Notes';
 import css from './Viewer.module.css';
 
 const Viewer: FC = () => {
-  const { tuning, wood } = useAppContext();
+  const { layout, wood } = useAppContext();
 
   return (
     <div
       className={clsx('viewer', css.viewer)}
       data-wood={wood}
-      style={{ '--strings': tuning.notes.length } as CSSProperties}
+      style={{ '--across-gaps': layout.acrossGaps } as CSSProperties}
     >
       <Neck />
       <Notes />

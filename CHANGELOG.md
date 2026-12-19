@@ -1,3 +1,10 @@
+## [1.6.2](https://github.com/fugudesign/fretboarder/compare/v1.6.1...v1.6.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* tighten string gap and neck edge margin ([#32](https://github.com/fugudesign/fretboarder/issues/32)) ([b77abff](https://github.com/fugudesign/fretboarder/commit/b77abff40d2fa87b46c2105313f7ca90d3476055)), closes [#31](https://github.com/fugudesign/fretboarder/issues/31)
+
 ## [1.6.1](https://github.com/fugudesign/fretboarder/compare/v1.6.0...v1.6.1) (2026-12-19)
 
 
