@@ -17,3 +17,6 @@ export function useMediaQuery(query: string): boolean {
 
 /** Point d'arrêt du cadre desktop (docs/specs/refonte-ui.md). */
 export const DESKTOP_QUERY = '(min-width: 1024px)';
+
+/** Mobile en portrait : le manche passe à la verticale. */
+export const PORTRAIT_QUERY = '(max-width: 1023px) and (orientation: portrait)';

@@ -10,7 +10,7 @@ const Viewer: FC = () => {
 
   return (
     <div
-      className={clsx('viewer', css.viewer)}
+      className={clsx('viewer', css.viewer, { [css.vertical]: layout.vertical })}
       data-wood={wood}
       style={{ '--across-gaps': layout.acrossGaps } as CSSProperties}
     >

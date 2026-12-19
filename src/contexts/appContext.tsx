@@ -12,6 +12,7 @@ import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes
 import { Interval, Mode } from 'src/config/modes';
 import necks, { neckTypes } from 'src/config/necks';
 import { BaseNote } from 'src/config/notes';
+import { PORTRAIT_QUERY, useMediaQuery } from 'src/hooks/useMediaQuery';
 import { useStorage } from 'src/hooks/useStorage';
 import { scaleOf } from 'src/lib/music';
 import { Theme, Wood, woodOf } from 'src/config/neckSettings';
@@ -120,6 +121,8 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
   );
 
   const strings = tuning.notes.length;
+  // Manche vertical en portrait, sous le point d'arrêt desktop (docs/specs/refonte-ui.md)
+  const vertical = useMediaQuery(PORTRAIT_QUERY);
   const layout = useMemo(
     () =>
       neckLayout({
@@ -129,8 +132,9 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
         onFret: config.onFret,
         spacing,
         lefty,
+        vertical,
       }),
-    [config, strings, spacing, lefty]
+    [config, strings, spacing, lefty, vertical]
   );
 
   const scale = useMemo(() => (tonic && mode ? scaleOf(tonic, mode) : []), [tonic, mode]);

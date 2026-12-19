@@ -1,20 +1,19 @@
 import clsx from 'clsx';
 import { FC } from 'react';
 import { useAppContext } from 'src/contexts/appContext';
+import { acrossBox, alongBox } from 'src/lib/neck';
 import css from './Neck.module.css';
 
-/** Le bois, les repères, les frettes, les numéros de case et les cordes (horizontal). */
+/** Le bois, les repères, les frettes, les numéros de case et les cordes, dans les deux sens. */
 const Neck: FC = () => {
   const { config, layout } = useAppContext();
+  const { vertical } = layout;
   const [woodStart, woodEnd] = layout.wood;
   const [spanStart, spanEnd] = layout.stringSpan;
 
   return (
-    <div className="neck" aria-hidden="true">
-      <div
-        className={css.wood}
-        style={{ left: `${woodStart}%`, width: `${woodEnd - woodStart}%` }}
-      />
+    <div className={clsx('neck', { [css.vertical]: vertical })} aria-hidden="true">
+      <div className={css.wood} style={alongBox(vertical, woodStart, woodEnd - woodStart)} />
       {layout.markers.map(({ x, y }, i) => (
         <div key={`marker-${i}`} className={css.marker} style={{ left: `${x}%`, top: `${y}%` }} />
       ))}
@@ -23,11 +22,11 @@ const Neck: FC = () => {
           key={`fret-${i}`}
           className={clsx(css.fret, { [css.nut]: i === 0 })}
           data-fret={i}
-          style={{ left: `${at}%` }}
+          style={alongBox(vertical, at)}
         />
       ))}
       {layout.fretNumbers.map(({ fret, at }) => (
-        <div key={`number-${fret}`} className={css.fretNumber} style={{ left: `${at}%` }}>
+        <div key={`number-${fret}`} className={css.fretNumber} style={alongBox(vertical, at)}>
           {fret}
         </div>
       ))}
@@ -36,10 +35,9 @@ const Neck: FC = () => {
           key={`string-${i}`}
           className={css.string}
           style={{
-            top: `${at}%`,
-            left: `${spanStart}%`,
-            width: `${spanEnd - spanStart}%`,
-            height: config.strings.sizes[i],
+            ...acrossBox(vertical, at),
+            ...alongBox(vertical, spanStart, spanEnd - spanStart),
+            [vertical ? 'width' : 'height']: config.strings.sizes[i],
           }}
         />
       ))}
