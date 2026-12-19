@@ -1,18 +1,37 @@
-import { createContext, Dispatch, PropsWithChildren, SetStateAction, useCallback, useContext, useMemo } from 'react';
+import {
+  createContext,
+  Dispatch,
+  PropsWithChildren,
+  SetStateAction,
+  useCallback,
+  useContext,
+  useMemo,
+} from 'react';
 import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes';
 import { Interval, Mode } from 'src/config/modes';
 import necks, { neckTypes } from 'src/config/necks';
 import { BaseNote } from 'src/config/notes';
 import { useStorage } from 'src/hooks/useStorage';
 import { scaleOf } from 'src/lib/music';
-import { NeckGeometry, neckGeometry } from 'src/lib/neck';
+import { Wood } from 'src/config/neckSettings';
+import { Palette } from 'src/lib/colors';
+import { NeckLayout, neckLayout, Spacing } from 'src/lib/neck';
 
 export type AppContextType = {
   // Neck
   type: NeckType;
   setType: Dispatch<SetStateAction<NeckType>>;
   config: NeckConfig;
-  geometry: NeckGeometry;
+  layout: NeckLayout;
+  // Rendu du manche
+  lefty: boolean;
+  setLefty: Dispatch<SetStateAction<boolean>>;
+  wood: Wood;
+  setWood: Dispatch<SetStateAction<Wood>>;
+  spacing: Spacing;
+  setSpacing: Dispatch<SetStateAction<Spacing>>;
+  palette: Palette;
+  setPalette: Dispatch<SetStateAction<Palette>>;
   // Tunnings
   tunings: Tunings;
   tuning: Tuning;
@@ -54,7 +73,6 @@ export const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppContextProvider = ({ children }: PropsWithChildren) => {
   const [type, setType] = useStorage<NeckType>('app-user-guitar-type', 'guitar');
   const config = necks[type];
-  const geometry = useMemo(() => neckGeometry(config), [config]);
   const [tuningIds, setTuningIds] = useStorage<TuningIds>('app-user-tunings', migrateLegacyTunings);
   const [tonic, setTonic] = useStorage<BaseNote | ''>('app-user-tonic', 'C');
   const [mode, setMode] = useStorage<Mode | ''>('app-user-mode', 'chromatic');
@@ -62,6 +80,11 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
     'app-user-display-mode',
     'note'
   );
+
+  const [lefty, setLefty] = useStorage<boolean>('app-user-lefty', false);
+  const [wood, setWood] = useStorage<Wood>('app-user-wood', 'ebony');
+  const [spacing, setSpacing] = useStorage<Spacing>('app-user-spacing', 'realistic');
+  const [palette, setPalette] = useStorage<Palette>('app-user-palette', 'tension');
 
   const { tunings } = config;
   const tuning = tunings[tuningIds[type] ?? ''] ?? tunings[config.defaults.tuning];
@@ -71,6 +94,20 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
       if (id) setTuningIds((ids) => ({ ...ids, [type]: id }));
     },
     [tunings, type, setTuningIds]
+  );
+
+  const strings = tuning.notes.length;
+  const layout = useMemo(
+    () =>
+      neckLayout({
+        frets: config.frets.count,
+        strings,
+        markers: config.markers.numbers,
+        onFret: config.onFret,
+        spacing,
+        lefty,
+      }),
+    [config, strings, spacing, lefty]
   );
 
   const scale = useMemo(() => (tonic && mode ? scaleOf(tonic, mode) : []), [tonic, mode]);
@@ -83,7 +120,15 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
         type,
         setType,
         config,
-        geometry,
+        layout,
+        lefty,
+        setLefty,
+        wood,
+        setWood,
+        spacing,
+        setSpacing,
+        palette,
+        setPalette,
         tuning,
         setTuning,
         tunings,

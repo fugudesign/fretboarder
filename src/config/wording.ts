@@ -40,7 +40,28 @@ export default {
     b7: 'Minor seventh',
     M7: 'Major seventh',
   },
+  orientation: {
+    right: 'Right-handed',
+    left: 'Left-handed',
+  },
+  wood: {
+    ebony: 'Ebony',
+    rosewood: 'Rosewood',
+    maple: 'Roasted maple',
+  },
+  spacing: {
+    realistic: 'Realistic frets',
+    regular: 'Even frets',
+  },
+  palette: {
+    tension: 'Colors by tension',
+    degree: 'Colors by degree',
+  },
   form: {
+    orientation: 'Orientation',
+    wood: 'Wood',
+    spacing: 'Fret spacing',
+    palette: 'Note colors',
     diplayNotes: 'Notes',
     diplayIntervals: 'Intervals',
   },

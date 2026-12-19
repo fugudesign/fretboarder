@@ -1,0 +1,45 @@
+.note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--note-size);
+  height: var(--note-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--note-bg);
+  color: var(--note-fg);
+  font: 700 12px var(--font);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.note:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* La tonique : carré arrondi, détaché du bois par un double anneau */
+.tonic {
+  border-radius: 30%;
+  box-shadow:
+    0 0 0 2px var(--board),
+    0 0 0 4px var(--note-bg);
+}
+
+/* Corde à vide, hors du bois : la corde ne traverse pas la pastille */
+.open {
+  border: 2px solid var(--note-bg);
+  background: var(--neck-bg);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* Corde à vide hors de la gamme */
+.ghost {
+  border: 1.5px dashed var(--ghost-line);
+  background: var(--neck-bg);
+  color: var(--ghost);
+}

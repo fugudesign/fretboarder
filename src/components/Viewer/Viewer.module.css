@@ -1,0 +1,28 @@
+/* Le manche (docs/specs/refonte-ui.md, lot 2). Positions en % calculées par src/lib/neck.ts. */
+
+.viewer {
+  /* Taille fixe en attendant les curseurs Longueur / Largeur du lot 3 */
+  --note-size: 30px;
+  --neck-bg: var(--bg); /* fond du bloc du manche au lot 3 : var(--panel) */
+  --board: var(--wood-ebony);
+  --fret: #b9b4aa;
+
+  position: relative;
+  flex-shrink: 0;
+  width: 1200px;
+  /* 40 px par écart entre deux cordes (cordes entre 10 et 90 % de la hauteur) */
+  height: calc((var(--strings) - 1) * 40px);
+  margin: 24px 0 40px; /* les numéros de case dessous */
+}
+
+.viewer[data-wood='rosewood'] {
+  --board: var(--wood-rosewood);
+  --fret: #c9b8a6;
+  --inlay: rgb(246 236 222 / 17%);
+}
+
+.viewer[data-wood='maple'] {
+  --board: var(--wood-maple);
+  --fret: #d8c3a5;
+  --inlay: rgb(255 242 224 / 20%);
+}

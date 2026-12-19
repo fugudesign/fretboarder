@@ -24,6 +24,12 @@ export default {
         zIndex: 10,
         background: 'linear-gradient(to right, transparent, var(--bg))',
       },
+      // Gaucher : les aigus, qui débordent, passent à gauche
+      '&.lefty:after': {
+        right: 'auto',
+        left: 0,
+        background: 'linear-gradient(to left, transparent, var(--bg))',
+      },
     },
   },
   mobileAdapt: {

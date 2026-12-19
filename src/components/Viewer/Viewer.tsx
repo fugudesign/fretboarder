@@ -1,15 +1,22 @@
-import Box from '@mui/material/Box';
-import { FC } from 'react';
+import clsx from 'clsx';
+import { CSSProperties, FC } from 'react';
+import { useAppContext } from 'src/contexts/appContext';
 import Neck from './components/Neck';
-import Scale from './components/Scale';
-import sx from './Viewer.styles';
+import Notes from './components/Notes';
+import css from './Viewer.module.css';
 
 const Viewer: FC = () => {
+  const { tuning, wood } = useAppContext();
+
   return (
-    <Box className="viewer" sx={sx.root}>
+    <div
+      className={clsx('viewer', css.viewer)}
+      data-wood={wood}
+      style={{ '--strings': tuning.notes.length } as CSSProperties}
+    >
       <Neck />
-      <Scale />
-    </Box>
+      <Notes />
+    </div>
   );
 };
 
