@@ -11,12 +11,14 @@ import ScaleSchema from '../ScaleSchema/ScaleSchema';
 import Viewer from '../Viewer/Viewer';
 import DisplayModeControl from '../controls/DisplayModeControl';
 import NeckSettingsControl from '../controls/NeckSettingsControl';
+import { useAppContext } from 'src/contexts/appContext';
 import sx from './Layout.styles';
 
 export const Layout: FC = () => {
   const theme = useTheme();
   const isSm = useMediaQuery(theme.breakpoints.up('sm'));
   const isMd = useMediaQuery(theme.breakpoints.up('md'));
+  const { lefty } = useAppContext();
 
   return (
     <Box sx={sx.root}>
@@ -40,7 +42,7 @@ export const Layout: FC = () => {
             </Container>
           </Grid>
           <Grid xs={12} display="flex" justifyContent="center">
-            <Box className="scroller">
+            <Box className={clsx('scroller', { lefty })}>
               <Box className={clsx('viewerAdapt', { isSm, isMd })} sx={sx.mobileAdapt}>
                 <Viewer />
               </Box>
