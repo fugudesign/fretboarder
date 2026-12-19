@@ -8,7 +8,7 @@
   --gap: var(--string-gap, 38px);
   /* La pastille laisse la place du double anneau de la tonique (8 px) et 2 px d'air */
   --note-size: clamp(20px, calc(var(--gap) - 10px), 36px);
-  --board: var(--wood-ebony);
+  --board: var(--wood-dark);
   --fret: #b9b4aa;
 
   position: relative;
@@ -19,14 +19,14 @@
   margin: 24px 0 40px; /* les numéros de case dessous */
 }
 
-.viewer[data-wood='rosewood'] {
-  --board: var(--wood-rosewood);
+.viewer[data-wood='medium'] {
+  --board: var(--wood-medium);
   --fret: #c9b8a6;
   --inlay: rgb(246 236 222 / 17%);
 }
 
-.viewer[data-wood='maple'] {
-  --board: var(--wood-maple);
+.viewer[data-wood='light'] {
+  --board: var(--wood-light);
   --fret: #d8c3a5;
   --inlay: rgb(255 242 224 / 20%);
 }

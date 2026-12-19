@@ -37,12 +37,21 @@ dès l'ouverture.
 | `muted` | `#ABA598`        | `#5C6052`           |
 | `scrim` | `rgba(0,0,0,.6)` | `rgba(27,29,22,.4)` |
 
-Volet des réglages (desktop) : `#262320` dans les deux thèmes. Accent (tonique sélectionnée,
-curseurs) : citron `#D4E157`.
+Volet tonique / gamme (desktop) : `#262320` en sombre, `sunk` en clair (tonique choisie en encre sur
+citron). Accent : citron `#D4E157`. Curseurs : remplissage et bouton `ink` en sombre ; remplissage
+`muted` et bouton blanc en clair.
 
 ### Bois du manche
 
-Ébène `#1E1B18` (défaut), palissandre `#3B2620`, érable torréfié `#6B4426`. Repères : nacre atténuée
+Trois teintes, indépendantes du thème mais plus claires en clair :
+
+| Teinte          | Sombre    | Clair     |
+| --------------- | --------- | --------- |
+| Sombre (défaut) | `#1E1B18` | `#3A322C` |
+| Moyen           | `#3B2620` | `#6B4A35` |
+| Clair           | `#6B4426` | `#9C7350` |
+
+Les anciens noms enregistrés (ébène, palissandre, érable) sont repris en teinte. Repères : nacre atténuée
 (crème à ~17 %), entre deux cordes, au milieu des cases sur tous les instruments (lap steel compris),
 double point à la 12e et 24e. Filet de 1 px autour du bois (crème 7 % en sombre, foncé 10 % en clair).
 

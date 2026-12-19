@@ -120,8 +120,8 @@ describe('App (rendu)', () => {
   it('bois et espacement des frettes : appliqués au manche', () => {
     const { container } = render(<App />);
     openSettings();
-    fireEvent.click(pick('Wood', 'Roasted maple'));
-    expect(container.querySelector<HTMLElement>('.viewer')?.dataset.wood).toBe('maple');
+    fireEvent.click(pick('Wood', 'Light'));
+    expect(container.querySelector<HTMLElement>('.viewer')?.dataset.wood).toBe('light');
     const fretGaps = () => {
       const x = Array.from(container.querySelectorAll<HTMLElement>('.viewer div[data-fret]')).map(
         (el) => parseFloat(el.style.left)
@@ -211,5 +211,11 @@ describe('App (rendu)', () => {
     const { container } = render(<App />);
     expect(screen.queryByRole('navigation', { name: 'Features' })).toBeNull();
     expect(container.querySelectorAll(OPEN)).toHaveLength(6);
+  });
+
+  it('bois enregistré sous son ancien nom : repris en teinte', () => {
+    localStorage.setItem('app-user-wood', JSON.stringify('rosewood'));
+    const { container } = render(<App />);
+    expect(container.querySelector<HTMLElement>('.viewer')?.dataset.wood).toBe('medium');
   });
 });

@@ -92,10 +92,8 @@
   font: 500 12px var(--font);
 }
 
-/* Curseur : piste remplie jusqu'à la valeur (--p) */
+/* Curseur : piste remplie jusqu'à la valeur (--p) ; couleurs --range-* de src/theme.css */
 .slider input {
-  --track: rgb(0 0 0 / 40%);
-
   width: 104px;
   height: 20px;
   margin: 0;
@@ -104,19 +102,15 @@
   appearance: none;
 }
 
-:root[data-theme='light'] .slider input {
-  --track: rgb(27 29 22 / 14%);
-}
-
 .slider input::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
   background: linear-gradient(
     90deg,
-    var(--ink) 0,
-    var(--ink) var(--p),
-    var(--track) var(--p),
-    var(--track) 100%
+    var(--range-fill) 0,
+    var(--range-fill) var(--p),
+    var(--range-track) var(--p),
+    var(--range-track) 100%
   );
 }
 
@@ -125,7 +119,7 @@
   height: 16px;
   margin-top: -5px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--range-thumb);
   box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
   appearance: none;
 }
@@ -133,13 +127,13 @@
 .slider input::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: var(--track);
+  background: var(--range-track);
 }
 
 .slider input::-moz-range-progress {
   height: 6px;
   border-radius: 3px;
-  background: var(--ink);
+  background: var(--range-fill);
 }
 
 .slider input::-moz-range-thumb {
@@ -147,7 +141,7 @@
   height: 16px;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--range-thumb);
   box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
 }
 

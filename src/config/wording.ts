@@ -45,9 +45,9 @@ export default {
     left: 'Left-handed',
   },
   wood: {
-    ebony: 'Ebony',
-    rosewood: 'Rosewood',
-    maple: 'Roasted maple',
+    dark: 'Dark',
+    medium: 'Medium',
+    light: 'Light',
   },
   spacing: {
     realistic: 'Realistic',

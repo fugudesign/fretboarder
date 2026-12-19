@@ -14,7 +14,7 @@ import necks, { neckTypes } from 'src/config/necks';
 import { BaseNote } from 'src/config/notes';
 import { useStorage } from 'src/hooks/useStorage';
 import { scaleOf } from 'src/lib/music';
-import { Theme, Wood } from 'src/config/neckSettings';
+import { Theme, Wood, woodOf } from 'src/config/neckSettings';
 import { Palette } from 'src/lib/colors';
 import { NeckLayout, neckLayout, Spacing } from 'src/lib/neck';
 
@@ -94,7 +94,8 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
   );
 
   const [lefty, setLefty] = useStorage<boolean>('app-user-lefty', false);
-  const [wood, setWood] = useStorage<Wood>('app-user-wood', 'ebony');
+  const [storedWood, setWood] = useStorage<Wood>('app-user-wood', 'dark');
+  const wood = woodOf(storedWood);
   const [spacing, setSpacing] = useStorage<Spacing>('app-user-spacing', 'realistic');
   const [palette, setPalette] = useStorage<Palette>('app-user-palette', 'tension');
 

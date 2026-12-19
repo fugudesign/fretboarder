@@ -81,16 +81,16 @@
   text-overflow: ellipsis;
 }
 
-/* Volet : même gris chaud dans les deux thèmes */
+/* Volet : gris chaud en sombre, creusé en clair (jetons --drawer-* de src/theme.css) */
 .drawer {
   display: flex;
   flex-wrap: wrap;
   gap: 14px 28px;
   align-items: center;
   padding: 16px 24px 4px;
-  background: var(--settings);
-  color: var(--cream);
-  box-shadow: inset 0 12px 16px -12px rgb(0 0 0 / 70%);
+  background: var(--drawer-bg);
+  color: var(--drawer-ink);
+  box-shadow: inset 0 12px 16px -12px var(--drawer-shadow);
 }
 
 .field {
@@ -100,7 +100,7 @@
 }
 
 .label {
-  color: rgb(244 241 225 / 60%);
+  color: var(--drawer-muted);
   font: 500 12px var(--font);
 }
 
@@ -113,27 +113,32 @@
   min-width: 40px;
   height: 36px;
   padding: 0 6px;
-  border: 1px solid rgb(244 241 225 / 12%);
+  border: 1px solid var(--drawer-line);
   border-radius: 9px;
-  background: rgb(0 0 0 / 22%);
-  color: var(--cream);
+  background: var(--drawer-chip);
+  color: var(--drawer-ink);
   font: 700 14px var(--font);
   cursor: pointer;
 }
 
 .tonic[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #11130f;
+  border-color: var(--drawer-on-bg);
+  background: var(--drawer-on-bg);
+  color: var(--drawer-on-ink);
 }
 
 .scale {
   min-width: 220px;
   height: 38px;
   padding-left: 12px;
-  border: 1px solid rgb(244 241 225 / 14%);
+  border: 1px solid var(--drawer-line);
   border-radius: 10px;
-  background-color: rgb(0 0 0 / 25%);
+  background-color: var(--drawer-chip);
+  color: var(--drawer-ink);
+}
+
+:root[data-theme='light'] .scale {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231B1D16' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .handle {
@@ -143,17 +148,18 @@
   height: 20px;
   padding: 0;
   border: 0;
-  background: var(--settings);
+  background: var(--drawer-bg);
   cursor: pointer;
 }
 
 .handle[aria-expanded='false'] {
-  box-shadow: inset 0 8px 10px -8px rgb(0 0 0 / 70%);
+  box-shadow: inset 0 8px 10px -8px var(--drawer-shadow);
 }
 
 .handle span {
   width: 40px;
   height: 4px;
   border-radius: 2px;
-  background: rgb(244 241 225 / 32%);
+  background: var(--drawer-muted);
+  opacity: 0.55;
 }
