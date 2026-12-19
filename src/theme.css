@@ -41,7 +41,7 @@
   /* Surfaces et texte, thème sombre */
   color-scheme: dark;
   --bg: #161412;
-  --panel: #211e1b;
+  --panel: #262320;
   --sunk: #302c28;
   --seg-on: #3f3a35;
   --line: #36312c;
@@ -50,7 +50,7 @@
   --scrim: rgb(0 0 0 / 60%);
 
   /* Bois du manche : trois teintes, plus claires en thème clair */
-  --wood-dark: #171412;
+  --wood-dark: #1e1b18;
   --wood-medium: #3b2620;
   --wood-light: #6b4426;
   --wood-edge: rgb(244 241 225 / 7%);
@@ -76,7 +76,7 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #efeee6;
+  --bg: #e8e7de;
   --panel: #faf9f4;
   --sunk: #e2e1d7;
   --seg-on: #ffffff;
