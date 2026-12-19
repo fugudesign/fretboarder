@@ -1,6 +1,6 @@
 import { FC, ReactNode, useEffect, useRef } from 'react';
 import { paletteNames, spacings, themes, woods } from 'src/config/neckSettings';
-import wording from 'src/config/wording';
+import { languages } from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import Segmented from '../controls/Segmented';
 import { CloseIcon } from './icons';
@@ -15,10 +15,21 @@ const Row: FC<{ label: string; children: ReactNode }> = ({ label, children }) =>
 
 type Props = { open: boolean; onClose: () => void };
 
-/** Modale Réglages : thème, couleurs des notes, bois, espacement des frettes. */
+/** Modale Réglages : langue, thème, couleurs des notes, bois, espacement des frettes. */
 const SettingsDialog: FC<Props> = ({ open, onClose }) => {
-  const { theme, setTheme, palette, setPalette, wood, setWood, spacing, setSpacing } =
-    useAppContext();
+  const {
+    wording,
+    language,
+    setLanguage,
+    theme,
+    setTheme,
+    palette,
+    setPalette,
+    wood,
+    setWood,
+    spacing,
+    setSpacing,
+  } = useAppContext();
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -51,6 +62,15 @@ const SettingsDialog: FC<Props> = ({ open, onClose }) => {
             <CloseIcon />
           </button>
         </div>
+        <Row label={wording.form.language}>
+          <Segmented
+            label={wording.form.language}
+            value={language}
+            options={languages}
+            labels={wording.language}
+            onChange={setLanguage}
+          />
+        </Row>
         <Row label={wording.form.theme}>
           <Segmented
             label={wording.form.theme}

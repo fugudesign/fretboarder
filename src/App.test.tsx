@@ -214,6 +214,49 @@ describe('App (rendu)', () => {
   });
 });
 
+describe('App (langue)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.innerWidth = 1024;
+    window.innerHeight = 768;
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  const title = () => screen.getByRole('heading', { level: 1 }).textContent;
+
+  it('par défaut, la langue du navigateur : français', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('fr-FR');
+    render(<App />);
+    expect(title()).toBe('C Chromatique');
+    expect(document.documentElement.lang).toBe('fr');
+    expect(screen.getByRole('navigation', { name: 'Fonctions' })).toBeTruthy();
+  });
+
+  it('par défaut, anglais pour une autre langue', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('de-DE');
+    render(<App />);
+    expect(title()).toBe('C Chromatic');
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('réglages : passage en français, et le choix est gardé', () => {
+    render(<App />);
+    openSettings();
+    fireEvent.click(pick('Language', 'Français'));
+    expect(title()).toBe('C Chromatique');
+    expect(screen.getByRole('dialog', { name: 'Réglages' })).toBeTruthy();
+    expect(document.documentElement.lang).toBe('fr');
+    expect(JSON.parse(localStorage.getItem('app-user-language') ?? '""')).toBe('fr');
+  });
+
+  it('langue enregistrée inconnue : anglais', () => {
+    localStorage.setItem('app-user-language', JSON.stringify('xx'));
+    render(<App />);
+    expect(title()).toBe('C Chromatic');
+    expect(document.documentElement.lang).toBe('en');
+  });
+});
+
 describe('App mobile (rendu)', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -329,6 +372,15 @@ describe('App mobile (rendu)', () => {
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
     fireEvent.click(pick('Theme', 'Light'));
     expect(document.documentElement.dataset.theme).toBe('light');
+  });
+
+  it('réglages : langue appliquée à la barre et aux panneaux', () => {
+    render(<App />);
+    openPanel('Settings');
+    fireEvent.click(pick('Language', 'Français'));
+    expect(screen.getByRole('dialog', { name: 'Réglages' })).toBeTruthy();
+    const commandes = screen.getByRole('navigation', { name: 'Commandes' });
+    expect(within(commandes).getByRole('button', { name: 'Gamme' })).toBeTruthy();
   });
 
   it('portrait : manche vertical, plus d’écart entre les cordes', () => {

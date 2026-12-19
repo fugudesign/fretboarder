@@ -1,9 +1,13 @@
-export default {
+const en = {
   instrument: {
     guitar: 'Guitar',
     lapsteel: 'Lapsteel Guitar',
     bass: 'Bass Guitar',
     ukulele: 'Ukulele',
+  },
+  language: {
+    fr: 'Français',
+    en: 'English',
   },
   displayMode: {
     note: 'Notes',
@@ -23,7 +27,7 @@ export default {
     dorian: 'Dorian',
     locrian: 'Locrian',
     lydian: 'Lydian',
-    myxolidian: 'Myxolidian',
+    myxolidian: 'Mixolydian',
     phrygian: 'Phrygian',
   },
   intervals: {
@@ -94,6 +98,7 @@ export default {
     neckLength: 'Neck length',
     neckWidth: 'Neck width',
     theme: 'Theme',
+    language: 'Language',
     settings: 'Settings',
     close: 'Close',
     features: 'Features',
@@ -113,3 +118,128 @@ export default {
     diplayIntervals: 'Intervals',
   },
 };
+
+export type Wording = typeof en;
+
+const fr: Wording = {
+  instrument: {
+    guitar: 'Guitare',
+    lapsteel: 'Guitare lap steel',
+    bass: 'Basse',
+    ukulele: 'Ukulélé',
+  },
+  language: en.language,
+  displayMode: {
+    note: 'Notes',
+    interval: 'Intervalles',
+    both: 'Notes et intervalles',
+  },
+  modes: {
+    chromatic: 'Chromatique',
+    major: 'Majeur',
+    majorPentatonic: 'Pentatonique majeure',
+    minor: 'Mineur',
+    minorPentatonic: 'Pentatonique mineure',
+    minorHarmonic: 'Mineur harmonique',
+    minorMelodic: 'Mineur mélodique',
+    alteredDominant: 'Altérée',
+    blues: 'Blues',
+    dorian: 'Dorien',
+    locrian: 'Locrien',
+    lydian: 'Lydien',
+    myxolidian: 'Mixolydien',
+    phrygian: 'Phrygien',
+  },
+  intervals: {
+    T: 'Tonique',
+    b2: 'Seconde mineure',
+    M2: 'Seconde majeure',
+    b3: 'Tierce mineure',
+    M3: 'Tierce majeure',
+    P4: 'Quarte juste',
+    b5: 'Quinte diminuée',
+    P5: 'Quinte juste',
+    b6: 'Sixte mineure',
+    M6: 'Sixte majeure',
+    b7: 'Septième mineure',
+    M7: 'Septième majeure',
+  },
+  orientation: {
+    right: 'Droitier',
+    left: 'Gaucher',
+  },
+  wood: {
+    dark: 'Foncé',
+    medium: 'Moyen',
+    light: 'Clair',
+  },
+  spacing: {
+    realistic: 'Réaliste',
+    regular: 'Régulier',
+  },
+  palette: {
+    tension: 'Par tension',
+    degree: 'Par degré',
+  },
+  theme: {
+    dark: 'Sombre',
+    light: 'Clair',
+  },
+  tabs: {
+    neck: 'Manche',
+    chords: 'Accords',
+    progressions: 'Progressions',
+    harmony: 'Harmonie',
+    tuner: 'Accordeur',
+  },
+  panels: {
+    tools: 'Outils',
+    instrument: 'Instrument',
+    scale: 'Gamme',
+    legend: 'Légende',
+    display: 'Affichage',
+    settings: 'Réglages',
+  },
+  comingSoon: {
+    chords: 'Les formes d’accords, barrés ou non, jouables d’un seul geste.',
+    progressions: 'Écrire une grille d’accords et voir les formes jouables à chaque étape.',
+    harmony: 'Le cycle des quintes et les accords de la tonalité, en toute simplicité.',
+    tuner: 'Un accordeur par le micro, réglé sur l’accordage choisi.',
+  },
+  form: {
+    instrument: 'Instrument',
+    tuning: 'Accordage',
+    tonic: 'Tonique',
+    scale: 'Gamme',
+    display: 'Notes ou intervalles',
+    neckSize: 'Taille du manche',
+    length: 'Longueur',
+    width: 'Largeur',
+    neckLength: 'Longueur du manche',
+    neckWidth: 'Largeur du manche',
+    theme: 'Thème',
+    language: 'Langue',
+    settings: 'Réglages',
+    close: 'Fermer',
+    features: 'Fonctions',
+    scaleDegrees: 'Degrés de la gamme',
+    neck: 'Manche',
+    collapseDrawer: 'Replier les réglages de la gamme',
+    expandDrawer: 'Déplier les réglages de la gamme',
+    orientation: 'Orientation',
+    wood: 'Bois',
+    spacing: 'Espacement des frettes',
+    palette: 'Couleurs des notes',
+    controls: 'Commandes',
+    show: 'Afficher',
+    fullscreen: 'Manche en plein écran',
+    exitFullscreen: 'Quitter le plein écran',
+    diplayNotes: 'Notes',
+    diplayIntervals: 'Intervalles',
+  },
+};
+
+export const languages = ['fr', 'en'] as const;
+export type Language = (typeof languages)[number];
+
+export const wordings: Record<Language, Wording> = { fr, en };

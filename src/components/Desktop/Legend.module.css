@@ -17,6 +17,14 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
+  /* Survol d'un nom tronqué : flex-grow calculé dans Legend.tsx */
+  transition: flex-grow 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .degree {
+    transition: none;
+  }
 }
 
 .mark {

@@ -4,7 +4,6 @@ import { FormControl } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import Switch from '@mui/material/Switch';
 import { useAppContext } from 'src/contexts/appContext';
-import wording from 'src/config/wording';
 
 const sx = {
   root: {
@@ -25,7 +24,7 @@ const sx = {
 };
 
 const DisplayModeControl: FC = () => {
-  const { displayMode, setDisplayMode } = useAppContext();
+  const { wording, displayMode, setDisplayMode } = useAppContext();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleChange = (e: any, value: any) => {

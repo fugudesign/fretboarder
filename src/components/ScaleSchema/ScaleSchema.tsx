@@ -11,10 +11,9 @@ import { grey } from '@mui/material/colors';
 import { noteAt } from 'src/lib/music';
 import sx from './ScaleSchema.styles';
 import { useAppContext } from 'src/contexts/appContext';
-import wording from 'src/config/wording';
 
 const ScaleSchema = () => {
-  const { modeIntervals, tonic } = useAppContext();
+  const { wording, modeIntervals, tonic } = useAppContext();
   const theme = useTheme();
   const isSm = useMediaQuery(theme.breakpoints.up('sm'));
 
