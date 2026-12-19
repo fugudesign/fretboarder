@@ -34,6 +34,8 @@
 
 .tonic {
   border-radius: 30%;
+  /* Crème sur la carte crème du thème clair : un filet sombre la détache */
+  box-shadow: inset 0 0 0 1px rgb(17 19 15 / 30%);
 }
 
 .text {
