@@ -61,8 +61,9 @@
   --drawer-muted: rgb(244 241 225 / 60%);
   --drawer-chip: rgb(0 0 0 / 22%);
   --drawer-line: rgb(244 241 225 / 12%);
-  --drawer-on-bg: var(--accent);
-  --drawer-on-ink: #11130f;
+  /* Tonique choisie : l'olive et le blanc du bandeau, qui la reprend en titre */
+  --drawer-on-bg: var(--olive);
+  --drawer-on-ink: #fff;
   --drawer-shadow: rgb(0 0 0 / 70%);
 
   /* Curseurs */
@@ -93,8 +94,6 @@
   --drawer-muted: var(--muted);
   --drawer-chip: var(--bg);
   --drawer-line: var(--line);
-  --drawer-on-bg: var(--ink);
-  --drawer-on-ink: var(--accent);
   --drawer-shadow: rgb(27 29 22 / 12%);
 
   --range-fill: var(--muted);
