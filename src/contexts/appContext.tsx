@@ -5,6 +5,7 @@ import {
   SetStateAction,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
 } from 'react';
 import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes';
@@ -13,7 +14,7 @@ import necks, { neckTypes } from 'src/config/necks';
 import { BaseNote } from 'src/config/notes';
 import { useStorage } from 'src/hooks/useStorage';
 import { scaleOf } from 'src/lib/music';
-import { Wood } from 'src/config/neckSettings';
+import { Theme, Wood, woodOf } from 'src/config/neckSettings';
 import { Palette } from 'src/lib/colors';
 import { NeckLayout, neckLayout, Spacing } from 'src/lib/neck';
 
@@ -32,6 +33,17 @@ export type AppContextType = {
   setSpacing: Dispatch<SetStateAction<Spacing>>;
   palette: Palette;
   setPalette: Dispatch<SetStateAction<Palette>>;
+  // Cadre
+  theme: Theme;
+  setTheme: Dispatch<SetStateAction<Theme>>;
+  /** Curseurs Longueur et Largeur du manche, en %. */
+  neckLength: number;
+  setNeckLength: Dispatch<SetStateAction<number>>;
+  neckWidth: number;
+  setNeckWidth: Dispatch<SetStateAction<number>>;
+  /** Volet tonique / gamme déplié (desktop). */
+  drawerOpen: boolean;
+  setDrawerOpen: Dispatch<SetStateAction<boolean>>;
   // Tunnings
   tunings: Tunings;
   tuning: Tuning;
@@ -82,9 +94,20 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
   );
 
   const [lefty, setLefty] = useStorage<boolean>('app-user-lefty', false);
-  const [wood, setWood] = useStorage<Wood>('app-user-wood', 'ebony');
+  const [storedWood, setWood] = useStorage<Wood>('app-user-wood', 'dark');
+  const wood = woodOf(storedWood);
   const [spacing, setSpacing] = useStorage<Spacing>('app-user-spacing', 'realistic');
   const [palette, setPalette] = useStorage<Palette>('app-user-palette', 'tension');
+
+  const [theme, setTheme] = useStorage<Theme>('app-user-theme', 'dark');
+  const [neckLength, setNeckLength] = useStorage<number>('app-user-neck-length', 100);
+  const [neckWidth, setNeckWidth] = useStorage<number>('app-user-neck-width', 100);
+  const [drawerOpen, setDrawerOpen] = useStorage<boolean>('app-user-drawer', true);
+
+  // Variables CSS du thème : src/theme.css
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const { tunings } = config;
   const tuning = tunings[tuningIds[type] ?? ''] ?? tunings[config.defaults.tuning];
@@ -129,6 +152,14 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
         setSpacing,
         palette,
         setPalette,
+        theme,
+        setTheme,
+        neckLength,
+        setNeckLength,
+        neckWidth,
+        setNeckWidth,
+        drawerOpen,
+        setDrawerOpen,
         tuning,
         setTuning,
         tunings,

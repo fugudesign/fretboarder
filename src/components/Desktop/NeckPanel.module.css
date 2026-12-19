@@ -1,0 +1,152 @@
+/* Bloc du manche desktop (docs/specs/refonte-ui.md, mise en page desktop, point 3) */
+
+.root {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.scroller {
+  /* Fond des pastilles de cordes à vide : celui du bloc */
+  --neck-bg: var(--panel);
+
+  display: flex;
+  flex: 1;
+  align-items: safe center;
+  min-width: 0;
+  /* Barres d'outils en haut : 24 + 38 + 16, marge haute du manche (24) comprise */
+  padding: 54px 24px 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+/*
+ * Le manche prend la longueur choisie, en % du bloc ; en dessous de 1120 px les cases aiguës
+ * deviennent trop étroites pour les pastilles : il déborde et défile.
+ */
+.scroller > :global(.viewer) {
+  width: var(--neck-length);
+  min-width: 1120px;
+}
+
+.fade {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fade.on {
+  opacity: 1;
+}
+
+.start {
+  left: 1px;
+  border-radius: 19px 0 0 19px;
+  background: linear-gradient(90deg, var(--panel), transparent);
+}
+
+.end {
+  right: 1px;
+  border-radius: 0 19px 19px 0;
+  background: linear-gradient(270deg, var(--panel), transparent);
+}
+
+.display {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.display button {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.size {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: var(--sunk);
+}
+
+.slider {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font: 500 12px var(--font);
+}
+
+/* Curseur : piste remplie jusqu'à la valeur (--p) ; couleurs --range-* de src/theme.css */
+.slider input {
+  width: 104px;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--range-fill) 0,
+    var(--range-fill) var(--p),
+    var(--range-track) var(--p),
+    var(--range-track) 100%
+  );
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--range-thumb);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+  appearance: none;
+}
+
+.slider input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--range-track);
+}
+
+.slider input::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--range-fill);
+}
+
+.slider input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--range-thumb);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+}
+
+.slider input:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

@@ -34,13 +34,8 @@
   --olive: #827717;
   --cream: #f4f1e1;
   --accent: #d4e157;
-  --settings: #262320;
   --font: 'Circular Std', system-ui, sans-serif;
 
-  /* Bois du manche */
-  --wood-ebony: #1e1b18;
-  --wood-rosewood: #3b2620;
-  --wood-maple: #6b4426;
   --inlay: rgb(244 241 225 / 17%);
 
   /* Surfaces et texte, thème sombre */
@@ -53,14 +48,35 @@
   --ink: #f0eee6;
   --muted: #aba598;
   --scrim: rgb(0 0 0 / 60%);
+
+  /* Bois du manche : trois teintes, plus claires en thème clair */
+  --wood-dark: #1e1b18;
+  --wood-medium: #3b2620;
+  --wood-light: #6b4426;
   --wood-edge: rgb(244 241 225 / 7%);
+
+  /* Volet tonique / gamme (desktop) : fond des modules, comme le bloc du manche */
+  --drawer-bg: var(--panel);
+  --drawer-ink: var(--cream);
+  --drawer-muted: rgb(244 241 225 / 60%);
+  --drawer-chip: rgb(0 0 0 / 22%);
+  --drawer-line: rgb(244 241 225 / 12%);
+  /* Tonique choisie : l'olive et le blanc du bandeau, qui la reprend en titre */
+  --drawer-on-bg: var(--olive);
+  --drawer-on-ink: #fff;
+  --drawer-shadow: rgb(0 0 0 / 70%);
+
+  /* Curseurs */
+  --range-fill: var(--ink);
+  --range-track: rgb(0 0 0 / 40%);
+  --range-thumb: var(--ink);
   --ghost: #7c8374;
   --ghost-line: #4e5546;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #efeee6;
+  --bg: #e8e7de;
   --panel: #faf9f4;
   --sunk: #e2e1d7;
   --seg-on: #ffffff;
@@ -68,7 +84,21 @@
   --ink: #1b1d16;
   --muted: #5c6052;
   --scrim: rgb(27 29 22 / 40%);
+
+  --wood-dark: #3a322c;
+  --wood-medium: #6b4a35;
+  --wood-light: #9c7350;
   --wood-edge: rgb(27 29 22 / 10%);
+
+  --drawer-ink: var(--ink);
+  --drawer-muted: var(--muted);
+  --drawer-chip: var(--bg);
+  --drawer-line: var(--line);
+  --drawer-shadow: rgb(27 29 22 / 12%);
+
+  --range-fill: var(--muted);
+  --range-track: rgb(27 29 22 / 12%);
+  --range-thumb: #ffffff;
   --ghost: #7e8274;
   --ghost-line: #b9bbae;
 }

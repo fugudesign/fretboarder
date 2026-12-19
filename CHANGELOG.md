@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/fugudesign/fretboarder/compare/v1.6.2...v1.7.0) (2026-12-19)
+
+
+### Features
+
+* desktop app frame with banner, drawer and settings ([#33](https://github.com/fugudesign/fretboarder/issues/33)) ([051f5ac](https://github.com/fugudesign/fretboarder/commit/051f5ac81c94ef28a915264d2b3d892cfdfb25ca)), closes [#11](https://github.com/fugudesign/fretboarder/issues/11)
+
 ## [1.6.2](https://github.com/fugudesign/fretboarder/compare/v1.6.1...v1.6.2) (2026-12-19)
 
 

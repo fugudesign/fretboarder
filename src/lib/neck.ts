@@ -112,3 +112,16 @@ export const neckLayout = ({
       point(n === 0 ? NUT / 2 : onFret ? fret(n) : caseMiddle(n), stringAt(string)),
   };
 };
+
+/** Écart entre deux cordes à la largeur 100 %, en px. */
+export const STRING_GAP = 38;
+
+/** Bornes des curseurs de taille du manche, en % (docs/specs/refonte-ui.md, bloc du manche). */
+export const neckLengthRange = { min: 100, max: 250, step: 5 } as const;
+export const neckWidthRange = { min: 75, max: 150, step: 5 } as const;
+
+/** Écart entre deux cordes (px) pour le curseur Largeur, en % ; borné à la plage du curseur. */
+export const stringGapFor = (widthPct: number): number => {
+  const pct = Math.min(neckWidthRange.max, Math.max(neckWidthRange.min, widthPct));
+  return Math.round((STRING_GAP * pct) / 100);
+};
