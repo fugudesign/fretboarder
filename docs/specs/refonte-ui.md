@@ -29,7 +29,7 @@ dès l'ouverture.
 | Jeton   | Sombre (défaut)  | Clair               |
 | ------- | ---------------- | ------------------- |
 | `bg`    | `#161412`        | `#EFEEE6`           |
-| `panel` | `#262320`        | `#FAF9F4`           |
+| `panel` | `#211E1B`        | `#FAF9F4`           |
 | `sunk`  | `#302C28`        | `#E2E1D7`           |
 | `segOn` | `#3F3A35`        | `#FFFFFF`           |
 | `line`  | `#36312C`        | `#D3D1C4`           |
@@ -42,13 +42,15 @@ tonique sur `bg` en clair, tonique choisie en blanc sur olive (les couleurs du b
 `#D4E157` : contours de focus. Curseurs : remplissage et bouton `ink` en sombre ; remplissage
 `muted` et bouton blanc en clair.
 
+Contraste fond / blocs (`bg` / `panel`) d'environ 1,1 dans les deux thèmes.
+
 ### Bois du manche
 
 Trois teintes, indépendantes du thème mais plus claires en clair :
 
 | Teinte          | Sombre    | Clair     |
 | --------------- | --------- | --------- |
-| Sombre (défaut) | `#1E1B18` | `#3A322C` |
+| Sombre (défaut) | `#171412` | `#3A322C` |
 | Moyen           | `#3B2620` | `#6B4A35` |
 | Clair           | `#6B4426` | `#9C7350` |
 
