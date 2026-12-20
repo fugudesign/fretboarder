@@ -10,7 +10,7 @@ A small web app that shows a scale or mode on the neck of a stringed instrument:
 
 ![Desktop: lap steel in Open D, D major pentatonic](docs/images/desktop.jpg)
 
-<img src="docs/images/mobile.jpg" alt="Mobile, portrait: vertical neck" width="300">
+<img src="docs/images/mobile.jpg" alt="Mobile, portrait: vertical neck" width="300"> <img src="docs/images/mobile-tunings.jpg" alt="Mobile: tunings with their open-string notes" width="300">
 
 ## Development
 
