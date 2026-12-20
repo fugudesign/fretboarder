@@ -1,23 +1,15 @@
 import clsx from 'clsx';
 import { CSSProperties, FC } from 'react';
 import { intervalLabels } from 'src/config/modes';
-import { Note } from 'src/config/notes';
+import { play } from 'src/audio/player';
 import { useAppContext } from 'src/contexts/appContext';
 import { noteColors } from 'src/lib/colors';
 import { intervalBetween, pitchClass, stringNotes } from 'src/lib/music';
-import * as Tone from 'tone';
 import css from './Notes.module.css';
-
-const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-
-const playNote = (note: Note) => {
-  synth.set({ oscillator: { type: 'amtriangle' } });
-  synth.triggerAttackRelease(note, '8n', Tone.now());
-};
 
 /** Les pastilles : les notes de la gamme, et chaque corde à vide (en pointillés hors gamme). */
 const Notes: FC = () => {
-  const { tuning, config, layout, tonic, modeNotes, displayMode, palette } = useAppContext();
+  const { type, tuning, config, layout, tonic, modeNotes, displayMode, palette } = useAppContext();
 
   return tuning.notes.map((open, string) =>
     stringNotes(open, config.frets.count).map((note, fret) => {
@@ -53,7 +45,7 @@ const Notes: FC = () => {
               '--note-fg': colors?.fg,
             } as CSSProperties
           }
-          onClick={() => playNote(note)}
+          onClick={() => play(note, string, type)}
         >
           {label}
         </button>

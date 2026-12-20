@@ -42,6 +42,11 @@ instruments, et Tone.js est désormais le plus gros poids du bundle.
     (bruit injectable pour des tests déterministes : période, extinction, pas de saturation).
 - **Lecteur centralisé** `src/audio/player.ts` (non pur) : contexte audio paresseux, cache des
   buffers, une voix par corde, compresseur. `Notes.tsx` appelle `play(note, string, type)`.
+- **Prêt pour le playback** : `play(note, string, type, when?)` accepte un instant de départ
+  facultatif sur l'horloge audio (`AudioContext.currentTime`), pour programmer plus tard gammes,
+  arpèges et accords à l'échantillon près. Tempo et boucle viendront avec un petit programmateur
+  qui place les notes un peu à l'avance ; glissé et vibrato via `playbackRate` / `detune` de la
+  source.
 - **Réglages de timbre** dans `necks.ts` (`sound: { decay, brightness }` par instrument).
 - Retrait de la dépendance `tone` ; `src/App.test.tsx` simule le lecteur au lieu de Tone.js.
 
