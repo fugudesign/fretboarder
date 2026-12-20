@@ -207,6 +207,12 @@ describe('App (rendu)', () => {
     expect(container.querySelector('.viewer')).toBeTruthy();
   });
 
+  it('mode enregistré sous son ancienne orthographe : repris', () => {
+    localStorage.setItem('app-user-mode', JSON.stringify('myxolidian'));
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('C Mixolydian');
+  });
+
   it('bois enregistré sous son ancien nom : repris en teinte', () => {
     localStorage.setItem('app-user-wood', JSON.stringify('rosewood'));
     const { container } = render(<App />);
