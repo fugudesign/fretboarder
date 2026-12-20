@@ -10,6 +10,9 @@ declare global {
 
   type Tunings = Record<string, Tuning>;
 
+  /** Résonance de la caisse : filtre en cloche (fréquence en Hz, gain en dB, sélectivité). */
+  type Resonance = { frequency: number; gain: number; q: number };
+
   type NeckType = Necks;
 
   interface NeckConfig {
@@ -23,8 +26,8 @@ declare global {
       /** Épaisseur de chaque corde en px, dans l'ordre de l'accordage */
       sizes: number[];
     };
-    /** Timbre de la corde pincée (src/audio/player.ts) */
-    sound: PluckTone;
+    /** Timbre de la corde pincée et résonances de la caisse (src/audio/player.ts) */
+    sound: PluckTone & { body: Resonance[] };
     /** Notes jouées sur la frette (barre de lap steel), pas au milieu de la case */
     onFret?: boolean;
     tunings: Tunings;

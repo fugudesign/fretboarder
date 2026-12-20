@@ -21,6 +21,10 @@ instruments, et Tone.js est désormais le plus gros poids du bundle.
   | Basse      | moyenne (~2,5 s)   | sombre, ronde                          |
   | Ukulélé    | courte (~1,2 s)    | douce (cordes nylon)                   |
 
+- Les durées valent pour les notes graves : **les aigus s'éteignent plus vite**, comme sur une
+  corde réelle.
+- **Réalisme** : position du médiator propre à chaque instrument (harmoniques effacées selon
+  l'endroit où l'on pince), et **résonances de la caisse** (filtres en cloche réglés par instrument).
 - **Une note par corde** : jouer une note coupe (en fondu de 30 ms) la note précédente de la même
   corde, comme sur l'instrument ; des cordes différentes sonnent ensemble.
 - Plusieurs notes rapprochées ne saturent pas (compresseur en sortie).
@@ -47,7 +51,8 @@ instruments, et Tone.js est désormais le plus gros poids du bundle.
   arpèges et accords à l'échantillon près. Tempo et boucle viendront avec un petit programmateur
   qui place les notes un peu à l'avance ; glissé et vibrato via `playbackRate` / `detune` de la
   source.
-- **Réglages de timbre** dans `necks.ts` (`sound: { decay, brightness }` par instrument).
+- **Réglages de timbre** dans `necks.ts` (`sound: { decay, brightness, pick, body }` par
+  instrument) ; `decayAt` raccourcit l'extinction au-dessus de 110 Hz.
 - Retrait de la dépendance `tone` ; `src/App.test.tsx` simule le lecteur au lieu de Tone.js.
 
 ## Hors périmètre
