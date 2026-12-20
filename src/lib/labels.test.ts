@@ -1,5 +1,5 @@
 import { wordings } from 'src/config/wording';
-import { displayNote, scaleTitle } from './labels';
+import { displayNote, scaleTitle, tuningNotes } from './labels';
 
 const { en, fr } = wordings;
 
@@ -19,5 +19,11 @@ describe('scaleTitle', () => {
 
   it('sans tonique : le mode seul', () => {
     expect(scaleTitle('', 'blues', en.modes)).toBe('Blues');
+  });
+});
+
+describe('tuningNotes', () => {
+  it('notes à vide sans octave, dièse typographique', () => {
+    expect(tuningNotes(['D2', 'A2', 'D3', 'F#3', 'A3', 'D4'])).toBe('D A D F♯ A D');
   });
 });

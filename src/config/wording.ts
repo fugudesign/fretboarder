@@ -27,7 +27,7 @@ const en = {
     dorian: 'Dorian',
     locrian: 'Locrian',
     lydian: 'Lydian',
-    myxolidian: 'Mixolydian',
+    mixolydian: 'Mixolydian',
     phrygian: 'Phrygian',
   },
   intervals: {
@@ -147,7 +147,7 @@ const fr: Wording = {
     dorian: 'Dorien',
     locrian: 'Locrien',
     lydian: 'Lydien',
-    myxolidian: 'Mixolydien',
+    mixolydian: 'Mixolydien',
     phrygian: 'Phrygien',
   },
   intervals: {

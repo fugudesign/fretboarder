@@ -4,7 +4,7 @@ import { neckTypes } from 'src/config/necks';
 import { orientations } from 'src/config/neckSettings';
 import { baseNotes } from 'src/config/notes';
 import { useAppContext } from 'src/contexts/appContext';
-import { displayNote, scaleTitle } from 'src/lib/labels';
+import { displayNote, scaleTitle, tuningNotes } from 'src/lib/labels';
 import { Tab } from './icons';
 import css from './Banner.module.css';
 
@@ -59,7 +59,7 @@ const Banner: FC<{ tab: Tab }> = ({ tab }) => {
             >
               {Object.entries(tunings).map(([id, t]) => (
                 <option key={id} value={id}>
-                  {t.name}
+                  {`${t.name} — ${tuningNotes(t.notes)}`}
                 </option>
               ))}
             </select>

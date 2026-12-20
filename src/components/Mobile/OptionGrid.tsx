@@ -7,6 +7,8 @@ type Props<T extends string> = {
   value: string;
   options: readonly T[];
   labels: (option: T) => string;
+  /** Précision sous le libellé (ex. notes d'un accordage). */
+  details?: (option: T) => string;
   onChange: (value: T) => void;
   /** Colonnes de la grille ; 2 par défaut. */
   columns?: number;
@@ -19,6 +21,7 @@ const OptionGrid = <T extends string>({
   value,
   options,
   labels,
+  details,
   onChange,
   columns = 2,
   className,
@@ -35,11 +38,13 @@ const OptionGrid = <T extends string>({
         <button
           key={option}
           type="button"
-          className={css.option}
+          className={details ? `${css.option} ${css.detailed}` : css.option}
           aria-pressed={option === value}
+          aria-label={details ? `${labels(option)}, ${details(option)}` : undefined}
           onClick={() => onChange(option)}
         >
           {labels(option)}
+          {details && <span className={css.details}>{details(option)}</span>}
         </button>
       ))}
     </div>

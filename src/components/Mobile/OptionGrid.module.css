@@ -30,6 +30,21 @@
   cursor: pointer;
 }
 
+.detailed {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  height: 52px;
+}
+
+.details {
+  overflow: hidden;
+  font: 500 11px var(--font);
+  text-overflow: ellipsis;
+  opacity: 0.65;
+}
+
 .option[aria-pressed='true'] {
   background: var(--ink);
   color: var(--panel);
