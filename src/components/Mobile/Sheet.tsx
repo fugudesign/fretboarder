@@ -1,6 +1,8 @@
-import { FC, ReactNode, useEffect } from 'react';
+import clsx from 'clsx';
+import { FC, ReactNode, useEffect, useRef } from 'react';
 import { useAppContext } from 'src/contexts/appContext';
 import { useDragToDismiss } from 'src/hooks/useDragToDismiss';
+import { useScrollEdges } from 'src/hooks/useScrollEdges';
 import css from './Sheet.module.css';
 
 type Props = {
@@ -21,6 +23,11 @@ type Props = {
 const Sheet: FC<Props> = ({ title, open, onClose, onClosed, children }) => {
   const { wording } = useAppContext();
   const { ref: dialog, handlers, dragged, reset } = useDragToDismiss<HTMLDialogElement>(onClose);
+  const body = useRef<HTMLDivElement>(null);
+  const [edges, updateEdges] = useScrollEdges(body, true);
+
+  // Après chaque rendu : changer de panneau ou d'option change la hauteur du contenu
+  useEffect(updateEdges);
 
   useEffect(() => {
     if (!open) return;
@@ -69,7 +76,13 @@ const Sheet: FC<Props> = ({ title, open, onClose, onClosed, children }) => {
           />
           <h2 id="sheet-title">{title}</h2>
         </div>
-        {children}
+        <div className={css.content}>
+          <div ref={body} className={css.body} onScroll={updateEdges}>
+            {children}
+          </div>
+          <div aria-hidden="true" className={clsx(css.fade, css.top, { [css.on]: edges.start })} />
+          <div aria-hidden="true" className={clsx(css.fade, css.bottom, { [css.on]: edges.end })} />
+        </div>
       </dialog>
     </>
   );
