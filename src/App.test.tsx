@@ -220,7 +220,11 @@ describe('App (rendu)', () => {
     install.platform = 'ios';
     render(<App />);
     openSettings();
-    fireEvent.click(screen.getByText('Install the app'));
+    const summary = screen.getByText('Install the app');
+    const details = summary.closest('details');
+    expect(details?.open).toBe(false);
+    fireEvent.click(summary);
+    expect(details?.open).toBe(true);
     expect(screen.getByText('Choose “Add to Home Screen”')).toBeTruthy();
   });
 

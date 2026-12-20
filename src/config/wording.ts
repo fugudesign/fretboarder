@@ -82,7 +82,7 @@ const en = {
   },
   install: {
     title: 'Install the app',
-    ios: ['Tap the Share button, at the bottom or top of Safari', 'Choose “Add to Home Screen”'],
+    ios: ['Tap the browser’s Share button', 'Choose “Add to Home Screen”'],
     android: ['Open the browser menu (⋮)', 'Choose “Install app” or “Add to Home screen”'],
   },
   comingSoon: {
@@ -205,10 +205,7 @@ const fr: Wording = {
   },
   install: {
     title: 'Installer l’app',
-    ios: [
-      'Touchez le bouton Partager, en bas ou en haut de Safari',
-      'Choisissez « Sur l’écran d’accueil »',
-    ],
+    ios: ['Touchez le bouton Partager du navigateur', 'Choisissez « Sur l’écran d’accueil »'],
     android: [
       'Ouvrez le menu du navigateur (⋮)',
       'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil »',
