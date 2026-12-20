@@ -23,7 +23,9 @@ const Sheet: FC<Props> = ({ title, open, onClose, onClosed, children }) => {
 
   useEffect(() => {
     if (!open) return;
-    dialog.current?.focus();
+    // Sans preventScroll, le focus fait défiler le cadre (overflow: hidden) vers la feuille encore
+    // hors champ pendant son entrée : toute l'app glisse avec elle
+    dialog.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
