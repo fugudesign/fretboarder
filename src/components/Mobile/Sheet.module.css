@@ -9,9 +9,6 @@
 }
 
 .sheet {
-  /* Position cachée, d'où la feuille entre et où elle sort : sous la barre (z-index supérieur) */
-  --hidden: translateY(100%);
-
   position: absolute;
   z-index: 4;
   inset: auto 0 0;
@@ -24,8 +21,9 @@
   height: auto;
   max-height: 82%;
   margin: 0;
-  padding: 18px 16px 24px;
-  overflow: auto;
+  /* Pas de marge basse : le contenu défile jusqu'au bord et passe sous les fondus */
+  padding: 24px 16px 0;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: 22px 22px 0 0;
@@ -33,6 +31,49 @@
   color: var(--ink);
   box-shadow: 0 -16px 40px rgb(0 0 0 / 45%);
   animation: slide-in 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Contenu : seul à défiler, l'en-tête reste en place ; fondus en haut et en bas quand il en
+   reste à voir (useScrollEdges) */
+.content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.fade {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fade.on {
+  opacity: 1;
+}
+
+.top {
+  top: 0;
+  background: linear-gradient(var(--panel), transparent);
+}
+
+.bottom {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--panel));
 }
 
 /* Sortie : plus courte, accélérée ; plus rien ne capte le toucher pendant qu'elle joue */
@@ -58,15 +99,16 @@
   }
 }
 
+/* La feuille glisse sous la barre (z-index supérieur) */
 @keyframes slide-in {
   from {
-    transform: var(--hidden);
+    transform: translateY(100%);
   }
 }
 
 @keyframes slide-out {
   to {
-    transform: var(--hidden);
+    transform: translateY(100%);
   }
 }
 
@@ -83,34 +125,24 @@
   outline: none;
 }
 
-/* Paysage : la hauteur manque, pas la largeur. Panneau latéral droit, du haut jusqu'à la barre,
-   qui laisse le manche visible (voile allégé) pour voir l'effet des réglages en direct */
+/* Paysage : feuille centrée, plus large qu'en portrait (600 px au plus), de 8 px sous le haut
+   jusqu'à la barre */
 @media (orientation: landscape) {
-  .scrim {
-    opacity: 0.5;
-  }
-
   .sheet {
-    --hidden: translateX(100%);
-
-    top: 0;
-    left: auto;
-    width: min(380px, 50%);
+    top: 8px;
+    left: max(16px, 50% - 300px);
+    right: max(16px, 50% - 300px);
     max-height: none;
-    padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 20px
-      16px;
-    border-top: 0;
-    border-bottom: 0;
-    border-right: 0;
-    border-radius: 0;
-    box-shadow: -16px 0 40px rgb(0 0 0 / 45%);
   }
 }
 
 .head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  min-height: 36px;
+  /* Zone de prise : le glissé ne doit ni faire défiler la feuille ni rafraîchir la page */
+  touch-action: none;
+  user-select: none;
 }
 
 .head h2 {
@@ -119,21 +151,35 @@
   letter-spacing: -0.03em;
 }
 
-.close {
+/* Poignée : barre visible de 36 × 5 px, zone de toucher plus large */
+.grabber {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 32px);
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 64px;
+  height: 22px;
+  padding: 0;
   border: 0;
-  border-radius: 10px;
-  background: var(--sunk);
-  color: var(--ink);
-  cursor: pointer;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
 }
 
-.close:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.grabber::before {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--muted);
+  opacity: 0.5;
+  content: '';
 }
+
+.grabber:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
