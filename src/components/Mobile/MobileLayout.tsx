@@ -23,23 +23,30 @@ const MobileLayout: FC = () => {
   // Pas persistés : l'app rouvre sur le manche, panneaux fermés
   const [tab, setTab] = useState<Tab>('neck');
   const [panel, setPanel] = useState<Panel | null>(null);
+  // Panneau affiché : reste monté après la fermeture le temps de l'animation de sortie
+  const [shown, setShown] = useState<Panel | null>(null);
   const [full, setFull] = useState(false);
 
+  const openPanel = (p: Panel) => {
+    setPanel(p);
+    setShown(p);
+  };
   const closePanel = useCallback(() => setPanel(null), []);
+  const unmountPanel = useCallback(() => setShown(null), []);
   const pickTab = (t: Tab) => {
     setTab(t);
-    setPanel(null);
+    closePanel();
   };
   const toggleFull = () => {
     setFull((f) => !f);
-    setPanel(null);
+    closePanel();
   };
   const onNeck = tab === 'neck';
 
   return (
     <div className={css.root}>
       <div className={css.stage}>
-        {!full && <Header tab={tab} onScale={() => setPanel('scale')} onFullscreen={toggleFull} />}
+        {!full && <Header tab={tab} onScale={() => openPanel('scale')} onFullscreen={toggleFull} />}
         {onNeck ? <MobileNeck full={full} /> : <ComingSoon tab={tab} />}
         {full && (
           <button
@@ -52,19 +59,24 @@ const MobileLayout: FC = () => {
             <FullscreenIcon exit />
           </button>
         )}
-        {panel && (
-          <Sheet title={wording.panels[panel]} onClose={closePanel}>
-            {panel === 'tools' && <ToolsPanel tab={tab} onTab={pickTab} />}
-            {panel === 'instrument' && <InstrumentPanel />}
-            {panel === 'scale' && <ScalePanel />}
-            {panel === 'legend' && <LegendPanel />}
-            {panel === 'display' && <DisplayPanel />}
-            {panel === 'settings' && <SettingsPanel />}
+        {shown && (
+          <Sheet
+            title={wording.panels[shown]}
+            open={panel !== null}
+            onClose={closePanel}
+            onClosed={unmountPanel}
+          >
+            {shown === 'tools' && <ToolsPanel tab={tab} onTab={pickTab} />}
+            {shown === 'instrument' && <InstrumentPanel />}
+            {shown === 'scale' && <ScalePanel />}
+            {shown === 'legend' && <LegendPanel />}
+            {shown === 'display' && <DisplayPanel />}
+            {shown === 'settings' && <SettingsPanel />}
           </Sheet>
         )}
       </div>
       {!full && (
-        <IconBar panel={panel} onPanel={(p) => setPanel((open) => (open === p ? null : p))} />
+        <IconBar panel={panel} onPanel={(p) => (p === panel ? closePanel() : openPanel(p))} />
       )}
     </div>
   );
