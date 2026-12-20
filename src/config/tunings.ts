@@ -22,7 +22,7 @@ export const guitarTunings = {
   openCMinor: { name: 'Open C Minor', notes: ['C2', 'G2', 'C3', 'G3', 'C4', 'D#4'] },
   openBMinor: { name: 'Open B Minor', notes: ['B1', 'F#2', 'B2', 'F#3', 'B3', 'D4'] },
   openCSharpMinor: { name: 'Open C# Minor', notes: ['C#2', 'G#2', 'C#3', 'G#3', 'C#4', 'E4'] },
-  openFMinor: { name: 'Open F Minor', notes: ['F2', 'A2', 'C3', 'F3', 'C4', 'F4'] },
+  openFMinor: { name: 'Open F Minor', notes: ['F2', 'G#2', 'C3', 'F3', 'C4', 'F4'] },
 } satisfies Tunings;
 
 export const lapSteelTunings = {
@@ -57,7 +57,7 @@ export const lapSteelTunings = {
   openCMinor: { name: 'Open C Minor', notes: ['C2', 'G2', 'C3', 'G3', 'C4', 'D#4'] },
   openBMinor: { name: 'Open B Minor', notes: ['B1', 'F#2', 'B2', 'F#3', 'B3', 'D4'] },
   openCSharpMinor: { name: 'Open C# Minor', notes: ['C#2', 'G#2', 'C#3', 'G#3', 'C#4', 'E4'] },
-  openFMinor: { name: 'Open F Minor', notes: ['F2', 'A2', 'C3', 'F3', 'C4', 'F4'] },
+  openFMinor: { name: 'Open F Minor', notes: ['F2', 'G#2', 'C3', 'F3', 'C4', 'F4'] },
 } satisfies Tunings;
 
 export const bassTunings = {
