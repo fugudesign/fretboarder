@@ -1,3 +1,10 @@
+# [1.13.0](https://github.com/fugudesign/fretboarder/compare/v1.12.0...v1.13.0) (2026-12-20)
+
+
+### Features
+
+* plucked-string synth in Web Audio instead of Tone.js ([#49](https://github.com/fugudesign/fretboarder/issues/49)) ([3b40007](https://github.com/fugudesign/fretboarder/commit/3b400076340a4442e8bc42dd0e540af61b65900f)), closes [#15](https://github.com/fugudesign/fretboarder/issues/15)
+
 # [1.12.0](https://github.com/fugudesign/fretboarder/compare/v1.11.0...v1.12.0) (2026-12-20)
 
 
