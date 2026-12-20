@@ -1,3 +1,10 @@
+## [1.16.1](https://github.com/fugudesign/fretboarder/compare/v1.16.0...v1.16.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* Open F Minor tuning with its minor third ([#57](https://github.com/fugudesign/fretboarder/issues/57)) ([827da09](https://github.com/fugudesign/fretboarder/commit/827da093ec874b2909fed5634d6c49b6f3120dc1)), closes [#42](https://github.com/fugudesign/fretboarder/issues/42) [G#2](https://github.com/G/issues/2) [#56](https://github.com/fugudesign/fretboarder/issues/56)
+
 # [1.16.0](https://github.com/fugudesign/fretboarder/compare/v1.15.0...v1.16.0) (2026-12-20)
 
 
