@@ -19,21 +19,6 @@ export const chromaticCellIntervals = {
   M7: 11,
 };
 
-export const chromaticHTI = {
-  T: 0,
-  b2: 2,
-  M2: 3,
-  b3: 5,
-  M3: 6,
-  P4: 8,
-  b5: 9,
-  P5: 10,
-  b6: 12,
-  M6: 13,
-  b7: 15,
-  M7: 16,
-};
-
 /** Libellés courts des pastilles en mode Intervalles. */
 export const intervalLabels: Record<Interval, string> = {
   T: 'T',
