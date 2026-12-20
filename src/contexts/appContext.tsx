@@ -9,7 +9,7 @@ import {
   useMemo,
 } from 'react';
 import { DisplayMode, DisplayModes, displayModes } from 'src/config/displayModes';
-import { Interval, Mode } from 'src/config/modes';
+import { Interval, Mode, modeOf } from 'src/config/modes';
 import necks, { neckTypes } from 'src/config/necks';
 import { BaseNote } from 'src/config/notes';
 import { PORTRAIT_QUERY, useMediaQuery } from 'src/hooks/useMediaQuery';
@@ -94,7 +94,8 @@ export const AppContextProvider = ({ children }: PropsWithChildren) => {
   const config = necks[type];
   const [tuningIds, setTuningIds] = useStorage<TuningIds>('app-user-tunings', migrateLegacyTunings);
   const [tonic, setTonic] = useStorage<BaseNote | ''>('app-user-tonic', 'C');
-  const [mode, setMode] = useStorage<Mode | ''>('app-user-mode', 'chromatic');
+  const [storedMode, setMode] = useStorage<Mode | ''>('app-user-mode', 'chromatic');
+  const mode = modeOf(storedMode);
   const [displayMode, setDisplayMode] = useStorage<DisplayMode | ''>(
     'app-user-display-mode',
     'note'

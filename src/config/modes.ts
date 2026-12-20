@@ -63,13 +63,22 @@ export const modesIntervals = {
   dorian: ['T', 'M2', 'b3', 'P4', 'P5', 'M6', 'b7'],
   locrian: ['T', 'b2', 'b3', 'P4', 'b5', 'b6', 'b7'],
   lydian: ['T', 'M2', 'M3', 'b5', 'P5', 'M6', 'M7'],
-  myxolidian: ['T', 'M2', 'M3', 'P4', 'P5', 'M6', 'b7'],
+  mixolydian: ['T', 'M2', 'M3', 'P4', 'P5', 'M6', 'b7'],
   phrygian: ['T', 'b2', 'b3', 'P4', 'P5', 'b6', 'b7'],
 };
 
 export type Mode = keyof typeof modesIntervals;
 
 export const modes = Object.keys(modesIntervals) as unknown as Mode[];
+
+/** Anciennes clés de mode (orthographe corrigée). */
+const legacyModes = new Map<string, Mode>([['myxolidian', 'mixolydian']]);
+
+/** Mode enregistré → mode ; vide : aucun mode ; inconnu : chromatique. */
+export const modeOf = (stored: string): Mode | '' =>
+  stored === '' || (modes as string[]).includes(stored)
+    ? (stored as Mode | '')
+    : (legacyModes.get(stored) ?? 'chromatic');
 
 export const modesHTIntervals = Object.entries(modesIntervals).reduce(
   (res, [key, mode]) => ({
