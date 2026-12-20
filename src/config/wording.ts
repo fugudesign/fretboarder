@@ -114,8 +114,6 @@ const en = {
     show: 'Show',
     fullscreen: 'Neck in full screen',
     exitFullscreen: 'Exit full screen',
-    diplayNotes: 'Notes',
-    diplayIntervals: 'Intervals',
   },
 };
 
@@ -234,8 +232,6 @@ const fr: Wording = {
     show: 'Afficher',
     fullscreen: 'Manche en plein écran',
     exitFullscreen: 'Quitter le plein écran',
-    diplayNotes: 'Notes',
-    diplayIntervals: 'Intervalles',
   },
 };
 

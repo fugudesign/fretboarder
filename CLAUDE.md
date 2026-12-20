@@ -17,17 +17,17 @@ Principes produit : très simple, pas d'usine à gaz ; desktop autant que mobile
 - `src/lib/` — logique pure testée : `music.ts` (notes d'une corde, `scaleOf`, `noteAt`, `intervalBetween`), `neck.ts` (géométrie frettes/cordes)
 - `src/contexts/appContext.tsx` — état global (instrument, accordage, tonique, mode, affichage) + valeurs dérivées mémoïsées (`geometry`, `modeNotes`, `modeIntervals`)
 - `src/hooks/useStorage.ts` — useState persisté sous clé fixe ; l'accordage est stocké par id et par instrument (`app-user-tunings`), résolu depuis `NeckConfig.tunings`
-- `src/components/Viewer/` — rendu du manche : `Neck` (SVG), `Scale` + `ScaleString` (notes positionnées en absolu par-dessus), `NoteMark` (pastille note/intervalle)
-- `src/components/ScaleSchema/` — schéma des intervalles du mode
-- `src/components/controls/` — sélecteurs (instrument, accordage, tonique, mode, affichage)
-- Types globaux ambiants dans `src/types/*.d.ts` (`Tuning`, `NeckConfig`, `CProps`…)
+- `src/components/Viewer/` — rendu du manche : `Neck` (SVG), `Notes` (pastilles note/intervalle par-dessus)
+- `src/components/Desktop/`, `src/components/Mobile/` — les deux cadres (`Layout` choisit selon la largeur) : bandeau, légende, modale Réglages / en-tête, barre d'icônes, panneaux
+- `src/components/controls/` — primitives partagées (`Segmented`, `Slider`)
+- Types globaux ambiants dans `src/types/*.d.ts` (`Tuning`, `NeckConfig`…)
 
 ## Conventions
 
-- TS strict, MUI v5 + styles `sx` dans `*.styles.ts` à côté du composant, imports absolus `src/...`
+- TS strict, sans librairie d'UI : éléments natifs (`<select>`, `<dialog>`), CSS Modules (`*.module.css` à côté du composant), thème en variables CSS (`src/theme.css`), imports absolus `src/...`
 - Prettier : 100 colonnes, simple quotes
 - Commits Conventional Commits (semantic-release sur `main` → CHANGELOG + merge vers `release`) : `feat:` déclenche une version mineure, `fix:` un patch
-- Lap steel : notes placées *sur* la frette (barre), pas entre deux frettes (`type === 'lapsteel'` dans `Scale`/`ScaleString`)
+- Lap steel : notes placées *sur* la frette (barre), pas entre deux frettes (`onFret` de `NeckConfig`, géré dans `src/lib/neck.ts`)
 - Logique musicale : la garder dans des fonctions pures testées (`*.test.ts` à côté), pas dans les composants (`src/lib/`)
 - Tests : unitaires à côté du fichier ; `src/App.test.tsx` = rendu complet en jsdom (Tone.js mocké), à étendre pour toute régression visible
 

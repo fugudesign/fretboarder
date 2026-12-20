@@ -17,10 +17,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@emotion/react": "^11",
-    "@emotion/styled": "^11",
-    "@mui/icons-material": "^5",
-    "@mui/material": "^5",
     "clsx": "^1.2.1",
     "react": "^19",
     "react-dom": "^19",
