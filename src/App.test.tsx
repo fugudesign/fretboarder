@@ -158,6 +158,13 @@ describe('App (rendu)', () => {
     });
   });
 
+  it('bandeau : chaque accordage affiche ses notes à vide', () => {
+    render(<App />);
+    const select = screen.getByLabelText<HTMLSelectElement>('Tuning');
+    // Texte de l'option : ce qu'affichent les navigateurs sans select personnalisable
+    expect(select.options[0].text).toBe('Standard · E A D G B E');
+  });
+
   it('volet : la poignée le replie, et le choix est gardé', () => {
     const { unmount } = render(<App />);
     const handle = screen.getByRole('button', { name: 'Collapse the scale settings' });
@@ -318,6 +325,13 @@ describe('App mobile (rendu)', () => {
     const title = screen.getByRole('heading', { level: 1 }).textContent;
     expect(title).toContain('Ukulele');
     expect(title).toContain('Left-handed');
+  });
+
+  it('panneau Instrument : notes à vide sous chaque accordage', () => {
+    render(<App />);
+    openPanel('Instrument');
+    const tunings = screen.getByRole('group', { name: 'Tuning' });
+    expect(within(tunings).getByRole('button', { name: 'Drop D, D A D G B E' })).toBeTruthy();
   });
 
   it('panneau Légende : les degrés de la gamme', () => {

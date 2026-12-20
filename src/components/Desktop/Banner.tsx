@@ -4,7 +4,7 @@ import { neckTypes } from 'src/config/necks';
 import { orientations } from 'src/config/neckSettings';
 import { baseNotes } from 'src/config/notes';
 import { useAppContext } from 'src/contexts/appContext';
-import { displayNote, scaleTitle } from 'src/lib/labels';
+import { displayNote, scaleTitle, tuningNotes } from 'src/lib/labels';
 import { Tab } from './icons';
 import css from './Banner.module.css';
 
@@ -52,14 +52,17 @@ const Banner: FC<{ tab: Tab }> = ({ tab }) => {
               ))}
             </select>
             <select
-              className={css.select}
+              className={`${css.select} ${css.tuning}`}
               aria-label={wording.form.tuning}
               value={tuningId}
               onChange={(e) => setTuning(tunings[e.target.value])}
             >
               {Object.entries(tunings).map(([id, t]) => (
                 <option key={id} value={id}>
-                  {t.name}
+                  {/* Liste en deux lignes là où le select est personnalisable ; ailleurs, texte seul */}
+                  <span className={css.tuningName}>{t.name}</span>
+                  <span className={css.tuningSep}> · </span>
+                  <span className={css.tuningNotes}>{tuningNotes(t.notes)}</span>
                 </option>
               ))}
             </select>

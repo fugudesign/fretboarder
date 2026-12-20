@@ -29,7 +29,7 @@ export const lapSteelTunings = {
   C6: { name: 'C6', notes: ['C3', 'E3', 'G3', 'A3', 'C4', 'E4'] },
   C9: { name: 'Leavitt / C9 / C#', notes: ['C#3', 'E3', 'G3', 'A#3', 'C4', 'D4'] },
   D6: { name: 'D6', notes: ['D3', 'A3', 'D4', 'F#4', 'B4', 'D5'] },
-  D7: { name: 'D7', notes: ['D3', 'A3', 'C4', 'F#4', 'A4', 'D5'] },
+  D7: { name: 'D7', notes: ['D3', 'C4', 'D4', 'F#4', 'A4', 'D5'] },
   DMinor: { name: 'Dm', notes: ['D3', 'A3', 'D4', 'F4', 'A4', 'D5'] },
   DSus4: { name: 'Dad Gad / Dsus4', notes: ['D3', 'A3', 'D4', 'G4', 'A4', 'D5'] },
   E6: { name: 'E6 / C#m7', notes: ['E2', 'B2', 'E3', 'G#3', 'C#4', 'E4'] },
