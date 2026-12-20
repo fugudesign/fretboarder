@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/fugudesign/fretboarder/compare/v1.9.1...v1.10.0) (2026-12-20)
+
+
+### Features
+
+* show the open-string notes of each tuning in the tuning pickers ([#41](https://github.com/fugudesign/fretboarder/issues/41)) ([00b8934](https://github.com/fugudesign/fretboarder/commit/00b89349aa5c38ed85e058bef0b7718bd491d5a5)), closes [#4](https://github.com/fugudesign/fretboarder/issues/4) [F#4](https://github.com/F/issues/4)
+
 ## [1.9.1](https://github.com/fugudesign/fretboarder/compare/v1.9.0...v1.9.1) (2026-12-20)
 
 
