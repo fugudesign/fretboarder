@@ -1,3 +1,10 @@
+# [1.15.0](https://github.com/fugudesign/fretboarder/compare/v1.14.0...v1.15.0) (2026-12-20)
+
+
+### Features
+
+* right side panel for mobile sheets in landscape ([#53](https://github.com/fugudesign/fretboarder/issues/53)) ([204eede](https://github.com/fugudesign/fretboarder/commit/204eede26d1ba7f35375f66d7d0d28579f25c0c6)), closes [#52](https://github.com/fugudesign/fretboarder/issues/52)
+
 # [1.14.0](https://github.com/fugudesign/fretboarder/compare/v1.13.0...v1.14.0) (2026-12-20)
 
 
