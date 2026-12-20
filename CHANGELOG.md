@@ -1,3 +1,10 @@
+# [1.14.0](https://github.com/fugudesign/fretboarder/compare/v1.13.0...v1.14.0) (2026-12-20)
+
+
+### Features
+
+* animate mobile sheets on open and close ([#51](https://github.com/fugudesign/fretboarder/issues/51)) ([6514b0a](https://github.com/fugudesign/fretboarder/commit/6514b0a6aed1073d1446d8409441adf85eff80bc)), closes [#50](https://github.com/fugudesign/fretboarder/issues/50)
+
 # [1.13.0](https://github.com/fugudesign/fretboarder/compare/v1.12.0...v1.13.0) (2026-12-20)
 
 
