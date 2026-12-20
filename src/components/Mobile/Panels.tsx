@@ -8,7 +8,7 @@ import { baseNotes } from 'src/config/notes';
 import { languages } from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import { noteColors } from 'src/lib/colors';
-import { displayNote } from 'src/lib/labels';
+import { displayNote, tuningNotes } from 'src/lib/labels';
 import { neckLengthRange, neckWidthRange } from 'src/lib/neck';
 import Slider from '../controls/Slider';
 import { Tab, TabIcon, tabs } from '../Desktop/icons';
@@ -56,6 +56,7 @@ export const InstrumentPanel: FC = () => {
         value={tuningId}
         options={tuningIds}
         labels={(id) => tunings[id].name}
+        details={(id) => tuningNotes(tunings[id].notes)}
         onChange={(id) => setTuning(tunings[id])}
       />
       <OptionGrid
