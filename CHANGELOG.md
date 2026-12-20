@@ -1,3 +1,11 @@
+## [1.9.1](https://github.com/fugudesign/fretboarder/compare/v1.9.0...v1.9.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* keep literal tuning ids and check neck defaults at compile time ([#40](https://github.com/fugudesign/fretboarder/issues/40)) ([cc76830](https://github.com/fugudesign/fretboarder/commit/cc7683002b0ecf4d9433bd465461e5e738b9abc2)), closes [#17](https://github.com/fugudesign/fretboarder/issues/17)
+* rename the mixolydian mode key, keeping stored choices ([#39](https://github.com/fugudesign/fretboarder/issues/39)) ([f4c0b8d](https://github.com/fugudesign/fretboarder/commit/f4c0b8d6ab11e2a1572c5ac9606111ed5cb1c6b2)), closes [#5](https://github.com/fugudesign/fretboarder/issues/5)
+
 # [1.9.0](https://github.com/fugudesign/fretboarder/compare/v1.8.0...v1.9.0) (2026-12-19)
 
 

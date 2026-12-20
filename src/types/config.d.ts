@@ -1,4 +1,5 @@
 import { Necks } from '../config/necks';
+import { Note } from '../config/notes';
 
 declare global {
   type Tuning = {

@@ -23,7 +23,7 @@ export const guitarTunings = {
   openBMinor: { name: 'Open B Minor', notes: ['B1', 'F#2', 'B2', 'F#3', 'B3', 'D4'] },
   openCSharpMinor: { name: 'Open C# Minor', notes: ['C#2', 'G#2', 'C#3', 'G#3', 'C#4', 'E4'] },
   openFMinor: { name: 'Open F Minor', notes: ['F2', 'A2', 'C3', 'F3', 'C4', 'F4'] },
-} as Tunings;
+} satisfies Tunings;
 
 export const lapSteelTunings = {
   C6: { name: 'C6', notes: ['C3', 'E3', 'G3', 'A3', 'C4', 'E4'] },
@@ -58,7 +58,7 @@ export const lapSteelTunings = {
   openBMinor: { name: 'Open B Minor', notes: ['B1', 'F#2', 'B2', 'F#3', 'B3', 'D4'] },
   openCSharpMinor: { name: 'Open C# Minor', notes: ['C#2', 'G#2', 'C#3', 'G#3', 'C#4', 'E4'] },
   openFMinor: { name: 'Open F Minor', notes: ['F2', 'A2', 'C3', 'F3', 'C4', 'F4'] },
-} as Tunings;
+} satisfies Tunings;
 
 export const bassTunings = {
   standard: { name: 'Standard', notes: ['E1', 'A1', 'D2', 'G2'] },
@@ -68,7 +68,7 @@ export const bassTunings = {
   dropA: { name: 'Drop A', notes: ['A0', 'E1', 'A1', 'D2'] },
   dropG: { name: 'Drop G', notes: ['G0', 'D1', 'G1', 'C2'] },
   dropF: { name: 'Drop F', notes: ['F0', 'C1', 'F1', 'A#1'] },
-} as Tunings;
+} satisfies Tunings;
 
 export const ukuleleTunings = {
   standard: { name: 'Standard', notes: ['G4', 'C4', 'E4', 'A4'] },
@@ -81,4 +81,4 @@ export const ukuleleTunings = {
   openE: { name: 'Open E', notes: ['G4', 'C4', 'E4', 'E4'] },
   openF: { name: 'Open F', notes: ['G4', 'C4', 'F4', 'A4'] },
   openG: { name: 'Open G', notes: ['G4', 'D4', 'G4', 'B4'] },
-} as Tunings;
+} satisfies Tunings;
