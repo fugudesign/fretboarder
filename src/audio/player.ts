@@ -24,7 +24,8 @@ const audio = (): AudioContext => {
     compressor.connect(context.destination);
     output = compressor;
   }
-  if (context.state === 'suspended') void context.resume();
+  // `suspended`, ou `interrupted` sur iOS après un appel ou un changement d'app
+  if (context.state !== 'running') context.resume().catch(() => {});
   return context;
 };
 

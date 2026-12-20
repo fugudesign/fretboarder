@@ -27,7 +27,8 @@ export const pluck = (
   // retard d ∈ [1, 2), plage où il reste précis et stable
   const period = sampleRate / frequency;
   const size = Math.max(2, Math.floor(period - 0.5));
-  const delay = period + 0.5 - size;
+  // Borné pour les fréquences extrêmes (période sous 2,5 échantillons) : stable, à défaut de juste
+  const delay = Math.min(1.99, Math.max(1, period + 0.5 - size));
   const allpass = (1 - delay) / (1 + delay);
   // Perte par tour : l'amplitude atteint 1/1000 au bout de la durée d'extinction de la note
   const duration = decayAt(frequency, decay);
