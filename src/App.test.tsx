@@ -1,16 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { play } from 'src/audio/player';
 import App from './App';
 
-// Tone.js a besoin de Web Audio, absent de jsdom
-vi.mock('tone', () => ({
-  PolySynth: class {
-    toDestination = () => this;
-    set = vi.fn();
-    triggerAttackRelease = vi.fn();
-  },
-  Synth: class {},
-  now: () => 0,
-}));
+// Web Audio est absent de jsdom : le lecteur est simulé
+vi.mock('src/audio/player', () => ({ play: vi.fn() }));
 
 // Plateforme d'installation : aucune par défaut (jsdom n'est ni iOS ni Android)
 const install = vi.hoisted(() => ({ platform: null as 'ios' | 'android' | null }));
@@ -45,6 +38,14 @@ describe('App (rendu)', () => {
     expect(container.querySelectorAll(OPEN)).toHaveLength(6);
     // Chromatique : toutes les frettes (20) + corde à vide sur chaque corde
     expect(container.querySelectorAll(NOTES)).toHaveLength(6 * 21);
+  });
+
+  it('clic sur une pastille : la note jouée sur sa corde, avec le timbre de l’instrument', () => {
+    localStorage.setItem('app-user-guitar-type', JSON.stringify('lapsteel'));
+    const { container } = render(<App />);
+    const open = container.querySelectorAll<HTMLButtonElement>(OPEN);
+    fireEvent.click(open[1]);
+    expect(play).toHaveBeenLastCalledWith('A2', 1, 'lapsteel');
   });
 
   it('n’affiche que les notes du mode choisi', () => {

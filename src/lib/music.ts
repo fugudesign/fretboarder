@@ -12,6 +12,11 @@ export const stringNotes = (open: Note, frets: number): Note[] => {
   return notes.slice(start, start + frets + 1);
 };
 
+const A4 = notes.indexOf('A4');
+
+/** Fréquence en Hz, tempérament égal, La4 = 440 Hz. */
+export const frequencyOf = (note: Note): number => 440 * 2 ** ((notes.indexOf(note) - A4) / 12);
+
 /** Note située à `interval` au-dessus de la tonique. */
 export const noteAt = (tonic: BaseNote, interval: Interval): BaseNote =>
   baseNotes[(baseNotes.indexOf(tonic) + chromaticCellIntervals[interval]) % 12];
