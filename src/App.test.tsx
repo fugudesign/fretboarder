@@ -12,6 +12,13 @@ vi.mock('tone', () => ({
   now: () => 0,
 }));
 
+// Plateforme d'installation : aucune par défaut (jsdom n'est ni iOS ni Android)
+const install = vi.hoisted(() => ({ platform: null as 'ios' | 'android' | null }));
+vi.mock('src/hooks/useInstallPrompt', () => ({ useInstallPrompt: () => install.platform }));
+afterEach(() => {
+  install.platform = null;
+});
+
 const noteLabels = (root: HTMLElement, selector: string) =>
   Array.from(root.querySelectorAll(selector)).map((el) => el.textContent);
 
@@ -201,6 +208,20 @@ describe('App (rendu)', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('réglages : pas d’aide à l’installation hors mobile ou app installée', () => {
+    render(<App />);
+    openSettings();
+    expect(screen.queryByText('Install the app')).toBeNull();
+  });
+
+  it('réglages : instructions d’installation iOS', () => {
+    install.platform = 'ios';
+    render(<App />);
+    openSettings();
+    fireEvent.click(screen.getByText('Install the app'));
+    expect(screen.getByText('Choose “Add to Home Screen”')).toBeTruthy();
   });
 
   it('onglet à venir : écran « bientôt », sans manche', () => {
@@ -400,6 +421,15 @@ describe('App mobile (rendu)', () => {
     expect(screen.getByRole('dialog', { name: 'Réglages' })).toBeTruthy();
     const commandes = screen.getByRole('navigation', { name: 'Commandes' });
     expect(within(commandes).getByRole('button', { name: 'Gamme' })).toBeTruthy();
+  });
+
+  it('réglages : instructions d’installation Android, en français', () => {
+    install.platform = 'android';
+    localStorage.setItem('app-user-language', JSON.stringify('fr'));
+    render(<App />);
+    const bar = screen.getByRole('navigation', { name: 'Commandes' });
+    fireEvent.click(within(bar).getByRole('button', { name: 'Réglages' }));
+    expect(screen.getByText('Ouvrez le menu du navigateur (⋮)')).toBeTruthy();
   });
 
   it('portrait : manche vertical, plus d’écart entre les cordes', () => {
