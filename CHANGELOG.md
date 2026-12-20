@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/fugudesign/fretboarder/compare/v1.15.0...v1.16.0) (2026-12-20)
+
+
+### Features
+
+* drag handle instead of close button on mobile sheets ([#55](https://github.com/fugudesign/fretboarder/issues/55)) ([fe9887f](https://github.com/fugudesign/fretboarder/commit/fe9887f5861dc63f584b3510782d0afdc3365539)), closes [#54](https://github.com/fugudesign/fretboarder/issues/54)
+
 # [1.15.0](https://github.com/fugudesign/fretboarder/compare/v1.14.0...v1.15.0) (2026-12-20)
 
 
