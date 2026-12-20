@@ -1,0 +1,26 @@
+.root {
+  border-radius: 12px;
+  background: var(--sunk);
+  color: var(--ink);
+  font: 500 14px var(--font);
+}
+
+.summary {
+  padding: 12px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0 14px 14px 36px;
+  color: var(--muted);
+}

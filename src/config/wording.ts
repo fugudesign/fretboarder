@@ -80,6 +80,11 @@ const en = {
     display: 'Display',
     settings: 'Settings',
   },
+  install: {
+    title: 'Install the app',
+    ios: ['Tap the browser’s Share button', 'Choose “Add to Home Screen”'],
+    android: ['Open the browser menu (⋮)', 'Choose “Install app” or “Add to Home screen”'],
+  },
   comingSoon: {
     chords: 'Chord shapes, barred and fingered, playable in one move.',
     progressions: 'Write a chord progression and see the playable shapes at each step.',
@@ -197,6 +202,14 @@ const fr: Wording = {
     legend: 'Légende',
     display: 'Affichage',
     settings: 'Réglages',
+  },
+  install: {
+    title: 'Installer l’app',
+    ios: ['Touchez le bouton Partager du navigateur', 'Choisissez « Sur l’écran d’accueil »'],
+    android: [
+      'Ouvrez le menu du navigateur (⋮)',
+      'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil »',
+    ],
   },
   comingSoon: {
     chords: 'Les formes d’accords, barrés ou non, jouables d’un seul geste.',

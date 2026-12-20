@@ -1,8 +1,10 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import { VitePWA } from 'vite-plugin-pwa';
+import { ManifestOptions, VitePWA } from 'vite-plugin-pwa';
 import viteTsConfigPaths from 'vite-tsconfig-paths';
 import { launchScript } from './src/pwa/launch';
+// Source unique du manifest, tenue à jour par `yarn gen:pwa` (icônes)
+import manifest from './src/pwa/manifest.json' with { type: 'json' };
 
 export default defineConfig({
   cacheDir: './node_modules/.vite/fretboarder',
@@ -43,43 +45,7 @@ export default defineConfig({
         clientsClaim: true,
         sourcemap: true,
       },
-      manifest: {
-        name: 'FretBoarder',
-        short_name: 'FretBoarder',
-        description:
-          'FretBoarder is an application to visualize different scales on the instrument neck.',
-        icons: [
-          {
-            src: '/icons/manifest-icon-192.maskable.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any',
-          },
-          {
-            src: '/icons/manifest-icon-192.maskable.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'maskable',
-          },
-          {
-            src: '/icons/manifest-icon-512.maskable.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any',
-          },
-          {
-            src: '/icons/manifest-icon-512.maskable.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable',
-          },
-        ],
-        theme_color: '#8D8232',
-        background_color: '#8D8232',
-        display: 'standalone',
-        scope: '/',
-        start_url: '/',
-      },
+      manifest: manifest as Partial<ManifestOptions>,
     }),
   ],
 

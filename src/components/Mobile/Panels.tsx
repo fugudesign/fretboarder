@@ -12,6 +12,7 @@ import { displayNote, tuningNotes } from 'src/lib/labels';
 import { neckLengthRange, neckWidthRange } from 'src/lib/neck';
 import Slider from '../controls/Slider';
 import { Tab, TabIcon, tabs } from '../Desktop/icons';
+import InstallHelp from '../InstallHelp/InstallHelp';
 import OptionGrid from './OptionGrid';
 import css from './Panels.module.css';
 
@@ -163,7 +164,7 @@ export const DisplayPanel: FC = () => {
   );
 };
 
-/** Réglages : langue, thème, couleurs des notes, bois, espacement des frettes (modale sur desktop). */
+/** Réglages : langue, thème, couleurs des notes, bois, espacement des frettes, installation (modale sur desktop). */
 export const SettingsPanel: FC = () => {
   const {
     wording,
@@ -217,6 +218,7 @@ export const SettingsPanel: FC = () => {
         labels={(s) => wording.spacing[s]}
         onChange={setSpacing}
       />
+      <InstallHelp />
     </>
   );
 };

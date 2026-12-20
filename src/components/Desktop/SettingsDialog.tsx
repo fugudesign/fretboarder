@@ -3,6 +3,7 @@ import { paletteNames, spacings, themes, woods } from 'src/config/neckSettings';
 import { languages } from 'src/config/wording';
 import { useAppContext } from 'src/contexts/appContext';
 import Segmented from '../controls/Segmented';
+import InstallHelp from '../InstallHelp/InstallHelp';
 import { CloseIcon } from './icons';
 import css from './SettingsDialog.module.css';
 
@@ -15,7 +16,7 @@ const Row: FC<{ label: string; children: ReactNode }> = ({ label, children }) =>
 
 type Props = { open: boolean; onClose: () => void };
 
-/** Modale Réglages : langue, thème, couleurs des notes, bois, espacement des frettes. */
+/** Modale Réglages : langue, thème, couleurs des notes, bois, espacement des frettes, installation. */
 const SettingsDialog: FC<Props> = ({ open, onClose }) => {
   const {
     wording,
@@ -107,6 +108,7 @@ const SettingsDialog: FC<Props> = ({ open, onClose }) => {
             onChange={setSpacing}
           />
         </Row>
+        <InstallHelp />
       </div>
     </dialog>
   );
