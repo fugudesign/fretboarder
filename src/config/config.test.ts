@@ -3,7 +3,7 @@ import necks, { neckTypes } from './necks';
 import { notes } from './notes';
 import { bassTunings, guitarTunings, lapSteelTunings, ukuleleTunings } from './tunings';
 
-const tuningsByNeck = {
+const tuningsByNeck: Record<NeckType, Tunings> = {
   guitar: guitarTunings,
   lapsteel: lapSteelTunings,
   bass: bassTunings,
