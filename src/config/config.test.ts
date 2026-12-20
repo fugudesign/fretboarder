@@ -1,6 +1,7 @@
 import { chromaticCellIntervals, Interval, modesHTIntervals, modesIntervals } from './modes';
 import necks, { neckTypes } from './necks';
-import { notes } from './notes';
+import { intervalBetween, pitchClass } from 'src/lib/music';
+import { BaseNote, notes } from './notes';
 import { bassTunings, guitarTunings, lapSteelTunings, ukuleleTunings } from './tunings';
 
 const tuningsByNeck: Record<NeckType, Tunings> = {
@@ -24,6 +25,19 @@ describe('tunings', () => {
       it.each(Object.entries(tuningsByNeck[type]))('%s : cordes de la plus grave à la plus aiguë', (_, t) => {
         const pitches = t.notes.map((n) => notes.indexOf(n));
         expect(pitches).toEqual([...pitches].sort((a, b) => a - b));
+      });
+    }
+
+    // « Open G », « Open F Minor »… : les cordes à vide jouent l'accord nommé, ni plus ni moins
+    const openChords = Object.entries(tuningsByNeck[type]).flatMap(([id, t]) => {
+      const m = t.name.match(/^Open ([A-G]#?)( Minor)?$/);
+      return m ? [[id, t, m[1] as BaseNote, !!m[2]] as const] : [];
+    });
+    // Ukulélé exclu en attendant la correction de ses accordages ouverts (#56)
+    if (openChords.length && type !== 'ukulele') {
+      it.each(openChords)('%s : accord à vide conforme au nom', (_, t, root, minor) => {
+        const chord = new Set(t.notes.map((n) => intervalBetween(root, pitchClass(n))));
+        expect(chord).toEqual(new Set(['T', minor ? 'b3' : 'M3', 'P5']));
       });
     }
   });
