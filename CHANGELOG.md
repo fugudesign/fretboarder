@@ -1,3 +1,11 @@
+# [1.12.0](https://github.com/fugudesign/fretboarder/compare/v1.11.0...v1.12.0) (2026-12-20)
+
+
+### Features
+
+* bring back the PWA install help in the settings ([#48](https://github.com/fugudesign/fretboarder/issues/48)) ([a5f323c](https://github.com/fugudesign/fretboarder/commit/a5f323c67837e5d9134bdd4ce22639ebd5b4bb70)), closes [#45](https://github.com/fugudesign/fretboarder/issues/45)
+* PWA icon and splash screens with the redesign identity ([#47](https://github.com/fugudesign/fretboarder/issues/47)) ([abe1784](https://github.com/fugudesign/fretboarder/commit/abe17841006a0bc6e6da14e4a4ede1a18f058273)), closes [#46](https://github.com/fugudesign/fretboarder/issues/46) [#827717](https://github.com/fugudesign/fretboarder/issues/827717) [#21](https://github.com/fugudesign/fretboarder/issues/21) [#8D8232](https://github.com/fugudesign/fretboarder/issues/8D8232) [#827717](https://github.com/fugudesign/fretboarder/issues/827717)
+
 # [1.11.0](https://github.com/fugudesign/fretboarder/compare/v1.10.0...v1.11.0) (2026-12-20)
 
 
