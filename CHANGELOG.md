@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/fugudesign/fretboarder/compare/v1.10.0...v1.11.0) (2026-12-20)
+
+
+### Features
+
+* remove MUI and Emotion along with the legacy frame ([#44](https://github.com/fugudesign/fretboarder/issues/44)) ([31548a6](https://github.com/fugudesign/fretboarder/commit/31548a69effd54e17d0f20fbaa964e7d8dc58a2f)), closes [#14](https://github.com/fugudesign/fretboarder/issues/14)
+
 # [1.10.0](https://github.com/fugudesign/fretboarder/compare/v1.9.1...v1.10.0) (2026-12-20)
 
 
