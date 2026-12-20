@@ -52,17 +52,14 @@ const Banner: FC<{ tab: Tab }> = ({ tab }) => {
               ))}
             </select>
             <select
-              className={`${css.select} ${css.tuning}`}
+              className={css.select}
               aria-label={wording.form.tuning}
               value={tuningId}
               onChange={(e) => setTuning(tunings[e.target.value])}
             >
               {Object.entries(tunings).map(([id, t]) => (
                 <option key={id} value={id}>
-                  {/* Liste en deux lignes là où le select est personnalisable ; ailleurs, texte seul */}
-                  <span className={css.tuningName}>{t.name}</span>
-                  <span className={css.tuningSep}> · </span>
-                  <span className={css.tuningNotes}>{tuningNotes(t.notes)}</span>
+                  {`${t.name} — ${tuningNotes(t.notes)}`}
                 </option>
               ))}
             </select>

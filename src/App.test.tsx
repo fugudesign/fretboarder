@@ -161,8 +161,7 @@ describe('App (rendu)', () => {
   it('bandeau : chaque accordage affiche ses notes à vide', () => {
     render(<App />);
     const select = screen.getByLabelText<HTMLSelectElement>('Tuning');
-    // Texte de l'option : ce qu'affichent les navigateurs sans select personnalisable
-    expect(select.options[0].text).toBe('Standard · E A D G B E');
+    expect(select.options[0].text).toBe('Standard — E A D G B E');
   });
 
   it('volet : la poignée le replie, et le choix est gardé', () => {

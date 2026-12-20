@@ -76,67 +76,6 @@
   color: #1b1d16;
 }
 
-/* Accordage : nom puis notes à vide en petit, dans les navigateurs au select personnalisable */
-@supports (appearance: base-select) {
-  .tuning,
-  .tuning::picker(select) {
-    appearance: base-select;
-  }
-
-  .tuning {
-    display: flex;
-    align-items: center;
-  }
-
-  /* Flèche : celle du fond, comme les autres sélecteurs */
-  .tuning::picker-icon {
-    display: none;
-  }
-
-  .tuning::picker(select) {
-    max-height: min(60vh, 460px);
-    margin-top: 4px;
-    padding: 4px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--cream);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
-  }
-
-  .tuning option {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    align-items: flex-start;
-    text-align: start;
-    padding: 6px 10px;
-    border-radius: 7px;
-  }
-
-  .tuning option::checkmark {
-    display: none;
-  }
-
-  .tuning option:hover,
-  .tuning option:focus-visible {
-    background: rgb(27 29 22 / 8%);
-  }
-
-  .tuning option:checked {
-    background: rgb(27 29 22 / 14%);
-    font-weight: 700;
-  }
-
-  .tuningSep {
-    display: none;
-  }
-
-  .tuningNotes {
-    color: rgb(27 29 22 / 60%);
-    font: 500 11px var(--font);
-  }
-}
-
 .select:focus-visible,
 .tonic:focus-visible,
 .handle:focus-visible {
