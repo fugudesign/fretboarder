@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "gen:pwa": "npx pwa-asset-generator ./src/pwa/icon.svg ./public/icons --index ./index.html --manifest ./src/pwa/manifest.json --path-override /icons --favicon --background '#8D8232'",
+    "gen:pwa": "npx pwa-asset-generator ./src/pwa/icon.svg ./public/icons --index ./index.html --path-override /icons --background '#827717' --manifest ./src/pwa/manifest.json --icon-only --favicon --padding 0 && npx pwa-asset-generator ./src/pwa/icon.svg ./public/icons --index ./index.html --path-override /icons --background '#827717' --splash-only --padding 'calc(50vh - 44px) calc(50vw - 44px)'",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
     "lint": "eslint src",
